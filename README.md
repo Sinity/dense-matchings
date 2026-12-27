@@ -1,0 +1,27 @@
+# Perfect matchings in hypergraphs of large minimum degree
+
+**Sinity · 27 December 2026 · Research preprint**
+
+[Paper (PDF)](dense-matchings.pdf) · [LaTeX](dense-matchings.tex) · [Exact finite checks](check.py)
+
+A perfect matching of a $k$-uniform hypergraph splits its vertices into edges. Suppose every $d$ vertices lie in at least a fraction $p$ of all possible edges. How few perfect matchings can there be?
+
+**Theorem.** Let $1\le d<k/2$, $r=\lceil k/d\rceil$ and $1-1/r\le p\le1$ be fixed, and let $n$ run through the multiples of $k$. The minimum number of perfect matchings in such a hypergraph on $n$ vertices is $(p+o(1))^{n/k}$ times their number in the complete $k$-uniform hypergraph. This is the count expected in a random hypergraph of density $p$. If $p>1-1/r$ and a hypergraph has edge density $\rho$, then its count is at least $(q-o(1))^{n/k}$ times the complete one, where
+
+$$q=p+\frac{(1-r(1-p))(\rho-p)}{1-r(\rho-p)}.$$
+
+For example, the cutoff is $2/3$ for triples with $d=1$, and also for $k=5$, $d=2$.
+
+## What was known
+
+[Gvozdić](https://arxiv.org/abs/2608.19345) (August 2026) introduced counting thresholds and proved the lower bound for $d\mid k$ and $p$ strictly above the cutoff. In particular the strict range for triples is his. New here are values of $d$ that do not divide $k$, the cutoff itself, and the gain from extra edge density. [Kwan, Safavi and Wang](https://arxiv.org/abs/2408.09589) proved the theorem that reduces the count to an entropy, and settled $d\ge k/2$. The question goes back to [Ferber, Hardiman and Mond](https://arxiv.org/abs/2110.15475). The paper gives exact references.
+
+## Scope
+
+The proof is a written argument that uses the cited theorems. It is not verified in Lean. Nothing is claimed below the cutoff. We make no claim of priority.
+
+`python3 -I -B check.py` uses only the standard library and takes under a second. It solves the coupling equations of Lemma 2 exactly in 60 random cases with unequal block sizes, and carries out the repair at the cutoff on a hypergraph with twelve vertices. These checks illustrate the proof and do not replace it.
+
+To typeset the paper, run `pdflatex -halt-on-error dense-matchings.tex` three times.
+
+AI systems developed the argument, the program and the text under Sinity's direction. There has been no independent human review. Code is released under [Apache 2.0](LICENSE), text under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

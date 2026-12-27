@@ -1,0 +1,319 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor}
+\definecolor{ink}{HTML}{135969}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={The number of perfect matchings in hypergraphs of large minimum degree},pdfauthor={Sinity}}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE The number of perfect matchings in\\[3pt] hypergraphs of large minimum degree\par}
+\medskip
+Sinity\par\smallskip
+{\small Research preprint \quad 27 December 2026}
+\end{center}
+\begin{abstract}
+Let $1\le d<k/2$ and $r=\lceil k/d\rceil$. We determine, up to a factor $(1+o(1))^n$, the least number of
+perfect matchings in a $k$-uniform hypergraph on $n$ vertices in which every $d$ vertices lie in at least a fraction
+$p\ge1-1/r$ of the possible edges. It is the expected number in a random hypergraph of
+density $p$. For $d$ dividing $k$ and $p>1-1/r$ this follows from work of Gvozdi\'c. New here are the values of $d$ that do not
+divide $k$, the endpoint $p=1-1/r$, and an explicit gain when the edge density exceeds $p$. The
+proof couples $r$ random lists of vertices whose lengths may differ. It uses the entropy theorem of Kwan, Safavi and Wang.
+\end{abstract}
+
+\section{The count and its normalization}
+Fix integers $1\le d<k/2$. Let $n$ tend to infinity through multiples of
+$k$, and put $N=n/k$, $L=\binom nk$. For a simple $k$-uniform hypergraph
+$G$ on $[n]$, write $\rho=|E(G)|/L$ and
+\[
+ p_d(G)=\min_{|S|=d}
+ \frac{|\{A\in E(G):S\subseteq A\}|}{\binom{n-d}{k-d}}.
+\]
+Let $\Phi(G)$ count partitions into edges. Write $K$ for the complete
+$k$-graph, so $\Phi(K)=n!/((k!)^N N!)$, and set
+$R(G)=(\Phi(G)/\Phi(K))^{1/N}$. Independent edges of probability $p$
+give expected count $p^N\Phi(K)$.
+
+\begin{theorem}\label{main}
+Put $r=\lceil k/d\rceil$ and $p_*=1-1/r$. For every fixed real
+$p_*\le p\le1$,
+\[
+ \min_{G:\,p_d(G)\ge p}R(G)=p+o(1).
+\]
+The $o(1)$ terms here and below depend only on $n$, $k$, $d$ and $p$.
+If $p>p_*$, every such $G$ satisfies
+\[
+ R(G)\ \ge\ p+\frac{(1-r(1-p))(\rho-p)}{1-r(\rho-p)}-o(1).
+\]
+\end{theorem}
+The denominator is positive since $\rho\le1$. Thus a fixed excess
+$\rho-p>0$ bounded away from zero gives an exponential improvement
+in the count. At equality we claim only the first conclusion.
+For triples the interval starts at $2/3$. For $k=5,d=2$ it also starts
+at $2/3$, using two pairs and one singleton.
+
+\newpage
+\section{Prior results and the entropy target}
+Ferber, Hardiman and Mond \cite[Section~5]{F} raised the extremal question
+revisited by Kwan, Safavi and Wang (KSW) \cite[Section~1.4]{K}: how few
+perfect matchings can a minimum $d$-degree force when $d<k/2$?
+Sauermann's example reported in \cite[Section~5]{F} rules out the random
+prediction in general, already for triples near the existence threshold.
+KSW prove the random lower bound for $d\ge k/2$
+\cite[Theorem 1.8]{K} and give the counting theorem used below.
+
+Gvozdi\'c \cite[Theorems 1.4 and 4.1]{G} already obtains the requisite
+entropy bound for $p_d(G)>(1-1/k)n/(n-1)$ and the asymptotic
+bound above $1-d/k$ by a fixed margin when $d\mid k$. In particular
+the strict range for triples is known. His proof of Theorem 2.1 also
+uses additive weights and a second moment. His reduction groups vertices
+into equal sets. Theorem 4.2 there permits reduction to $(k-\ell,d-\ell)$
+for $1\le\ell<d$. For instance, for $(5,2)$ that reduction gives $(4,1)$,
+hence the sufficient strict cutoff $3/4$. Here we obtain $2/3$ inclusive.
+Our argument works directly with different block sizes and retains
+the average forbidden mass in the estimate. In the notation of \cite{G}, Theorem~\ref{main} gives
+$\beta_d(k)\le1-1/\lceil k/d\rceil$ for the approximate counting threshold. We make no priority claim
+for cases obtainable by other reductions.
+
+\paragraph{The existence gap.}
+Let $\alpha=\alpha_d(k)$ be the limit of the least integer $d$-degree
+forcing a perfect matching divided by $\binom{n-d}{k-d}$
+\cite[Theorem 1.6]{K}. By K\"uhn, Osthus and Townsend
+\cite[Theorem 1.2]{T}, for the fixed integers under consideration,
+\[
+ \alpha<1-d/k\le 1-1/r=p_*\le p .
+\]
+(Han, Lu, Wang and Yuan \cite{H} have since announced the exact existence thresholds for large $n$.)
+This strict gap is needed both for counting and for the repair in
+Section~\ref{repair}. Neither step assumes a counting statement at
+the existence threshold.
+
+\paragraph{Reduction to a probability law.}
+A fractional perfect matching has weights $x_A\ge0$ on edges with
+$\sum_{A\ni v}x_A=1$ for every vertex. Write $h(G)$ for the maximum
+of $\sum_A x_A\log(1/x_A)$ over these weights, using natural logarithms
+and zero contribution at zero. KSW \cite[Theorem 1.7]{K}, with fixed
+$\gamma=(p-\alpha)/2$, gives $\log\Phi(G)=h(G)-(1-1/k)n+o(n)$
+for both $G$ and $K$. No extra regularity of our weights is required.
+
+Let $\nu$ be uniform on all $k$-sets. An edge law $Q$ with vertex
+inclusions $k/n$ gives $x=NQ$, of entropy $N(\log(L/N)-D(Q\|\nu))$,
+where $D(Q\|\nu)=\sum_{Q(A)>0} Q(A)\log(LQ(A))$.
+Uniform weights attain the maximum on $K$ since $\sum x_A=N$.
+Subtracting the formulas gives
+\begin{equation}\label{target}
+ \log R(G)\ge -D(Q\|\nu)+o(1).
+\end{equation}
+
+\newpage
+\section{A coupling with a second moment bound}
+Let $X_1,\ldots,X_r$ be independent variables on finite spaces with
+positive atom masses. Expectations refer to their product law $\mu$.
+A density $f\ge0$ preserves the marginal of each coordinate precisely
+when $\E[f\mid X_i]=1$ for each $i$. We allow a soft penalty to handle
+a small excess over the cutoff later.
+
+\begin{lemma}\label{couple}
+Suppose $0\le W\le1$, $\E[W\mid X_i]\le B<1/r$ for every $i$,
+and $e=\E W$. There is a density $f=(1-W)g$ preserving all these
+marginals with $0\le g\le r/(1-B)$ and
+\[
+ \E f^2\le 1/P,\qquad
+ P=\frac{1-rB+(r-1)e}{1-rB+re}
+   =1-B+\frac{(1-rB)(B-e)}{1-rB+re}.
+\]
+\end{lemma}
+\begin{proof}
+Seek functions $u_i=u_i(X_i)$ satisfying
+\[
+ u_i=\E\Big[W\Big(1+\sum_{j=1}^r u_j\Big)\,\Big|\,X_i\Big].
+\]
+The right side contracts the maximum of the sup norms by a factor
+at most $rB$ when applied to differences. Iteration from zero therefore
+converges to a nonnegative solution. Integration shows that the means
+of all $u_i$ have the same value $U$. Conditioning each product $Wu_j$
+on $X_j$ gives
+\[
+ U=e+\sum_j\E[Wu_j]\le e+rBU,\qquad U\le e/(1-rB).
+\]
+Put $M=1+(r-1)U$ and $g=(1+\sum_j u_j)/M$. Independence gives
+$\E[g\mid X_i]=1+u_i/M$, while the equations give
+$\E[Wg\mid X_i]=u_i/M$. Their difference proves the marginal equations.
+Since $g\ge(1+u_i)/M$, these imply
+$1\ge(1-B)(1+u_i)/M$. Summing over $i$ yields the asserted bound on $g$.
+
+Finally $f\le g$, and integrating each $fu_i$ using its marginal gives
+\[
+ \E f^2\le\E[fg]=\frac{1+rU}{1+(r-1)U}
+ \le\frac{1-rB+re}{1-rB+(r-1)e}.
+\]
+The middle fraction increases with $U$. The last step substitutes
+its upper bound.
+\end{proof}
+For an indicator $W$ with constant conditional means $B$, the uniform
+rescaling $(1-W)/(1-B)$ realizes the sharp value $1/(1-B)$ by
+Cauchy--Schwarz on the allowed set. At $B=1/r$ the weaker bound
+$1/(1-B)$ still follows by applying the lemma to $(1-t)W$ and taking
+a convergent subsequence of the bounded $g$ as $t\downarrow0$.
+In the application collisions can push the cap \emph{above} $1/r$.
+
+\newpage
+\section{From lists to edges}
+Partition $k$ positions into blocks of lengths $b_1,\ldots,b_r$,
+the first $r-1$ of size $d$ and the last of size $k-(r-1)d\in[1,d]$.
+Independently choose each $X_i$ uniformly among ordered lists of $b_i$
+distinct vertices. Let $C$ denote absence of cross-block collisions.
+By symmetry $\Prob(C\mid X_i)=\Prob(C)=c$ for each $i$. A union bound
+over pairs of positions gives
+\[
+ 1-\binom{k}{2}/n\le c\le1 .
+\]
+Call a tuple legal if $C$ holds and its union is an edge. With $W$ the
+indicator of illegality we have
+\begin{equation}\label{loads}
+ \E[W\mid X_i]\le B=1-cp,\qquad e=\E W=1-c\rho.
+\end{equation}
+Indeed, given $C$ the concatenation is a uniform injection. With one
+list fixed it gives a uniform completion of the underlying set. For a
+set of size $b_i\le d$, first extend it uniformly to size $d$, then
+uniformly to size $k$. The resulting completion is uniform by symmetry
+and is an edge with probability at least $p$.
+
+\paragraph{Projection.}
+For any density $h$ supported on legal tuples, let $Q$ be its image
+under the union map $A$. Under $\mu$ conditioned on $C$, the image is
+$\nu$. Thus its density ratio $H=Q/\nu$ satisfies
+\[
+ H(A)=c\,\E_\mu[h\mid C,A],\qquad
+ \E_\nu H^2\le c^2\E_\mu[h^2\mid C]=c\,\E_\mu h^2 .
+\]
+This follows by conditional Jensen. Applying Jensen under $Q$ yields
+\[D(Q\|\nu)=\E_Q\log H\le\log\E_\nu H^2.\]
+If $h$ preserves the block marginals, each vertex has inclusion
+probability $\sum_i b_i/n=k/n$, because the lists are disjoint under $h$.
+
+\paragraph{Strict range.}
+For fixed $p>p_*$ and large $n$, $B<1/r$. Take $h=f$ from
+Lemma~\ref{couple} with \eqref{loads}. Since $W$ is an indicator, this
+density vanishes on illegal tuples. By \eqref{target},
+$R(G)\ge P/c-o(1)$, where
+\[
+ \frac Pc=p+\frac{(1-r(1-cp))(\rho-p)}{1-rc(\rho-p)} .
+\]
+The denominator is at least $1-r(1-p)>0$. Replacing $c$ by $1$
+costs $O_{k,p}(1/n)$ uniformly in $\rho\in[p,1]$, proving the second
+assertion of Theorem~\ref{main} and the lower bound for this range.
+
+\newpage
+\section{Repair at the endpoint}\label{repair}
+Suppose $p=p_*$. Write $D_0=\binom k2$ and $t=(rD_0+1)/n$.
+For large $n$, $0<t<1$ and
+\[
+ (1-t)B\le(1-t)(1/r+D_0/n)<1/r .
+\]
+Apply Lemma~\ref{couple} to $(1-t)W$ with cap $(1-t)B$. It gives
+$\E f^2\le1/(1-(1-t)B)\le1/p$. On illegal tuples $f=tg\le tr/p$.
+Consequently $a_i=\E[fW\mid X_i]$ and $a=\E[fW]$ are $O_k(1/n)$
+uniformly, even for an individual value of a list.
+
+Use $h=f(1-W)/(1-a)$. Each block atom now has its original probability
+multiplied by $(1-a_i)/(1-a)=1+O_k(1/n)$. By projection and disjointness
+the resulting edge law $Q$ satisfies
+\[
+ q_v:=Q(v\in A)=\frac kn(1+O_k(1/n)),\qquad
+ D(Q\|\nu)\le\log\frac{c}{p(1-a)^2}.
+\]
+We need exact inclusions. Set $s=n^{-1/2}$ and prescribe
+\[
+ b_v=\frac{k/n-(1-s)q_v}{s}=\frac kn(1+O_k(n^{-1/2})),
+ \qquad \sum_v b_v=k.
+\]
+To realize these probabilities, choose a fixed $\eta>0$ so small that
+$1-(1-p)/(1-\eta)^{k-d}>\alpha$, possible since $p>\alpha$. Put
+$m=k\lfloor(1-\eta)n/k\rfloor$. For every $m$-set $S$,
+\[
+ p_d(G[S])\ge 1-(1-p)\frac{\binom{n-d}{k-d}}{\binom{m-d}{k-d}}
+ =1-\frac{1-p}{(1-\eta)^{k-d}}+o(1)
+\]
+because missing completions in $S$ are missing globally. Thus every
+such $S$ admits a perfect matching for all sufficiently large $n$.
+
+The numbers $z_v=mb_v/k$ lie in $[0,1]$ for large $n$ and sum to $m$.
+Partition $[0,m)$ into half-open intervals of lengths $z_v$. For uniform
+$U\in[0,1)$ select the intervals containing $U+j$, $0\le j<m$ integral.
+Each contains at most one point and has hit probability $z_v$ by summing
+its lengths in successive unit intervals. This selects an $m$-set.
+A uniform edge from a fixed perfect matching on that set has law $Q'$
+with inclusions $z_vk/m=b_v$.
+
+Now $\widetilde Q=(1-s)Q+sQ'$ has exact inclusions $k/n$. By convexity
+and $D(Q'\|\nu)\le\log L$,
+\[
+ D(\widetilde Q\|\nu)\le -\log p-2\log(1-a)+s\log L=-\log p+o(1).
+\]
+Equation~\eqref{target} gives the endpoint lower bound.
+
+\newpage
+\section{Sharpness and remaining range}
+For fixed $p<1$ use independent edges with probability $w=p+n^{-1/4}$
+for large $n$. Each $d$-degree is a sum of $\binom{n-d}{k-d}$
+independent indicators. Hoeffding's inequality and a union bound give
+\[
+ \Prob(p_d(G)<p)\le\binom nd
+ \exp\left(-2n^{-1/2}\binom{n-d}{k-d}\right)=o(1).
+\]
+The unconditional expected count is $\Phi(K)w^N$. By nonnegativity
+some successful graph has count at most this expectation divided by
+the success probability. Taking normalized $N$th roots gives the
+upper bound $p+o(1)$. For $p=1$ every edge is forced. The lower bounds
+apply along any sequence of minimizers, completing Theorem~\ref{main}.
+
+\paragraph{Why irregular hosts matter.}
+In triples take all edges meeting a set $X$ of size $9n/20$, with
+$60\mid n$, and put $Y=[n]\setminus X$, $D=\binom{n-1}2$.
+Vertices in $Y$ have degree $(279/400+o(1))D$, since the missing
+fraction tends to $(11/20)^2$. This exceeds the cutoff. A spanning
+regular subgraph of this asymptotic degree could lose only $o(nD)$
+incidences at $Y$. Yet each vertex of $X$ initially lies in
+$(319/400+o(1))D$ edges meeting $Y$, since the excluded fraction
+here tends to $(9/20)^2$. Reducing those degrees requires deleting
+$\Omega(nD)$ edges meeting $Y$, a contradiction. Thus simply extracting
+a regular subgraph and weighting its edges uniformly would not suffice.
+
+\paragraph{Question.}
+Gvozdi\'c \cite[Section~5]{G} believes that the cutoff $2/3$ for triples is
+not sharp and that $\beta_1(3)\approx0.61783$. Is there a fixed $\varepsilon>0$ for
+which the same sharp rate holds for every fixed
+$p\in[2/3-\varepsilon,2/3)$ for triples? The contraction used here
+fails to give a uniform estimate for a fixed excess in forbidden mass.
+
+\paragraph{Evidence and disclosure.}
+The proof is a written argument, not verified in Lean. It relies on the cited theorems of Kwan, Safavi and Wang and of K\"uhn, Osthus
+and Townsend. The accompanying program \texttt{check.py} solves the equations of Lemma~\ref{couple} exactly in small cases with unequal block sizes and
+carries out the endpoint repair on a hypergraph with twelve vertices. AI systems developed the argument, the program and the text
+under Sinity's direction. Other AI systems read the proof. There has been no independent human review. Literature searches on
+27 December 2026 were not exhaustive.
+
+\begin{thebibliography}{KSW}
+\small
+\bibitem[FHM]{F} A. Ferber, L. Hardiman and A. Mond.
+Counting Hamiltonian cycles in Dirac hypergraphs. \arx{2110.15475}.
+\bibitem[G]{G} S. Gvozdi\'c.
+Counting thresholds for perfect matchings in hypergraphs.
+\arx{2608.19345}.
+\bibitem[HLWY]{H} J. Han, H. Lu, B. Wang and F. Yuan.
+Exact minimum $d$-degree thresholds for hypergraph perfect matchings. \arx{2608.21347}.
+\bibitem[KOT]{T} D. K\"uhn, D. Osthus and T. Townsend.
+Fractional and integer matchings in uniform hypergraphs. \arx{1304.6901}.
+\bibitem[KSW]{K} M. Kwan, R. Safavi and Y. Wang.
+Counting perfect matchings in Dirac hypergraphs.
+\emph{Combinatorica} 46 (2026), article 5. \arx{2408.09589}.
+\end{thebibliography}
+\end{document}
