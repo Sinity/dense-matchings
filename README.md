@@ -63,3 +63,13 @@ Every edge must belong to at most one perfect matching, including any matching f
 Run `python3 -IB isolated/check.py` from the repository root with Python 3.10 or later. It checks all 2520 ordered partitions in 120 small illustrative filters, then the collision bound at 36 parameter pairs in the theorem’s range. To rebuild the PDF, run `pdflatex -halt-on-error isolated.tex` three times in the paper directory with TeX Live 2025.
 
 Written proof, no Lean verification. AI systems developed and checked this note under Sinity’s direction. No human peer review or priority claim. Code under Apache 2.0 and text under CC BY 4.0.
+
+## Counting perfect matchings without a three-by-three biclique
+
+[Preprint](biclique/biclique.pdf) · [LaTeX](biclique/biclique.tex) · [Exact checks](biclique/check.py)
+
+For simple graphs on 2n vertices with no K₃,₃ subgraph, the nth root of the maximum number of perfect matchings is asymptotic to (2n)^(2/3)/e. The upper bound follows the approach in the comments on [MathOverflow 410663](https://mathoverflow.net/questions/410663). For the lower bound we count matchings across many balanced cuts of one induced subgraph of Brown’s graph.
+
+Run `python3 -IB biclique/check.py` from the repository root with Python 3.10 or later. It checks all graphs on two, four and six vertices and the sphere construction at five primes. To rebuild the PDF, run `pdflatex -halt-on-error biclique.tex` three times in the paper directory with TeX Live 2025.
+
+Written proof, no Lean verification. AI systems developed and checked this note under Sinity’s direction. No human peer review or priority claim. Code under Apache 2.0 and text under CC BY 4.0.

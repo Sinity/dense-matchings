@@ -1,0 +1,123 @@
+% Copyright 2026 Sinity. CC BY 4.0
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\documentclass[11pt,a4paper]{article}
+\usepackage[hmargin=27mm,vmargin=24mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,xcolor,booktabs}
+\definecolor{ink}{HTML}{135675}
+\usepackage[colorlinks,allcolors=ink,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={Counting perfect matchings without a three-by-three biclique},pdfauthor={Sinity}}
+\title{Counting perfect matchings without a three-by-three biclique}
+\author{Sinity}
+\date{Research preprint \quad 28 December 2026}
+\raggedbottom
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $N=2n$. Among graphs on $N$ vertices containing no $K_{3,3}$ as a subgraph, the maximum number of perfect matchings has $n$th root asymptotic to $N^{2/3}/e$. The lower bound uses random balanced cuts of Brown's graph. Counting the cuts crossed by each matching recovers the factor of two lost in restricting to one cut.
+\end{abstract}
+
+\section{The normalization}
+Write $M(N)$ for this maximum over simple graphs. A perfect matching is an unordered partition into adjacent pairs. Extra edges inside either part of a forbidden biclique are allowed. The exclusion concerns subgraphs, not minors. Set $M(0)=1$. For $N=2n\ge2$ put
+\[
+ b=(N-1)^{2/3},\qquad
+ D=\min\left\{N-1,\frac{1+b+\sqrt{(1+b)^2+8(N-1)}}2\right\}.
+\]
+Let $f$ interpolate $\log(k!)/k$ linearly between successive positive integers, with natural logarithms.
+
+\medskip\noindent\textbf{Theorem.}
+\emph{For every even $N\ge2$ we have $M(N)\le\exp(nf(D))$. As $n\to\infty$,}
+\[
+ \frac{M(2n)^{1/n}}{n^{2/3}}\longrightarrow
+       \frac{2^{2/3}}e=0.5839\ldots\, .
+\]
+
+\paragraph{Earlier bounds.}
+Micha\l{} Oszmaniec asked for upper bounds in \href{https://mathoverflow.net/questions/410663}{MathOverflow 410663}. The \href{https://mathoverflow.net/posts/comments/1053678}{comment by alpmu} gives the route through an extremal edge bound and the \href{https://arxiv.org/abs/0803.2578}{Alon--Friedland inequality}. A \href{https://github.com/lefttosolve2/open-math-agents/blob/62fa0270cddd4fe2c0429cfe623c1a7a3b9a8de2/proofs/mo-410663.lean}{formal proof credited to @jpollard-cs} gives $M(2n)^3\le(64n^2)^n$. Thus the scale of the upper bound was known. With $2n$ vertices, the coefficient $1/2$ in the questioner's follow-up comment is too small even asymptotically.
+
+The ingredients are classical. We give details of the degree estimate to retain the leading constant. For the other direction we use \href{https://www.ias.edu/sites/default/files/LectureNotes_0.pdf#page=12}{Brown's finite-field construction} and derive the required mixing from a plane section argument. The same proof handles all sufficiently large even orders, without an assumption about prime powers among those orders.
+
+\newpage
+\section{An upper bound from common neighbours}
+Write $d_v$ for the degrees and $d$ for their mean. Fix $v$ and write $c_u$ for the number of neighbours common to $v$ and $u$. Each triple of neighbours of $v$ has at most one other common neighbour, since a third centre would give a biclique. Thus
+\[
+ \sum_{u\ne v}(c_u-2)_+^3\le6\sum_{u\ne v}\binom{c_u}3
+      \le6\binom{d_v}3\le d_v^3.
+\]
+By H\"older's inequality,
+\[
+ \sum_{x\sim v}(d_x-1)=\sum_{u\ne v}c_u\le 2(N-1)+b d_v.
+\]
+Sum over $v$ and use $\sum_v d_v^2\ge Nd^2$. This gives
+$d^2-(1+b)d\le2(N-1)$ and hence $d\le D$.
+
+If the graph has $P>0$ perfect matchings, the Alon--Friedland inequality gives
+\[
+        2\log P\le\sum_v f(d_v).
+\]
+Indeed, an ordered pair of perfect matchings forms doubled edges and alternating even cycles. Record the doubled edges as transpositions and direct each longer cycle so its least vertex exits along the first matching. This encodes the pair injectively as a permutation supported by the adjacency matrix. Br\'egman's bound on the permanent gives the inequality.
+
+For clarity, reveal a uniform supported permutation one row at a time in independent uniform random order. By the entropy chain rule the log of the permanent is at most the sum of expected logarithms of the numbers of available allowed columns. Conditional on the permutation, row $v$ has uniform rank among the rows taking its $d_v$ columns. Its contribution is therefore at most $f(d_v)$.
+
+The slopes
+\[
+ f(k+1)-f(k)=\frac{\sum_{i=1}^k i\log(1+1/i)}{k(k+1)}
+\]
+are positive and decreasing. The new numerator summand is at most one, less than twice the mean of the earlier summands since $(1+1/i)^i\ge2$. Jensen's inequality now yields $\log P\le n f(D)$. As $D=N^{2/3}+O(N^{1/3})$, Stirling's formula gives the required upper asymptotic.
+
+\paragraph{A necessary condition.}
+If $P^{1/n}\sim N^{2/3}/e$, the same argument forces $d\sim N^{2/3}$. The summed common-neighbour estimate gives $\sum_v d_v^2\le N((1+b)d+2(N-1))$, so $\sum_v(d_v-d)^2=o(N^{7/3})$.
+
+\newpage
+\section{A sphere with small codegrees}
+Choose an odd prime $p$ with $L=p^3\ge N$ and $L/N\to1$, possible by the prime number theorem. In $\mathbb F_p^3$ set $Q(x,y,z)=xy-z^2$. Choose $a$ with $-a$ nonsquare. Join points whose difference has $Q$-value $a$. The graph is regular of degree $d_0=p(p-1)$, since $x$ must be nonzero and $z$ is arbitrary.
+
+No affine line lies on the sphere $Q=a$. At a point $(x,y,z)$ of such a line its direction $(s,t,u)$ would satisfy $st=u^2$ and $sy+tx=2uz$. If $s\ne0$, substitution gives $Q=-(z-xu/s)^2$. If $s=0$, then $u=x=0$, again impossible.
+
+Three distinct collinear centres have no common neighbour. Otherwise the quadratic giving the value of $Q$ along their line relative to this neighbour would be constant at three points and hence everywhere. For three noncollinear centres, subtracting the equations gives two independent linear constraints by nondegeneracy of the polar form. A line meets the sphere at most twice. This proves the exclusion of $K_{3,3}$.
+
+\paragraph{Mixing without an eigenvalue calculation.}
+Two distinct centres have at most $p+2$ common neighbours. They lie on a plane section of the sphere. If it is nonempty, draw the $p+1$ lines in that plane through one of its points. Each contains at most one other point of the section.
+
+For a set $T$ of $t$ vertices write $g_T$ for the sum of their neighbourhood indicators minus the constant $td_0/L$. With the counting norm, the preceding pair bound gives
+\[
+ \|g_T\|_2^2\le td_0+t(t-1)(p+2)-t^2 d_0^2/L
+       \le td_0+4t^2\le 5p^3t ,
+\]
+since $d_0^2/L=p-2+1/p$. Thus for disjoint $T,Y$ with $|Y|=y$,
+\[
+ e(T,Y)\le d_0ty/L+\sqrt5\,p^{3/2}\sqrt{ty}.
+\]
+This weaker form of mixing suffices. It uses only an upper bound on the common neighbourhoods.
+
+\newpage
+\section{Many cuts of one graph}
+Choose disjoint $n$-sets $U,W$ uniformly as an ordered pair. Put
+\[
+ h=d_0n/L,\qquad E=3p^{3/2},\qquad r=\lfloor h-3E\rfloor .
+\]
+For large $p$ we have $r>0$ and $E=o(h)$. With probability $1-o(1)$ every vertex of either shore has between $h-E$ and $h+E$ neighbours across the cut. Indeed, conditional on membership of one shore, the opposite shore is a uniform sample of $n$ among $L-1$ sites. Equivalently sample $d_0$ positions without replacement among $L-1$ positions of which $n$ are marked. The mean differs from $h$ by less than one. Hoeffding's inequality gives failure probability at most $2\exp(-2(E-1)^2/d_0)$ per vertex, sufficient by a union bound.
+
+\paragraph{The regular factor.}
+Every such cut has a spanning $r$-regular bipartite subgraph. By integral max flow with capacity $r$ from the source to each left vertex and from each right vertex to the sink, and unit capacities on crossing edges, it suffices to show
+\[
+ e(X,Y)\ge r(x+y-n),\qquad X\subseteq U,\quad Y\subseteq W,
+ \quad x=|X|,\quad y=|Y|.
+\]
+Swap shores so $x\ge y$. Assume $x+y>n$ and write $T=U\setminus X$, $t=n-x<y$.
+
+If $y\le3n/4$, subtract the mixing upper bound for $e(T,Y)$ from $(h-E)y$. Since $d_0y/L\le3h/4$ and $\sqrt{ty}\le y$, the excess over $(h-3E)(y-t)$ is at least $(h/4-3E)t+Ey\ge0$. If $y>3n/4$, use $e(T,Y)\le(h+E)t$ instead. The excess is at least $2Ey-4Et\ge0$ since $t\le n-y$.
+
+\paragraph{Counting across cuts.}
+Averaging over the union $U\cup W$ gives one induced graph on $2n$ vertices for which a $1-o(1)$ fraction of the ordered balanced cuts have such a factor. Each factor supplies at least $n!(r/n)^n\ge(r/e)^n$ perfect matchings by the van der Waerden permanent bound. Every perfect matching of this same induced graph crosses exactly $2^n$ ordered cuts, choosing one endpoint from each pair for the first shore. Hence
+\[
+ M(2n)\ge(1-o(1))\binom{2n}n2^{-n}(r/e)^n.
+\]
+Taking $n$th roots gives the result since $2r\sim N^{2/3}$.
+
+\smallskip\noindent{\small AI systems developed and checked this argument under Sinity's direction. No human peer review or priority claim.}
+\end{document}
