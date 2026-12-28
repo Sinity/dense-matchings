@@ -4,7 +4,7 @@
 
 | Paper | Contents |
 | --- | --- |
-| [How many perfect matchings? Comparison with the random count](perfect-matchings/) ([PDF](perfect-matchings/perfect-matchings.pdf)) | Hypergraphs of large minimum degree have at least about as many perfect matchings as random ones, and graphs without *K*₃,₃ at most about as many. Also matchings that share no edges, random bipartite graphs with few matchings, and the permanent of random 0-1 matrices. |
+| [How many perfect matchings? Comparison with the random count](perfect-matchings/) ([PDF](perfect-matchings/perfect-matchings.pdf)) | Hypergraphs of large minimum degree have at least about as many perfect matchings as random ones, and graphs without *K*₃,₃ at most about as many. Also matchings that share no edges, random bipartite graphs with few matchings, and the permanent of random 0-1 matrices. The theorem on hypergraphs is [proved in Lean](lean/). |
 | [Fractionally balanced tripartite matchings](rainbow/) ([PDF](rainbow/rainbow.pdf)) | Conjecture 1.10 of Aharoni and coauthors on matchings in weighted three-partite hypergraphs. |
 
 The first paper replaces five earlier ones. Their files stay in place, and the sections below describe them:
@@ -42,7 +42,7 @@ For example, the cutoff is $2/3$ for triples with $d=1$, and also for $k=5$, $d=
 
 ### Scope
 
-The proof is a written argument that uses the cited theorems. [Lean](lean/) verifies the coupling in Lemma 2. The projection, repair and asymptotic count have written proofs. Nothing is claimed below the cutoff. We make no claim of priority.
+The proof in this edition is a written argument that uses the cited theorems. Of its steps [Lean](lean/) verifies the coupling in Lemma 2. The theorem itself is now proved in Lean in full, by another proof that does not use the cited theorems. This edition claims nothing below the cutoff. We make no claim of priority.
 
 `python3 -I -B check.py` uses only the standard library and takes under a second. It solves the coupling equations of Lemma 2 exactly in 60 random cases with unequal block sizes, and carries out the repair at the cutoff on a hypergraph with twelve vertices. These checks illustrate the proof and do not replace it.
 

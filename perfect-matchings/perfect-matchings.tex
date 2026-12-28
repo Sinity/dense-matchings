@@ -216,7 +216,7 @@
 \begin{document}
 \papertitle[25]{How many perfect matchings?\\ Comparison with the random count}{AI systems developed the proofs, programs and text under Sinity's direction.}
 \begin{abstract}
-A random host in which a fraction $p$ of all possible edges is present has on average $p^N$ times as many perfect matchings as the complete host, where $N$ is the number of edges of a matching. How far can other hosts be from this number? Let $1\le d<k/2$ and $r=\lceil k/d\rceil$. We show that a $k$-uniform hypergraph in which every $d$ vertices lie in at least a fraction $p\ge1-1/r$ of the possible edges has at least $(p-o(1))^N$ times the complete number, and more if its density exceeds $p$. A graph without $K_{3,3}$ has at most as many as a random graph with the extremal number of edges, up to a factor $(1+o(1))^N$, and this is attained. In a random bipartite graph with $n+n$ vertices and $Dn$ edges the number is smaller than $((1-\varepsilon)D/e)^n$ only if there is an isolated vertex, up to a relative error $o(1)$ in the probability. For random binary matrices we give the lognormal law with a rate and show that the leading binary digits of the permanent have no limiting distribution. At the other extreme, if no two perfect matchings share an edge, the trivial bound by the degree is nearly attained for large edges.
+A random host in which a fraction $p$ of all possible edges is present has on average $p^N$ times as many perfect matchings as the complete host, where $N$ is the number of edges of a matching. How far can other hosts be from this number? Let $1\le d<k/2$ and $r=\lceil k/d\rceil$. We show that a $k$-uniform hypergraph in which every $d$ vertices lie in at least a fraction $p\ge1-1/r$ of the possible edges has at least $(p-o(1))^N$ times the complete number, and more if its density exceeds $p$. This theorem is verified in Lean. A graph without $K_{3,3}$ has at most as many as a random graph with the extremal number of edges, up to a factor $(1+o(1))^N$, and this is attained. In a random bipartite graph with $n+n$ vertices and $Dn$ edges the number is smaller than $((1-\varepsilon)D/e)^n$ only if there is an isolated vertex, up to a relative error $o(1)$ in the probability. For random binary matrices we give the lognormal law with a rate and show that the leading binary digits of the permanent have no limiting distribution. At the other extreme, if no two perfect matchings share an edge, the trivial bound by the degree is nearly attained for large edges.
 \end{abstract}
 
 \section{Results}
@@ -240,7 +240,7 @@ If $p>p_*$, every such $G$ of density $\rho$ satisfies
 \]
 The $o(1)$ terms depend only on $n,k,d$ and $p$.
 \end{theorem}
-The denominator is positive since $\rho\le1$. Thus an excess $\rho-p$ bounded away from zero gives an exponential improvement. At $p=p_*$ we claim only the first conclusion. For triples and $d=1$ the interval starts at $2/3$. For $k=5$, $d=2$ it also starts at $2/3$, using two pairs and one single vertex.
+The denominator is positive since $\rho\le1$. Thus an excess $\rho-p$ bounded away from zero gives an exponential improvement. At $p=p_*$ we claim only the first conclusion. For triples and $d=1$ the interval starts at $2/3$. For $k=5$, $d=2$ it also starts at $2/3$, using two pairs and one single vertex. We give a short proof from two published theorems and, in Section~\ref{s:self}, a proof without them, which is verified in Lean. The second proof also covers $d\ge k/2$ above the cutoff and gives a bound slightly below it (Proposition~\ref{p:below}).
 
 \begin{theorem}\label{t:biclique}
 Let $M(N)$ be the largest number of perfect matchings in a graph on $N=2n$ vertices without $K_{3,3}$ as a subgraph. As $n\to\infty$,
@@ -441,6 +441,120 @@ The expected number of perfect matchings is $\Phi(K)w^N$. So some successful $G$
 
 \paragraph{Why irregular hosts matter.}
 For triples take all edges that meet a set $Y$ of $9n/20$ vertices, with $60\mid n$, and let $V$ be the other vertices and $D_1=\binom{n-1}2$. Vertices in $V$ have degree $(279/400+o(1))D_1$, since the missing fraction tends to $(11/20)^2$. This is above the cutoff. A spanning regular subgraph of this asymptotic degree could lose only $o(nD_1)$ incidences at $V$. Yet each vertex of $Y$ lies in $(319/400+o(1))D_1$ edges that meet $V$, since the excluded fraction here tends to $(9/20)^2$. Reducing those degrees requires deleting $\Omega(nD_1)$ edges that meet $V$, a contradiction. So it is not enough to extract a regular subgraph and to weight its edges uniformly.
+
+\subsection{A proof without the two cited theorems}\label{s:self}
+The proof above uses the counting theorem of Kwan, Safavi and Wang and the theorem of K\"uhn, Osthus and Townsend. Both can be replaced by direct arguments of a known kind. Cuckler and Kahn \cite{CK} and Kwan, Safavi and Wang \cite{K} also obtain their lower bounds from a random greedy process with weights, and the absorption follows H\`an, Person and Schacht \cite{HPS}. Here the weights come directly from Lemma~\ref{l:couple}, and an exact recursion controls the process. The proof below is the one that is checked in Lean. It also gives three additions to Theorem~\ref{t:dense}.
+\begin{proposition}\label{p:below}
+\begin{enumerate}
+\item If $p>p_*$, both assertions of Theorem~\ref{t:dense} hold for all $1\le d<k$.
+\item For $1\le d<k/2$ the error terms in $\min R(G)=p+o(1)$ can be chosen uniformly for $p_*\le p\le1$. More precisely, $R(G)\ge p_d(G)-o(1)$ for all $G$ with $p_d(G)\ge p_*$, where the error depends only on $n,k,d$.
+\item For $1\le d<k/2$ there is an explicit constant $C_r$ such that for every fixed $p$ with $p_*-\frac1{400r^6}\le p\le p_*$, all $G$ with $p_d(G)\ge p$ satisfy $R(G)\ge p_*-C_r(p_*-p)-o(1)$.
+\end{enumerate}
+\end{proposition}
+For $d\ge k/2$ we have $r=2$ and $p_*=1/2$ in (a), and there the random lower bound is Theorem~1.8 of Kwan, Safavi and Wang \cite{K}. The case $k=2$, $d=1$ concerns graphs on $n$ vertices with least degree at least $p(n-1)$ for a fixed $p>1/2$. There the random lower bound is due to Cuckler and Kahn \cite{CK}, also for $p=1/2$. By (c) the least value of $R$ is continuous at the cutoff. The constant $C_r$ is of order $r^{14}$, so the bound says something only for $p$ very close to~$p_*$.
+
+A \emph{row} is an ordered edge $y=(y_1,\dots,y_k)$ of $G$. An \emph{arrangement} places all $n=kN$ vertices in $N$ rows. Each perfect matching gives $N!\,(k!)^N$ arrangements, so
+\begin{equation}\label{e:rows}
+ R(G)^N=\frac{\Phi(G)}{\Phi(K)}=\frac{\#\{\text{arrangements}\}}{n!}.
+\end{equation}
+Let $U$ be a set of $kM$ vertices. We call a probability law $w$ on the rows inside $U$ \emph{$(\eta,D)$-flat} if each vertex of $U$ lies in the random row with probability between $(1-\eta)/M$ and $(1+\eta)/M$, and any two vertices with probability at most $D/M^2$. Its \emph{cost} is $(kM)_k\sum_yw(y)^2$, where $(m)_j=m(m-1)\cdots(m-j+1)$. The uniform law on all rows of a complete hypergraph has cost~$1$.
+
+\begin{proposition}\label{p:count}
+Fix $k$, $\delta>1/2$, $D$, $\alpha>0$ and $\theta<1$. There are $\eta>0$ and $N_0$ such that the following holds for $N\ge N_0$ and $\beta\ge1$. Suppose that every vertex is the first vertex of at least $\delta n^{k-1}$ rows. Suppose also that for every set $Z$ of at most $\alpha n$ vertices for which $n-|Z|$ is a positive multiple of~$k$, there is an $(\eta,D)$-flat law of cost at most $\beta$ on the rows outside~$Z$. Then $R(G)\ge\theta/\beta$.
+\end{proposition}
+\begin{proof}
+\emph{Random selection.} Let $w$ be a flat law of cost at most $\beta$ in a set $U$ of $kM$ vertices. Propose independent rows with law $w$ and accept a proposal if it is disjoint from all rows accepted before. So each accepted row is chosen among the free rows with probability proportional to~$w$. Let $U_s$ be the set of free vertices after $s$ proposals and $a_s(T)=\P(T\subseteq U_s)$. Conditioning on the last proposal gives the exact recursion
+\[
+ a_{s+1}(T)=a_s(T)-\sum_{y\cap T\ne\emptyset}w(y)\,a_s(T\cup y).
+\]
+Since $w$ is flat, a random row meets $T$ mostly in one vertex, and with probability close to $|T|/M$. So we compare $a_s(T)$ with $\varphi_s^{|T|}$, where $\varphi_0=1$ and $\varphi_{s+1}=\varphi_s-\varphi_s^k/M$. If $|a_s(T)-\varphi_s^{|T|}|\le E_s2^{|T|}$ for all $T$, the recursion gives
+\[
+ |a_{s+1}(T)-\varphi_{s+1}^{|T|}|\le E_s2^{|T|}+\frac{|T|}M\Bigl((1+\eta)2^{k-1}E_s2^{|T|}+\eta+\frac{(D+1)|T|}M\Bigr).
+\]
+The left side is at most~$1$. So only sets with $2^{|T|}\le1/E_s$ matter, and $\log(1/E_s)$ loses at most a proportion $O_k(1/M)$ in each step. Hence for fixed $C$ and $m$ we get $a_s(T)=\varphi_s^{|T|}+o(1)$ uniformly in $s\le CM$ and $|T|\le m$, as $\eta\to0$ and $M\to\infty$.
+
+Let $\mu_s$ be the total weight $w$ of the rows inside $U_s$. For $s\le CM$ the variables $\mu_s-\varphi_s^k$ and $|U_s|/(kM)-\varphi_s$ have second moments $o(1)$, because few pairs of rows or vertices meet. By Chebyshev's inequality at a bounded number of times and by monotonicity, both are small at all times $s\le CM$ with probability $1-o(1)$. As $\varphi_s$ is small for $s=CM$ and large $C$, for every fixed $\varepsilon>0$ the process then accepts at least $T=\lfloor(1-\varepsilon)M\rfloor$ rows, and just before each acceptance with $u$ free vertices the weight of the free rows is at least $(u/kM)^k-\varepsilon'$, with $\varepsilon'>0$ as small as we like.
+
+The expected sum of $w(y)$ over all accepted rows $y$ is
+\[
+ \sum_{s<CM}\sum_yw(y)^2a_s(y)\le\sum_yw(y)^2\sum_{s<CM}\bigl(\varphi_s^k+o(1)\bigr)\le(1+o(1))\,M\sum_yw(y)^2,
+\]
+since $\sum_s\varphi_s^k=M\sum_s(\varphi_s-\varphi_{s+1})\le M$. By Markov's inequality the sum is at most $(1+\varepsilon/2)M\sum_yw(y)^2$ with a probability that is bounded below. If this holds for the first $T$ accepted rows $e_1,\dots,e_T$, the inequality of arithmetic and geometric means gives
+\[
+ \prod_{j\le T}w(e_j)\le\Bigl(\frac{(1+\varepsilon/2)M}T\sum_yw(y)^2\Bigr)^T\le\Bigl(\frac{(1+\varepsilon/2)M\beta}{T\,(kM)_k}\Bigr)^T.
+\]
+The probability that the accepted rows begin with a given sequence $e_1,\dots,e_T$ is at most the product of the quotients of $w(e_j)$ by the weight of the rows that are free when $e_j$ is accepted. We compare the number of good sequences with the probability that one of them occurs, and use $(u)_k\le(kM)_k(u/kM)^k$ for the denominators. So with a constant $\kappa=\kappa(k,D,\varepsilon)>0$ and for large $M$ there are at least
+\begin{equation}\label{e:main}
+ \kappa\Bigl(\frac{(1-\varepsilon)T}{M\beta}\Bigr)^T(kM)_{kT}
+\end{equation}
+sequences of $T$ disjoint rows in~$U$.
+
+\emph{Absorption.} A \emph{block} is a $k$-tuple $b=(b_1,\dots,b_k)$ of disjoint rows. It \emph{absorbs} a $k$-tuple $t$ of vertices if the first vertices of $b_1,\dots,b_k$ form a row and each $b_l$ remains a row when its first vertex is replaced by~$t_l$. Exchanging $t$ with the first vertices of the block then gives $k+1$ rows on the same vertices. This is a variant of the structure in \cite{HPS}. Any two vertices $u,v$ have at least $(2\delta-1)n^{k-1}$ common completions to a row. So for every $t$ at least $cn^{k^2}$ of the $k$-tuples of rows, not necessarily disjoint, satisfy the condition, with $c=(2\delta-1)^k/2$: first choose the row of first vertices and then the other vertices of each~$b_l$. Let $q=\lfloor aN\rfloor$ with a small constant~$a$. Choosing the blocks one after the other gives at least $(x-O(an^{k^2}))^q$ families of $q$ disjoint blocks, where $x\ge cn^{k^2}$ is the number of $k$-tuples of rows. For fixed~$t$, at most $e^R(x-\frac c2n^{k^2})^q$ families have fewer than $R$ members that absorb~$t$. There are only $n^k$ tuples~$t$. So for small $a$ and large $N$ at least $\frac12(\frac c2n^{k^2})^q$ families have at least $cq/8$ members that absorb~$t$, for every~$t$.
+
+\emph{Assembly.} Choose such a family of blocks. Among the other $kM$ vertices, $M=N-kq$, choose $T=\lfloor(1-\varepsilon)M\rfloor$ disjoint rows by (\ref{e:main}). Put the remaining vertices in any order in $s=M-T$ tuples. Now exchange the $s$ tuples one after the other with absorbing blocks that have not been used. For small $\varepsilon$ there are always at least $cq/16$ choices. The exchange with a given block is an involution on the placements of all vertices, so a placement arises from at most $q$ others in each step. So the number of arrangements is at least
+\[
+ \Bigl(\frac c{16}\Bigr)^s\cdot\frac12\Bigl(\frac c2n^{k^2}\Bigr)^q\cdot\kappa\Bigl(\frac{(1-\varepsilon)T}{M\beta}\Bigr)^T(kM)_{kT}\,(ks)!\ \ge\ \Bigl(\frac\theta\beta\Bigr)^Nn!
+\]
+if $a$ and $\varepsilon$ are small and $N$ is large, because $n^{k^2q}(kM)_{kT}(ks)!=n^{k^2q}(kM)!\ge n!$ and $T\ge(1-2\varepsilon)M$. Now use (\ref{e:rows}).
+\end{proof}
+
+\paragraph{Flat laws above the cutoff.}
+Let $1\le d<k$ and $p>p_*$. Let $Z$ be a set of at most $\alpha n$ vertices such that $n'=n-|Z|=kM$ is a positive multiple of~$k$. We use the blocks of positions of Section~\ref{s:dense}, with independent uniform lists $X_1,\dots,X_r$ of vertices outside~$Z$. Let $W$ be the indicator of the event that the concatenation is not a row. Since at most $k\alpha n^{j}$ of the completions of a list by $j$ vertices meet~$Z$, we have
+\begin{equation}\label{e:load}
+ \E[W\mid X_i]\le1-p+\xi,\qquad\E W\le1-\rho+\xi,\qquad\xi=\frac{k^2}n+k\alpha .
+\end{equation}
+For small $\alpha$ and large $n$ the first bound is less than $1/r$. Let $f$ be the density of Lemma~\ref{l:couple}, and $w$ the law of the concatenation under~$f$. It gives weight only to rows. Each vertex is covered with probability $\sum_ib_i/n'=1/M$, and two vertices with probability at most $2\max f/M^2$, where $\max f\le r/(1-B)$ is bounded. Since $w(y)=f(y)/\prod_i(n')_{b_i}$ and $(n')_k\le\prod_i(n')_{b_i}$, the cost of $w$ is at most $\E f^2\le1/P_0$. This bound increases with $\E W$, so we may insert the bounds (\ref{e:load}). As $\xi\to0$, $P_0$ then tends to
+\[
+ p+\frac{(1-r(1-p))(\rho-p)}{1-r(\rho-p)}
+\]
+uniformly in $\rho\in[p,1]$. The number of rows with a given first vertex is at least $(p-k^2/n)n^{k-1}$, and $p>p_*\ge1/2$. So Proposition~\ref{p:count} with $\theta\to1$ gives the lower bounds for $p>p_*$ in Theorem~\ref{t:dense} and in (a). The upper bound in the subsection on sharpness holds for every $d<k$.
+
+\paragraph{Flat laws at the cutoff and slightly below.}
+Let $1\le d<k/2$, so that $r\ge3$. Now the bound for $\E[W\mid X_i]$ in (\ref{e:load}) is $1/r+\gamma$, where $\gamma>0$ is small. We do not ask for exact marginals. But the density has to stay bounded while the error of the marginals tends to zero, because $\eta$ in Proposition~\ref{p:count} depends on~$D$. This rests on the following fact about sums. If $y_1,\dots,y_r\ge0$ are independent and $\P(\sum_{j\ne i}y_j\ge1)\ge1-1/r$ for every $i$, then Markov's inequality, summed over $i$, gives $\sum_j\E y_j\ge1$. In fact there is a fixed gain.
+\begin{lemma}\label{l:stable}
+Let $r\ge3$ and $g=1/(100r^6)$. Let $y_1,\dots,y_r\ge0$ be independent random variables with finitely many values. If $\P(\sum_{j\ne i}y_j\ge1)\ge1-1/r-g$ for every~$i$, then $\sum_j\E y_j\ge1+g$.
+\end{lemma}
+\begin{proof}
+We may replace $y_j$ by $\min(y_j,1)$. Suppose that $e=\sum_j\E y_j<1+g$. Put $Z_i=\sum_{j\ne i}y_j$ and $u_i=\P(Z_i\ge1)$. Then $\E Z_i=e-\E y_i\ge u_i$, and the sum over $i$ of the differences is at most $(r-1)(1+g)-r(1-1/r-g)\le2rg$. So $\E Z_i-u_i\le2rg$ for every~$i$. As $0\le Z_i\le r-1$, we have $|Z_i(Z_i-1)|\le(r-1)(Z_i-1_{Z_i\ge1})$ and hence
+\[
+ \E|Z_i(Z_i-1)|\le2r^2g .
+\]
+Let $D(y)=\E|y-\E y|$. If $j,l\ne i$ are different, the mixed second difference of $z(z-1)$ in $y_j$ and $y_l$ is $2(y_j-y_j')(y_l-y_l')$. Averaging over independent copies $y_j',y_l'$ gives $D(y_j)D(y_l)\le2\,\E|Z_i(Z_i-1)|\le4r^2g$.
+
+On the other hand $\sum_{j\ne i}\E Z_j\ge(r-1)(1-1/r-g)$ and $\sum_j\E Z_j\le(r-1)(1+g)$, so $\E Z_i\le1-1/r+2rg\le1-1/(2r)$. Since $u_i\ge1/2$,
+\[
+ \sum_{j\ne i}D(y_j)\ge\E|Z_i-\E Z_i|\ge u_i(1-\E Z_i)\ge\frac1{4r}.
+\]
+So for every $i$ there is $j\ne i$ with $D(y_j)\ge1/(4r^2)$. Apply this to any index to find~$j$, and then to $j$ to find $l\ne j$. As $r\ge3$ there is an index $i$ different from both, and $1/(16r^4)\le4r^2g=1/(25r^4)$, a contradiction.
+\end{proof}
+\begin{lemma}\label{l:near}
+Let $r\ge3$, $g=1/(100r^6)$ and $H=2(1+1/g)/g$. Let $X_1,\dots,X_r$ be independent and uniform on finite sets, and let $W\in\{0,1\}$ satisfy $\E[W\mid X_i]\le1/r+\gamma$ for all $i$, where $0<\gamma\le g/2$. For every $\eta>0$ there is a function $f$ with $0\le f\le H$ that vanishes where $W=1$, such that $|\E[f\mid X_i]-1|\le\eta$ for all $i$ and
+\[
+ \E f^2\le\frac r{r-1}+8r^2\gamma H .
+\]
+\end{lemma}
+\begin{proof}
+Put $\varepsilon=\eta/H$. Let $w_i=w_i(X_i)$ minimize
+\[
+ \tfrac12\,\E\Bigl[(1-W)\Bigl(\sum_iw_i\Bigr)_+^2\Bigr]-\sum_i\E w_i+\frac\varepsilon2\sum_i\E w_i^2 ,
+\]
+and let $f=(1-W)(\sum_iw_i)_+$. A minimum exists because the last term dominates the linear one. Stationarity in the functions $w_i$ gives
+\begin{equation}\label{e:euler}
+ \E[f\mid X_i]=1-\varepsilon w_i .
+\end{equation}
+So all $w_i$ have the same mean, and $\sum_i\E[w_i(1-\varepsilon w_i)]=\E[f\sum_iw_i]=\E f^2$. In particular the common mean is nonnegative, and so are the maxima $s_i$ of the~$w_i$.
+
+\emph{The sum $S=\sum_is_i$ is at most~$H$.} Suppose $S>H$, and put $l=2/g$ and $y_i=(s_i-w_i)/(S-l)\ge0$. Fix $j$ and a value of $X_j$ with $w_j=s_j$. If $\sum_{i\ne j}y_i<1$, then $\sum_iw_i>l$, so that $W=1$ or $f>l$. By (\ref{e:euler}) the conditional mean of $f$ is at most~$1$, so $f>l$ has conditional probability at most $1/l=g/2$. As the $y_i$ with $i\ne j$ are independent of $X_j$, we get $\P(\sum_{i\ne j}y_i<1)\le1/r+\gamma+g/2\le1/r+g$. Lemma~\ref{l:stable} gives $S\ge\sum_i\E(s_i-w_i)\ge(1+g)(S-l)$, that is $S\le(1+g)l/g=H$, a contradiction.
+
+So $f\le H$. If some value of $w_i$ were less than $-H$, then $f$ would vanish for this value of $X_i$, but the right side of (\ref{e:euler}) would be positive. So $|w_i|\le H$, and (\ref{e:euler}) gives the bound for $\E[f\mid X_i]$.
+
+\emph{The second moment.} Let $f_1\ge0$ vanish where $W=1$ and satisfy $1-\zeta\le\E[f_1\mid X_i]\le1$. Then $f_1\sum_iw_i\le f_1f$ and
+\[
+ \sum_i\E w_i-\zeta S\le\sum_i\E\bigl[w_i\,\E[f_1\mid X_i]\bigr]\le\E[f_1f]\le\tfrac12\E f_1^2+\tfrac12\E f^2 .
+\]
+As $\E f^2\le\sum_i\E w_i$, it follows that $\E f^2\le\E f_1^2+2\zeta H$. To find such a function, apply Lemma~\ref{l:couple} to $(1-t)W$ with $t=2r\gamma$. The bound for the conditional means is now $B=(1-t)(1/r+\gamma)<1/r$. The lemma gives $g_1\le r/(1-B)\le2r$ such that $(1-(1-t)W)g_1$ has conditional means~$1$ and second moment at most $1/(1-B)\le r/(r-1)$. Let $f_1=(1-W)g_1$. The conditional means lose at most $t\cdot2r=4r^2\gamma=\zeta$.
+\end{proof}
+Dividing $f$ by its mean and passing to the law of the concatenation as before, we get an $(\eta',4H)$-flat law on the rows outside $Z$, with $\eta'$ as small as we like and cost at most $(\frac r{r-1}+8r^2\gamma H)(1+6\gamma)$. For $p=p_*$ we can take $\gamma$ as small as we like, by the choice of $\alpha$ and for large~$n$. Each vertex is the first vertex of at least $\frac35n^{k-1}$ rows, since $p_*\ge2/3$. So Proposition~\ref{p:count} gives $R(G)\ge(r-1)/r-o(1)=p_*-o(1)$. This proves Theorem~\ref{t:dense} without the two cited theorems. For $p=p_*-z$ with $z\le g/4$ we take $\gamma=z+\xi$ and get (c) with $C_r=12+56r^2H$. For (b) apply the lower bound to a finite set of values $p_*=p_0<\dots<p_m=1$ with steps at most~$\varepsilon$. If $p_j\le p_d(G)<p_{j+1}$, then $R(G)\ge p_j-\varepsilon\ge p_d(G)-2\varepsilon$ for $n\ge n_0(\varepsilon,k,d)$. In the same way the upper bounds for the finitely many $p_j$ give a uniform upper bound, as the minimum is monotone in~$p$.\qed
 
 \section{Graphs without \texorpdfstring{$K_{3,3}$}{K33}}\label{s:biclique}
 The two parts of a forbidden biclique may span further edges, so $K_{3,3}$ is excluded as a subgraph, not as an induced subgraph or minor. For $N=2n$ put
@@ -721,7 +835,7 @@ If this were $\log_2(a/b)$ for every $A>0$, differentiation would show that $F$ 
 \begin{question}
 Gvozdi\'c \cite[Section~5]{G} believes that the cutoff $2/3$ for triples in Theorem~\ref{t:dense} is not sharp and that $\beta_1(3)\approx0.61783$. Is there a fixed $\xi>0$ for which the random count is still the asymptotic minimum of $R$ for every fixed $p\in[2/3-\xi,2/3)$?
 \end{question}
-The contraction in Lemma~\ref{l:couple} fails to give a uniform estimate if the forbidden mass exceeds $1/r$ by a fixed amount.
+The contraction in Lemma~\ref{l:couple} fails to give a uniform estimate if the forbidden mass exceeds $1/r$ by a fixed amount. Proposition~\ref{p:below}(c) gives only a weaker bound there, which tends to $p_*$ as $p\uparrow p_*$.
 \begin{question}
 What is the exact value of $M(kr,r)$ \textup{\cite{MOisolated}}? Is the factor $\exp(O(\sqrt r\log k))$ in Theorem~\ref{t:isolated} necessary?
 \end{question}
@@ -731,12 +845,13 @@ What is the probability of $X\le((1-\varepsilon)D/e)^n$ if almost all cells are 
 In Theorem~\ref{t:tail} the constants depend on~$\delta$. For $j>n^2-n$ no vertex can be isolated.
 
 \section{What is verified}
-The file \lean{Coupling.lean} is public, in the directory \lean{lean} of \href{https://github.com/Sinity/dense-matchings}{\texttt{Sinity/dense-matchings}}, with a check script. It uses only the axioms \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}. The programs test finite steps in exact arithmetic. No proof depends on them. \texttt{dense.py} solves the equations of Lemma~\ref{l:couple} in cases with unequal blocks and carries out the repair on a hypergraph with twelve vertices. \texttt{biclique.py} checks all graphs with at most six vertices and the sphere for five primes. \texttt{isolated.py} filters the partitions of eight points and checks (\ref{e:collision}) at 36 pairs of parameters. \texttt{tail.py} enumerates all bipartite graphs with $n\le4$ and checks the structure used in Lemma~\ref{l:exist} and the inequalities for $\pi_j$. \texttt{permanent.py} checks the moments of Lemma~\ref{l:second} for all row sums with $n\le4$, and the averages of Theorem~\ref{t:dyadic} numerically.
+The Lean files are public, in the directory \lean{lean} of \href{https://github.com/Sinity/dense-matchings}{\texttt{Sinity/dense-matchings}}, with a check script. They use Mathlib and only the axioms \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}. The definitions of $p_d$, $\rho$, $\Phi$ and $R$ in \lean{Statement.lean} are those of this paper. The theorem \lean{plain} states Theorem~\ref{t:dense} once more in terms of Mathlib only. The programs test finite steps in exact arithmetic. No proof depends on them. \texttt{dense.py} solves the equations of Lemma~\ref{l:couple} in cases with unequal blocks and carries out the repair on a hypergraph with twelve vertices. \texttt{biclique.py} checks all graphs with at most six vertices and the sphere for five primes. \texttt{isolated.py} filters the partitions of eight points and checks (\ref{e:collision}) at 36 pairs of parameters. \texttt{tail.py} enumerates all bipartite graphs with $n\le4$ and checks the structure used in Lemma~\ref{l:exist} and the inequalities for $\pi_j$. \texttt{permanent.py} checks the moments of Lemma~\ref{l:second} for all row sums with $n\le4$, and the averages of Theorem~\ref{t:dyadic} numerically.
 \begin{center}\small
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{58mm}>{\raggedright\arraybackslash}p{88mm}@{}}\toprule
 Statement&State\\\midrule
 Lemma~\ref{l:couple}, for finite spaces with positive atoms, with the bound $1/P_0$ in its first form&Lean, \texttt{Coupling.fibers}. Pairwise independence of the coordinates suffices there\\
-The rest of the proof of Theorem~\ref{t:dense}&written. It uses the cited theorems of Kwan, Safavi and Wang and of K\"uhn, Osthus and Townsend\\
+Theorem~\ref{t:dense} and Proposition~\ref{p:below}, in full&Lean, \texttt{main}, \texttt{above}, \texttt{uniform}, \texttt{lower\_uniform} and \texttt{below} in the namespace \texttt{DenseMatchings}. The formal proof is the one in Section~\ref{s:self}. It assumes no unproved result\\
+The short proof of Theorem~\ref{t:dense}&written. It uses the cited theorems of Kwan, Safavi and Wang and of K\"uhn, Osthus and Townsend\\
 Theorems~\ref{t:biclique} to \ref{t:dyadic}&written\\\bottomrule
 \end{tabular}
 \end{center}
@@ -747,10 +862,12 @@ Theorems~\ref{t:biclique} to \ref{t:dyadic}&written\\\bottomrule
 \begin{thebibliography}{99}\setlength{\itemsep}{1pt}
 \bibitem{AF} N. Alon and S. Friedland, The maximum number of perfect matchings in graphs with a given degree sequence, \href{https://arxiv.org/abs/0803.2578}{arXiv:0803.2578}.
 \bibitem{Br} W. G. Brown, On graphs that do not contain a Thomsen graph, \emph{Canad. Math. Bull.} 9 (1966), 281--285. See also \href{https://www.ias.edu/sites/default/files/LectureNotes_0.pdf#page=12}{lecture notes, p.~12}.
+\bibitem{CK} B. Cuckler and J. Kahn, Hamiltonian cycles in Dirac graphs, \emph{Combinatorica} 29 (2009), 299--326.
 \bibitem{ER} P. Erd\H os and A. R\'enyi, \href{https://www.renyi.hu/~p_erdos/1964-14.pdf}{On random matrices}, 1964.
 \bibitem{F} A. Ferber, L. Hardiman and A. Mond, Counting Hamiltonian cycles in Dirac hypergraphs, \href{https://arxiv.org/abs/2110.15475}{arXiv:2110.15475}.
 \bibitem{G} S. Gvozdi\'c, Counting thresholds for perfect matchings in hypergraphs, \href{https://arxiv.org/abs/2608.19345}{arXiv:2608.19345}.
 \bibitem{H} J. Han, H. Lu, B. Wang and F. Yuan, Exact minimum $d$-degree thresholds for hypergraph perfect matchings, \href{https://arxiv.org/abs/2608.21347}{arXiv:2608.21347}.
+\bibitem{HPS} H. H\`an, Y. Person and M. Schacht, On perfect matchings in uniform hypergraphs with large minimum vertex degree, \emph{SIAM J. Discrete Math.} 23 (2009), 732--748.
 \bibitem{JP} \href{https://github.com/lefttosolve2/open-math-agents/blob/62fa0270cddd4fe2c0429cfe623c1a7a3b9a8de2/proofs/mo-410663.lean}{Formal proof for MathOverflow 410663}, credited to @jpollard-cs.
 \bibitem{T} D. K\"uhn, D. Osthus and T. Townsend, Fractional and integer matchings in uniform hypergraphs, \href{https://arxiv.org/abs/1304.6901}{arXiv:1304.6901}.
 \bibitem{K} M. Kwan, R. Safavi and Y. Wang, Counting perfect matchings in Dirac hypergraphs, \emph{Combinatorica} 46 (2026), article 5, \href{https://arxiv.org/abs/2408.09589}{arXiv:2408.09589}.

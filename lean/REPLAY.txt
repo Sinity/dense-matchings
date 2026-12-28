@@ -1,0 +1,115 @@
+# Clean replay, 28 December 2026, cloud container, Lean 4.37.1, Mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+# Command, in a Lake project with the pinned Mathlib: KERNEL=1 lake env bash check.sh
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Coupling.lean: OK
+Audit.lean: OK
+DenseMatchings/Blocks.lean: OK
+DenseMatchings/Count.lean: OK
+DenseMatchings/Degree.lean: OK
+DenseMatchings/End.lean: OK
+DenseMatchings/Fill.lean: OK
+DenseMatchings/Further.lean: OK
+DenseMatchings/Good.lean: OK
+DenseMatchings/Half.lean: OK
+DenseMatchings/Law.lean: OK
+DenseMatchings/Lower.lean: OK
+DenseMatchings/Main.lean: OK
+DenseMatchings/Moments.lean: OK
+DenseMatchings/Parts.lean: OK
+DenseMatchings/Plain.lean: OK
+DenseMatchings/Random.lean: OK
+DenseMatchings/Range.lean: OK
+DenseMatchings/Rate.lean: OK
+DenseMatchings/Reform.lean: OK
+DenseMatchings/Rich.lean: OK
+DenseMatchings/Select.lean: OK
+DenseMatchings/Slack.lean: OK
+DenseMatchings/Spread.lean: OK
+DenseMatchings/Stable.lean: OK
+DenseMatchings/Statement.lean: OK
+DenseMatchings/Strict.lean: OK
+DenseMatchings/Supply.lean: OK
+DenseMatchings/Swap.lean: OK
+DenseMatchings/Words.lean: OK
+lakefile.toml: OK
+lean-toolchain: OK
+Coupling.lean:145:76: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Coupling.lean:117:13: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Coupling.lean:117:13: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Coupling.lean:145:72: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Coupling.lean:145:76: warning: Unused tactic linter: `rfl` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Coupling.lean:233:19: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Coupling.lean:233:15: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Coupling.lean:233:19: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Compiled 29 modules.
+@plain : ∀ {k d : ℕ},
+  1 ≤ d →
+    2 * d < k →
+      ∀ {p : ℝ},
+        1 - 1 / ↑⌈↑k / ↑d⌉₊ ≤ p →
+          p ≤ 1 →
+            (∀ (c : ℝ),
+                0 ≤ c →
+                  c < p →
+                    ∃ N₀,
+                      ∀ N ≥ N₀,
+                        ∀ (E : Finset (Finset (Fin (k * N)))),
+                          (∀ A ∈ E, A.card = k) →
+                            (∀ (S : Finset (Fin (k * N))),
+                                S.card = d → p * ↑((k * N - d).choose (k - d)) ≤ ↑{A ∈ E | S ⊆ A}.card) →
+                              c ^ N * (↑(k * N)! / (↑k ! ^ N * ↑N !)) ≤ ↑{P | P.parts ⊆ E}.card) ∧
+              (∀ (c : ℝ),
+                  p < c →
+                    ∃ N₀,
+                      ∀ N ≥ N₀,
+                        ∃ E,
+                          (∀ A ∈ E, A.card = k) ∧
+                            (∀ (S : Finset (Fin (k * N))),
+                                S.card = d → p * ↑((k * N - d).choose (k - d)) ≤ ↑{A ∈ E | S ⊆ A}.card) ∧
+                              ↑{P | P.parts ⊆ E}.card ≤ c ^ N * (↑(k * N)! / (↑k ! ^ N * ↑N !))) ∧
+                (1 - 1 / ↑⌈↑k / ↑d⌉₊ < p →
+                  ∀ ε > 0,
+                    ∃ N₀,
+                      ∀ N ≥ N₀,
+                        ∀ (E : Finset (Finset (Fin (k * N)))),
+                          (∀ A ∈ E, A.card = k) →
+                            (∀ (S : Finset (Fin (k * N))),
+                                S.card = d → p * ↑((k * N - d).choose (k - d)) ≤ ↑{A ∈ E | S ⊆ A}.card) →
+                              ∀ (ρ : ℝ),
+                                ρ = ↑E.card / ↑((k * N).choose k) →
+                                  ∀ (c : ℝ),
+                                    0 ≤ c →
+                                      c ≤ p + (1 - ↑⌈↑k / ↑d⌉₊ * (1 - p)) * (ρ - p) / (1 - ↑⌈↑k / ↑d⌉₊ * (ρ - p)) - ε →
+                                        c ^ N * (↑(k * N)! / (↑k ! ^ N * ↑N !)) ≤ ↑{P | P.parts ⊆ E}.card)
+'Coupling.fibers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DenseMatchings.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DenseMatchings.plain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DenseMatchings.least_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DenseMatchings.complete_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DenseMatchings.count_partitions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DenseMatchings.above' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DenseMatchings.lower_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DenseMatchings.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DenseMatchings.below' depends on axioms: [propext, Classical.choice, Quot.sound]
+Verified 10 axiom reports.
+leanchecker accepted all modules.
+
+real	4m40.969s
+user	4m13.328s
+sys	2m44.247s

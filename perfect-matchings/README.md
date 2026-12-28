@@ -2,7 +2,7 @@
 
 **Sinity · 28 December 2026 · Research preprint**
 
-[Paper (PDF)](perfect-matchings.pdf) · [LaTeX](perfect-matchings.tex) · [Programs](programs/) · [Lean, coupling lemma](../lean/)
+[Paper (PDF)](perfect-matchings.pdf) · [LaTeX](perfect-matchings.tex) · [Programs](programs/) · [Lean](../lean/)
 
 If a random fraction *p* of all possible edges is present, a graph or hypergraph has on average *p*^*N* times as many perfect matchings as the complete one, where *N* is the number of edges in a matching. How far can other graphs be from this number?
 
@@ -12,7 +12,7 @@ If a random fraction *p* of all possible edges is present, a graph or hypergraph
 - **Random bipartite graphs** (Theorem 1.4 and Corollary 1.5). With a given number of edges, an isolated vertex is essentially the only way to have far fewer perfect matchings than expected. This includes [MathOverflow 236424](https://mathoverflow.net/questions/236424).
 - **Random matrices of zeros and ones** (Theorems 1.6 and 1.7). The permanent has a lognormal law with an explicit rate, and its leading binary digits have no limiting distribution. This answers [MathOverflow 392768](https://mathoverflow.net/questions/392768) in the asymptotic sense.
 
-Nothing is claimed in Theorem 1.1 for *p* below 1 − 1/*r*.
+Nothing is claimed in Theorem 1.1 for *p* below 1 − 1/*r*. The Lean files also contain a weaker bound slightly below this value.
 
 This paper replaces five earlier papers and notes. Their files stay in place.
 
@@ -30,9 +30,11 @@ This paper replaces five earlier papers and notes. Their files stay in place.
 
 ## What Lean proves
 
-[`Coupling.lean`](../lean/Coupling.lean) proves the coupling lemma in the proof of Theorem 1.1 (Lemma 3.1), for finite spaces, as `Coupling.fibers`. **All theorems have written proofs that are not in Lean.** Theorem 1.1 uses the published theorems of Kwan, Safavi and Wang and of Kühn, Osthus and Townsend.
+[`DenseMatchings.main`](../lean/DenseMatchings/Main.lean) is Theorem 1.1, in full and without further assumptions. The definitions are in [`Statement.lean`](../lean/DenseMatchings/Statement.lean), and [`plain`](../lean/DenseMatchings/Plain.lean) states the theorem in terms of Mathlib only. The formal proof does not use the published theorems of Kwan, Safavi and Wang and of Kühn, Osthus and Townsend. It also gives both assertions above the cutoff for all *d* < *k*, an error that does not depend on *p*, and a weaker bound slightly below the cutoff (`above`, `uniform`, `lower_uniform` and `below`). [`Coupling.fibers`](../lean/Coupling.lean) is the coupling lemma (Lemma 3.1) for finite spaces.
 
-A separate AI session of the same model family read the whole paper, tested its steps with a program of its own and rebuilt the Lean file. There was no human review, and we make no claim of priority.
+**The proof of Theorem 1.1 in Sections 3.1 to 3.5 and the proofs of all other theorems are written and not in Lean.** The proof in Sections 3.1 to 3.5 uses the two published theorems.
+
+Separate AI sessions of the same model family reviewed this paper. One read the whole first edition and tested its steps with a program of its own. Another derived Section 3.6 again line by line, compared the Lean statements with Theorem 1.1 and Proposition 3.2, rebuilt all Lean files and checked their axioms. There was no human review, and we make no claim of priority.
 
 ## Reproduce
 
