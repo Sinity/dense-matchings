@@ -43,3 +43,13 @@ For fixed 1 < b < a < 2, count the zero-one matrices whose permanent lies in som
 Run `python3 -IB dyadic/check.py` from the repository root with Python 3.10 or later. It checks the conditional first and second moments for every positive row-size profile through size four, the variance estimate on selected larger profiles, and a sample dyadic interval by enumeration. To rebuild the PDF, run `pdflatex -halt-on-error dyadic.tex` three times in the paper directory with TeX Live 2025.
 
 Written proof, no Lean verification. AI systems developed and checked this note under Sinity’s direction. No human peer review or priority claim. Code under Apache 2.0 and text under CC BY 4.0.
+
+## Few perfect matchings under an edge cap
+
+[Preprint](few/few.pdf) · [LaTeX](few/few.tex) · [Exact checks](few/check.py)
+
+Fix two labelled sides of size n. Count each simple graph with at most m edges once. The fraction with at most n^α perfect matchings, for any fixed α > 0, is asymptotic to the fraction with an isolated vertex. The estimate has relative error tending to zero uniformly in m, even for an exponentially small fraction. This includes the power caps in [MathOverflow 236424](https://mathoverflow.net/questions/236424) under the stated labelling convention. The classical existence threshold for a fixed number of edges is due to Erdős and Rényi.
+
+Run `python3 -IB few/check.py` from the repository root with Python 3.10 or later. This enumerates every graph through n = 4 at α = 1 and checks a stronger discrete form of the counting bound through n = 8. To rebuild the PDF, run `pdflatex -halt-on-error few.tex` three times in the paper directory with TeX Live 2025.
+
+Written proof, no Lean verification. AI systems developed and checked this note under Sinity’s direction. No human peer review or priority claim. Code under Apache 2.0 and text under CC BY 4.0.

@@ -1,0 +1,119 @@
+% Copyright 2026 Sinity. CC BY 4.0
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\documentclass[11pt,a4paper]{article}
+\usepackage[hmargin=27mm,vmargin=24mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,xcolor,booktabs}
+\definecolor{ink}{HTML}{135675}
+\usepackage[colorlinks,allcolors=ink,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={Few perfect matchings under an edge cap},pdfauthor={Sinity}}
+\title{Few perfect matchings under an edge cap}
+\author{Sinity}
+\date{Research preprint \quad 28 December 2026}
+\raggedbottom
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\begin{document}
+\maketitle
+\begin{abstract}
+Choose a simple bipartite graph uniformly from those on two fixed labelled sides of size $n$ with at most $m$ edges. For any fixed $\alpha>0$, the probability of at most $n^\alpha$ perfect matchings is asymptotic to the probability of an isolated vertex. We give one relative estimate for every cap, including the transition and exponentially rare events.
+\end{abstract}
+
+\section{The lower tail}
+Write $X$ for the number of perfect matchings, $Z$ for the number of isolated vertices, $N=n^2$, $D=m/n$ and
+\[
+ B(H,s)=\sum_{0\le j\le s}\binom Hj,\qquad
+ p_0=\frac{B(N-n,m)}{B(N,m)} .
+\]
+Impossible binomial coefficients vanish. Thus $p_0$ is the probability that a given vertex is isolated.
+
+\medskip\noindent\textbf{Theorem.} \emph{For fixed $\alpha>0$, uniformly in integers $0\le m\le N$,}
+\[
+ \PP(X\le n^\alpha)\sim\PP(Z>0)\sim 1-\exp(-2np_0).
+\]
+In particular at $m=n(\log n+s+o(1))$ the limit is $1-\exp(-2e^{-s})$ for each real $s$. For the power caps $m=\lfloor cn^\beta\rfloor$ of \href{https://mathoverflow.net/questions/236424}{MathOverflow 236424}, with $c>0$ fixed and the labelling convention above, the answer is
+\[
+\PP(X\le n^\alpha)=
+\begin{cases}
+1-\exp(-\Omega_c(n)) & \beta=1,\\
+(1+o(1))\,2np_0 & 1<\beta\le 3/2 .
+\end{cases}
+\]
+The transition for existence at a fixed edge count is classical, see Erd\H{o}s and R\'enyi, \href{https://www.renyi.hu/~p_erdos/1964-14.pdf}{\emph{On random matrices}} (1964). Here the length is random, and the relative comparison also accounts for graphs having a positive but small number of matchings.
+
+\paragraph{Linear caps.} For \(m<n\) a matching is impossible. At \(m=O(n)\) it suffices to bound the probability of hitting all rows at exactly \(m\) edges by monotonicity under random ordering of cells. Draw cells independently with replacement. Conditional on distinctness we get the desired uniform subset, and distinctness has probability bounded below since \(m=O(n)\). With a Poisson number of draws of mean \(m>0\) the all-row probability is \((1-e^{-m/n})^n\) by independent splitting. Conditioning back on exactly \(m\) draws costs \(O(\sqrt{m})\) by Stirling.
+
+\newpage
+\section{Large caps}
+Assume $D\ge100\log n$. Put $d=\lfloor10^{-4}D\rfloor$. We will show that outside a set of probability $o(p_0)$ every graph without isolates has an edge whose removal, together with its two ends, leaves a spanning $d$-regular subgraph. By the van der Waerden permanent bound, a $d$-regular bipartite graph on two sides of size $t$ has at least $d^t t!/t^t\ge(d/e)^t$ perfect matchings. Take $t=n-1$ and extend each matching by the removed edge. This gives more than $n^\alpha$ matchings for large $n$.
+
+\paragraph{A counting estimate.} A fixed set of \(P\) cells with \(n\le P\le N/2\) has at most \(h\) occupied with probability at most
+\[
+ p_0\exp[-(P-n)D/(2n)]
+       \sum_{j=0}^h \binom Pj (4m/N)^j .                 \tag{1}
+\]
+Indeed the exact numerator is \(\sum_j\binom Pj B(N-P,m-j)\). If \(m<N/4\), consecutive downward ratios of these cumulative counts are at most \(m/(N-P-m+1)\le4m/N\), by comparing shifted binomial terms. For larger \(m\) use the trivial ratio one. Each removal of an available cell from \(H\le N\) cells costs a factor at most \(1-m/(2N)\) in \(B(H,m)\). The chance the cell was present is \(B(H-1,m-1)/B(H,m)\), at least \(m/(H+m)\) when \(m\le H\) by comparing the last binomial term with its predecessor, and \(1/2\) otherwise. This also shows \(p_0\le e^{-D/2}\).
+
+\paragraph{Two negligible events.}
+
+\begin{enumerate}
+\item Two vertices have degrees at most \(d\). Use their incident cells, \(P=2n\) or \(2n-1\), \(h=2d\).
+\item A rectangle with smaller side \(a\ge2\), larger side \(b\), \(a+b\ge n\), contains at most \(da\) edges. Use any predetermined \(P=\min(ab,\lfloor N/2\rfloor)\) of its cells and \(h=da\).
+
+\end{enumerate}
+For both tests (take \(a=2\) in the first), \(P-n\ge an/5\) for large \(n\). For \(a=2,3\) use \(b\ge n-a\), otherwise \(b\ge n/2\). Also \(P\le an\). By (1) each probability is at most
+\[
+ p_0 e^{-aD/10}(1+h)(4eaD/h)^h \le p_0 e^{-aD/12}
+\]
+for large \(n\), since \(h\le10^{-4}aD\) and \(x\log(4eaD/x)\) increases on this range. There are \(O(n^2)\) vertex pairs, and for each \(a\) at most \(2n^{2a+1}\) rectangles by choosing the smaller side and the complement of the larger one. Summation gives \(o(p_0)\), also for the **sum** of pair probabilities, so inclusion-exclusion gives isolation probability \(2np_0+o(p_0)\).
+
+\paragraph{The deletion.} Outside these two events and without isolates, take any edge through the sole possible vertex of degree at most \(d\), or any edge if none. After deleting its ends every remaining degree is at least \(d\). For subsets on the two remaining sides of sizes \(a\le b\) with \(a+b>n-1\), their edge count is at least \(d(a+b-(n-1))\). For \(a=1\) use the degree bound, otherwise use the rectangle test. These are exactly the nontrivial cuts in the integral flow problem with source and sink arcs of capacity \(d\) at vertices and unit capacity across present edges. Thus there is a spanning \(d\)-factor on the remainder. This proves the relative estimate since $p_0\le e^{-D/2}$ gives $np_0=o(1)$.
+
+\newpage
+\section{Through the transition}
+
+Let \(D\le100\log n\). In this range \(p_0=(1+o(1))e^{-D}\) uniformly. In numerator and denominator the last binomial term dominates by the geometric ratio \(O(\log n/n)\). The ratio of last terms is \(\prod_{j<m}(1-n/(N-j))\), whose logarithm is \(-D+O((1+D)^2/n)\).
+
+First consider independent cells with probability \(p=\lambda/n\), \(0\le\lambda\le101\log n\). Write \(Z\) for the number of isolated vertices. We claim
+\[
+  \Pr(Z>0)\sim 1-\exp(-2ne^{-\lambda}).
+\]
+For \(ne^{-\lambda}\to\infty\) use independence of row isolations. If this scale tends to a finite positive constant, use the fixed factorial moments
+\[
+  \mathbb E[(Z)_k]=\sum_{a+b=k}\binom ka(n)_a(n)_b(1-p)^{kn-ab}
+      \sim (2ne^{-\lambda})^k .
+\]
+Here the subscript means falling factorial. Inclusion-exclusion truncated at successive even and odd orders and then taking the order to infinity gives the assertion. If the scale goes to zero just the first two terms give the relative result. These cases suffice by subsequences.
+
+\subsection{Clearing sparse vertices}
+
+It remains to show that when \(ne^{-\lambda}\) is bounded, the event of at most \(n^\alpha\) matchings **without** an isolate has probability \(o(ne^{-\lambda})\). Here \(\lambda\ge\log n-O(1)\). Call a vertex low if its degree is at most \(\lambda/100\).
+
+\begin{itemize}
+\item Except with probability \(O(n\lambda^4 e^{-1.8\lambda})=o(ne^{-\lambda})\), no two distinct low vertices are at distance at most four. Indeed sum over simple paths of lengths 1 to 4, with at most \(2n^{j+1}\) choices and probability \(p^j\) for length \(j\). Remove all path vertices when testing the endpoints' degrees to outside. These two sets of trials are independent of each other and the path. Each lower tail is at most \(e^{-.9\lambda}\), since for \(X\) a sum of at least \(n-5\) such Bernoulli trials,
+\(\Pr(X\le\lambda/100)\le e^{4\lambda/100}\mathbb E e^{-4X}\le \exp(.04\lambda-(1-e^{-4})(n-5)p)\).
+\item The event of \(n/2\) or more low vertices has probability at most \(2\cdot 2^n e^{-.9\lambda n/4}\) since degrees on the same side are independent. This and the next two exceptional probabilities are smaller than every inverse polynomial.
+\item Fix \(\eta=10^{-8}\). No two opposite sets of size \(a\le\eta n\), \(a\ge1\), span at least \(\lambda a/200\) edges, except with probability at most
+\[
+ \sum_{1\le a\le\eta n}(en/a)^{2a}
+                  (200ea/n)^{\lambda a/200}.
+\]
+This follows by choosing the edges up to the ceiling of the threshold. In this range \(200ea/n\le(a/n)^{1/2}\). For large \(n\) each summand is bounded by \(\exp[-\lambda a\log(n/a)/800]\). The minimum of \(a\log(n/a)\) on this interval is \(\log n\).
+\item Every rectangle with \(a\ge\eta n\) rows and \(b\ge n/4\) columns has more than \(a\lambda/8\) edges, in either orientation, except with probability at most \(2\cdot4^n\exp(-\eta n\lambda/32)\) by the binomial half-mean bound. The mean is at least \(a\lambda/4\).
+
+\end{itemize}
+Outside these exceptions and without isolates, choose one incident edge at each low vertex. These edges are disjoint. Delete their ends, leaving two sides of common size \(t\ge n/2\). Each remaining vertex loses at most one neighbour, since two neighbours lost to distinct chosen edges would put their low ends at distance at most four. Remaining degrees exceed \(\lambda/100-1\).
+
+\newpage
+\paragraph{The remaining graph.} Use the same flow cuts as above with \(d'=\lfloor\lambda/1000\rfloor\). For \(a\le b\) and \(a+b>t\), the larger side has size at least \(n/4\). For \(a\ge\eta n\) use the large rectangle estimate. For smaller \(a\), the complement of the larger side has size less than \(a\), so by padding it the small rectangle estimate bounds the lost edge count by \(\lambda a/200\). In both cases the cut has at least \(ad'\) edges for large \(n\). Thus a \(d'\)-factor remains and each of its at least \((d'/e)^t>n^\alpha\) perfect matchings extends by the chosen edges. This proves the needed error bound.
+
+\subsection{Passing to the capped law}
+
+Couple by a uniform random ordering of all \(N\) cells, taking initial segments. The length \(J\) for the capped law has masses \(\binom Nj/B(N,m)\) for \(0\le j\le m\). Take independent binomial lengths with means \(n(D\pm n^{-1/4})\), truncating the lower mean at zero. Except with probability smaller than every inverse polynomial these bracket \(J\). Indeed \(m-J> n^{3/4}/2\) has at most a geometric tail by consecutive ratios, and deviations above \(n^{3/4}/2\) from either binomial mean have probability \(\exp(-\Omega(n^{1/2}/\log n))\) by the binomial tail bound. These lengths are independent of the order.
+
+The event of few perfect matchings decreases with the length. Both independent-cell calculations give the same equivalent, since replacing \(D\) by \(D+o(1)\) changes \(1-\exp(-2ne^{-D})\) by a factor \(1+o(1)\) by concavity. The same argument applies separately to isolation, which also decreases with length. The sandwich error is negligible even at \(D=100\log n\). Together with the large-cap result this proves the uniform version. In both regimes the leading event is isolation.
+
+\paragraph{Verification.} The accompanying program enumerates graphs through $n=4$ and checks a discrete strengthening of (1) through $n=8$. These finite tests supplement the proof. AI systems developed and checked this note under Sinity's direction. No human peer review or priority claim.
+\end{document}
