@@ -53,3 +53,13 @@ Fix two labelled sides of size n. Count each simple graph with at most m edges o
 Run `python3 -IB few/check.py` from the repository root with Python 3.10 or later. This enumerates every graph through n = 4 at α = 1 and checks a stronger discrete form of the counting bound through n = 8. To rebuild the PDF, run `pdflatex -halt-on-error few.tex` three times in the paper directory with TeX Live 2025.
 
 Written proof, no Lean verification. AI systems developed and checked this note under Sinity’s direction. No human peer review or priority claim. Code under Apache 2.0 and text under CC BY 4.0.
+
+## Perfect matchings that share no edges
+
+[Preprint](isolated/isolated.pdf) · [LaTeX](isolated/isolated.tex) · [Exact checks](isolated/check.py)
+
+Every edge must belong to at most one perfect matching, including any matching formed by mixing edges of the intended ones. With k ≥ 3 edges of size r per matching and r − 1 ≥ 32 log(2k), the maximum number of perfect matchings is within a factor exp(O(√r log k)) of the degree bound. This addresses the large-edge regime of [MathOverflow 347793](https://mathoverflow.net/questions/347793). The exact maximum remains open in general. The ordered partition method and the fixed-k rate have precedents in [Vrana and Christandl, Theorem 11](https://arxiv.org/pdf/1310.3244#page=9).
+
+Run `python3 -IB isolated/check.py` from the repository root with Python 3.10 or later. It checks all 2520 ordered partitions in 120 small illustrative filters, then the collision bound at 36 parameter pairs in the theorem’s range. To rebuild the PDF, run `pdflatex -halt-on-error isolated.tex` three times in the paper directory with TeX Live 2025.
+
+Written proof, no Lean verification. AI systems developed and checked this note under Sinity’s direction. No human peer review or priority claim. Code under Apache 2.0 and text under CC BY 4.0.

@@ -1,0 +1,102 @@
+% Copyright 2026 Sinity. CC BY 4.0
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\documentclass[11pt,a4paper]{article}
+\usepackage[hmargin=27mm,vmargin=24mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,xcolor,booktabs}
+\definecolor{ink}{HTML}{135675}
+\usepackage[colorlinks,allcolors=ink,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={Perfect matchings that share no edges},pdfauthor={Sinity}}
+\title{Perfect matchings that share no edges}
+\author{Sinity}
+\date{Research preprint \quad 28 December 2026}
+\raggedbottom
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\begin{document}
+\maketitle
+\begin{abstract}
+How many perfect matchings can a uniform hypergraph have if no edge belongs to two of them? We give a lower bound within a factor $\exp(O(\sqrt r\log k))$ of the degree bound when a matching has $k$ edges of size $r$ and $r-1\ge32\log(2k)$. The proof counts collisions one connected component at a time.
+\end{abstract}
+
+\section{An extremal question}
+Let $M(kr,r)$ be the largest number of perfect matchings in a simple $r$-uniform hypergraph on $kr$ vertices in which distinct perfect matchings are edge-disjoint. We impose this condition on \emph{all} perfect matchings. A family of edge-disjoint matchings need not work, since its union might admit additional matchings.
+
+The question of the exact maximum is \href{https://mathoverflow.net/questions/347793}{MathOverflow 347793}. For $k=2$ take all $r$-sets, since each has just one complement. The question credits Ilya Bogdanov with the graph case. We treat large $r$, allowing $k$ to grow. All logs are natural.
+
+\medskip\noindent\textbf{Theorem.} \emph{For $k\ge3$ and $t=r-1\ge32\log(2k)$, with an absolute constant $C$,}
+\[
+ \binom{kr-1}{r-1}\exp(-C\sqrt t\log k)
+   \ \le\ M(kr,r)\ \le\ \binom{kr-1}{r-1}.
+\]
+\emph{In particular for each fixed $k\ge3$,}
+\[
+ \lim_{r\to\infty} M(kr,r)^{1/r}=\frac{k^k}{(k-1)^{k-1}} .
+\]
+The upper bound counts the possible edges through one vertex. The limit follows by Stirling's formula. We do not determine the exact maximum.
+
+\paragraph{Relation to earlier work.}
+The lower bound uses the average-free sets and isolation method of Coppersmith and Winograd in its multipartite form. In particular compare Vrana and Christandl, \href{https://arxiv.org/pdf/1310.3244#page=9}{\emph{Asymptotic entanglement transformation between W and GHZ states}}, Theorem 11. Their balanced binary strings, with the zero positions as blocks, encode the same ordered partitions below. The fixed-$k$ exponential rate is the corresponding entropy rate. Our purpose is a direct hypergraph bound with explicit dependence on both parameters.
+
+\newpage
+\section{Filtering ordered partitions}
+Reserve $k$ vertices as anchors. Every edge will contain one anchor and $t$ of the remaining $kt$ points. A perfect matching is an ordered partition $P=(P_1,\ldots,P_k)$ into $t$-sets, with $P_i$ assigned to anchor $i$. Put
+\[
+  D_b=(bt)!/(t!)^b,\qquad
+  m=\left\lceil(4kD_{k-1})^{1/(k-2)}\right\rceil .
+\]
+There are $D_k$ possible partitions. The unrounded modulus is at least $k$. Indeed $D_{k-1}\ge((k-1)!)^t$ by putting one point of each of $t$ layers into each block, and $(k-1)!\ge(k-1)^{(k-1)/2}$ by pairing factors $i$ and $k-i$. Also $D_{k-1}\le(k-1)^{(k-1)t}$, so $\log m=O(t\log k)$.
+
+\paragraph{An average-free set.}
+Choose a set $S$ of integers in $[0,m/k)$ such that
+\[
+ s_1+\cdots+s_{k-1}=(k-1)s_k,\qquad s_i\in S
+ \quad\Longrightarrow\quad s_1=\cdots=s_k .
+\]
+Repetitions are allowed. We can ensure $|S|\ge m\exp(-O(\sqrt t\log k))$. Here are details of the sphere construction. Set
+\[
+ d=\lceil\sqrt t\rceil,\qquad H=\lfloor(m/k)^{1/d}\rfloor .
+\]
+Take $d$ base-$H$ digits less than $\lceil H/k\rceil$, retaining a largest class of digit vectors of equal squared norm. There is no carry in either sum. Strict convexity of squared norm forces equality of the vectors if their average has the same norm. The size is at least
+\[
+ \frac{(H/k)^d}{1+dH^2}.
+\]
+Use $H^d\ge m/(k2^d)$ and $\log H\le(\log m)/d$ to obtain the estimate. The factorial lower bound above gives $H\ge2$ in our range.
+
+\paragraph{Random labels.}
+Give the ordinary points independent uniform weights modulo $m$, and let $h(U)$ be their sum on $U$. Choose $k-1$ independent uniform offsets $a_i$, independently of the weights. Set $a_k$ so that $\sum_i a_i=-h(\text{all points})$. At anchor $i$ keep a block $U$ when
+\[
+ h(U)+a_i\in S\quad (i<k),\qquad h(U)+a_k\in -(k-1)S\quad (i=k).
+\]
+In each surviving partition all labels come from a common $s\in S$. Indeed the congruence lifts to equality by the range of $S$. For every assignment of weights, the first $k-1$ offsets give a fixed partition survival probability $|S|/m^{k-1}$. Conditional on its survival, the point weights are therefore still independent uniform.
+
+\newpage
+\section{Removing collisions}
+Fix a surviving $P$. Suppose another survivor $Q$ shares an edge with $P$. Its common label must be the same, even if the shared edge is at the last anchor, since $(k-1)s$ lies in $[0,m)$. Hence $h(P_i)=h(Q_i)$ for all $i$.
+
+Draw an arrow for every moved point from its old block to its new block. A shared block is isolated. Since $Q\ne P$, there is a connected component of size $2\le b\le k-1$ when directions are ignored. Consider only this component. There are at most $\binom kb D_b$ choices of indices and redistribution within them. For any connected choice the equalities cost exactly $m^{-(b-1)}$. Indeed, keep one moved point for each edge of a spanning tree and condition on all other weights. Successively stripping leaves forces each remaining weight, with the last equation redundant. Only coefficients $\pm1$ have to be inverted.
+
+It follows that the conditional probability of \emph{any} collision is at most
+\[
+ \sum_{b=2}^{k-1}\binom kb D_b m^{1-b}<\tfrac12 .
+\]
+To see the strict bound, the last summand is at most $1/4$. For the others put $f(b)=\log D_b$, so $f(1)=0$. At $2\le b\le k-2$ the second difference is
+\[
+ \sum_{i=1}^t\log\left(1+\frac{t}{(b-1)t+i}\right)\ge t/k .
+\]
+Averaging the successive differences, which increase by at least $t/k$, gives
+\[
+ \frac{f(k-1)}{k-2}-\frac{f(b)}{b-1}\ge\frac{(k-1-b)t}{2k}.
+\]
+For $j=\min(b-1,k-1-b)\ge1$ we have $(b-1)(k-1-b)\ge jk/4$. Thus each remaining summand is at most $k^{j+1}e^{-jt/8}\le k^{j+1}(2k)^{-4j}$. There are at most two per $j$, so their sum is less than $1/4$.
+
+Keep just the edges of survivors with no collision. Every perfect matching left was a survivor and shares an edge with one we kept, hence equals it. By expectation some outcome retains at least
+\[
+ \frac{D_k|S|}{2m^{k-1}}\ge\frac{D_k}{D_{k-1}}\exp(-O(\sqrt t\log k)).
+\]
+Rounding the modulus costs a factor at most $(1+1/k)^{k-2}\le e$ in $m^{k-2}$. Finally $D_k/D_{k-1}=\binom{kt}{t}$ and $\binom{kt+k-1}{t}/\binom{kt}{t}\le(k/(k-1))^{k-1}\le e$. This proves the theorem.
+
+\smallskip\noindent{\small AI systems developed and checked this note under Sinity's direction. No human peer review or priority claim.}
+\end{document}
