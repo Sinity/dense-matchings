@@ -13,4 +13,10 @@ Use Lean 4.37.1 and Mathlib `58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf`. The adja
 
 The full matching theorem remains a written proof. In particular this file does not construct an optimal array, derive the rank and mass bounds, or lift a choice of two colours to a matching. The boundary construction and classification of a reduced optimum also remain on paper.
 
+## Simple regular examples in version 2
+
+Section 6 answers the question left open in [version 1](https://github.com/Sinity/dense-matchings/tree/6f48519519e1fb512b80467e8aaf30a3b2bcbe66/rainbow). For every n ≥ 14 there are counterexamples at every integer m from 2n−1 through ⌊(n+1)²/8⌋. This is a written construction. It does not settle all smaller orders or require monotonicity.
+
+Run `python3 -IB simple.py` from this folder. The script checks the degrees and simplicity of [378 triples](14-14-27.tsv) in zero-based row, column, colour order. It finds 324 supported permutations, each with a forced repeated colour, and a matching of size 13. It also checks the degrees and absence of duplicate triples for 10,456 parameter choices through n = 32. The finite computations illustrate the proof. They do not establish the infinite family.
+
 AI systems developed and checked this supplement under Sinity’s direction.

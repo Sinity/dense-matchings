@@ -166,10 +166,10 @@
 \makeatother
 \hypersetup{pdftitle={The sharp third-side threshold for fractionally balanced tripartite matchings}}
 \shorttitle{Fractionally balanced tripartite matchings}
-\field{COMBINATORICS}\version{Research preprint}\paperdate{28 December 2026}
+\field{COMBINATORICS}\version{Research preprint, version 2}\paperdate{28 December 2026}
 \begin{document}
 \papertitle[25]{The sharp third-side threshold for\\fractionally balanced tripartite matchings}{AI systems developed the proofs and text under Sinity's direction.}
-{\small\lead{Abstract.} Let a tripartite hypergraph have sides of sizes $n,n,k$, with $n\ge4$. Suppose it admits nonnegative edge weights of positive total with constant weighted degree on each side. We prove that $k>\binom n2$ guarantees a matching of size $n$. The threshold is sharp even for simple hypergraphs regular on each side. We also describe the support of a reduced optimum at equality for $n\ge5$.\par}
+{\small\lead{Abstract.} Let a tripartite hypergraph have sides of sizes $n,n,k$, with $n\ge4$. Suppose it admits nonnegative edge weights of positive total with constant weighted degree on each side. We prove that $k>\binom n2$ guarantees a matching of size $n$. The threshold is sharp even for simple hypergraphs regular on each side. We describe a reduced optimum at equality for $n\ge5$. For every $n\ge14$ we give simple regular counterexamples at $2n-1$ colours and throughout an interval of larger sizes.\par}
 
 \parttitle{1}{From three sides to coloured cells}
 Each edge meets each side once. The common weighted degree may differ between sides. Our result proves \href{https://arxiv.org/pdf/2011.01053v2#page=4}{Conjecture 1.10 of Aharoni, Berger, Briggs, Segal-Halevi and Zerbib} and covers every larger third side directly. Their Theorem 1.8 and Corollary 1.9(1) give the obstruction. We include a uniform realization in Section~4.
@@ -227,9 +227,40 @@ Thus \(s=m=n-1\) and equality holds in the rank bound. All \(m\) colour capaciti
 
 Permute the reserved matching to the first \(n-1\) diagonal cells. The last diagonal cell is absent, since otherwise it would complete the matching. The last row and column consume all \(2a\) unreserved mass. Each positive off-diagonal entry consequently occurs with its opposite in a supported permutation. The two entries must carry only the same colour, or they would complete a rainbow permutation. There are \(n-1\) colours of support two and just \(n-1\) opposite pairs, so every pair occurs with a distinct colour. Equal margins force both weights in each pair to be \(1/2\). The reserved weights are \((n-2)/2\). This is the optimized form of the boundary example.
 
-\parttitle{6}{Scope}
+\newpage
+\parttitle{6}{A simple obstruction below the threshold}
 
-\href{https://mathoverflow.net/questions/365706}{Segal-Halevi's question} concerns nonempty hypergraphs regular on each side. Existence for sufficiently large third sides follows already from Theorems 1.5 and 5.1 of Aharoni et al. We give the sharp threshold for all larger sizes when $n\ge4$. For $n\ge5$, does $2n-1$ suffice in the simple unweighted case? The fractional obstruction in Corollary 1.9(2) need not be simple after clearing denominators, and Section~4 treats only $\binom n2$.
+\href{https://mathoverflow.net/questions/365706}{Segal-Halevi's question} concerns nonempty hypergraphs regular on each side. Existence for sufficiently large third sides follows already from Theorems 1.5 and 5.1 of Aharoni et al. The example at $2n-2$ in the question motivates asking whether $2n-1$ suffices. The obstruction in Corollary 1.9(2) of Aharoni et al.\ is fractional and clearing denominators may produce parallel triples. Here is a simple construction answering the question left open in our first version.
 
-\provenance{AI systems developed and checked the arguments and text under Sinity's direction. The full proof is written. No human peer review or claim of priority.}
+\lead{Proposition.} For $n\ge14$ and every integer
+\[
+ 2n-1\le m\le\left\lfloor (n+1)^2/8\right\rfloor
+\]
+there is a set of distinct triples on sides of sizes $n,n,m$ with constant degrees $m,m,n$ respectively and no matching of size $n$.
+
+\lead{Construction.} More generally take positive integers $a,q$ with $n=2a-1+q$ and $q\le m\le aq$. Split the rows into $A,I,B'$ of sizes $a,q,a-1$ and the columns into $A',J,B$ of sizes $a-1,q,a$. Index $I,J$ from $0$ to $q-1$. Partition the colours $0,\ldots,m-1$ by residue modulo $q$ into classes $D_i$. Write $t_i=|D_i|$, so $1\le t_i\le a$ and $\sum_i t_i=m$.
+
+\begin{center}\small
+\begin{tabular}{c@{\qquad}ccc}
+\toprule
+& $A'$ & $J$ & $B$\\
+\midrule
+$A$ & fill & colour $i$ into $J_i$ & ---\\
+$I$ & --- & diagonal & colour $i$ out of $I_i$\\
+$B'$ & --- & --- & transposed fill\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+At $(I_i,J_i)$ place all colours outside $D_i$. Place colour $i$ in column $J_i$ on the first $t_i$ rows of $A$, and in row $I_i$ on the first $t_i$ columns of $B$. Each middle row and column has degree $(m-t_i)+t_i=m$.
+
+List every missing row--colour pair in $A$ once. There are $am-m=(a-1)m$ such pairs. Assign them cyclically to the $a-1$ columns of $A'$ in one uninterrupted list. If $a=1$ the list is empty. Transpose the fill into $B'\times B$, using the natural identifications of the two outer blocks of each size. Leave all other cells empty.
+
+Now each row of $A$ and each column of $B$ uses every colour once. Each column of $A'$ and row of $B'$ has degree $m$. Every colour occurs $a+a+q-1=n$ times, and no cell repeats a colour.
+
+\lead{Obstruction.} Only $A$ can supply $A'$. Thus a supported permutation sends exactly one row of $A$ to some $J_i$. Row $I_i$ must then go to $B$. Both links force colour $i$. The projection onto rows and columns alone does have a perfect matching, by Hall's theorem and equal degrees counting multiplicity.
+
+Take $a$ nearest to $(n+1)/4$. Then $q=n+1-2a$ and $aq=(n+1)^2/8-2(a-(n+1)/4)^2=\lfloor(n+1)^2/8\rfloor$. For $n\ge14$ this is at least $2n-1$, and $q\le2n-1$. This proves the proposition separately at every size in the interval.
+
+\provenance{AI systems developed and checked the arguments, code and text under Sinity's direction. No human peer review or claim of priority.}
 \end{document}
