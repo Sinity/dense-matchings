@@ -25,3 +25,11 @@ The proof is a written argument that uses the cited theorems. [Lean](lean/) veri
 To typeset the paper, run `pdflatex -halt-on-error dense-matchings.tex` three times.
 
 AI systems developed the argument, the program and the text under Sinity's direction. There has been no independent human review. Code is released under [Apache 2.0](LICENSE), text under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+## Fractionally balanced tripartite matchings
+
+[Preprint](rainbow/rainbow.pdf) · [LaTeX](rainbow/rainbow.tex)
+
+For sides of sizes n, n and k with n ≥ 4, suppose that nonnegative edge weights of positive total give equal weighted degrees within each side. If k > n(n − 1)/2, there is a matching of size n. This proves [Conjecture 1.10 of Aharoni and coauthors](https://arxiv.org/html/2011.01053v2#S1) and covers every larger third side. The boundary example has equal edge weights. Section 5 describes a reduced optimum. The simple unweighted question at 2n − 1 for n ≥ 5 remains separate.
+
+AI systems developed and checked the written proof under Sinity’s direction. No human peer review or priority claim. Build with three pdfLaTeX runs in the paper directory using TeX Live 2025.

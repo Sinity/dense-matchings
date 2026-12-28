@@ -1,0 +1,235 @@
+\documentclass[11pt,a4paper]{article}
+\makeatletter
+% sinity-paper.sty: shared style of the Sinity mathematics papers. 2026-12-22.
+% Plain pdfLaTeX, two runs. Fonts: newpx (Pagella), Source Sans Pro, both in TeX Live.
+% Usage: \documentclass[11pt,a4paper]{article} \usepackage{sinity-paper}
+% See README.md beside this file for the commands. `inline.py` makes one self-contained .tex file.
+% --- reproducible PDF
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+% --- page and fonts
+\usepackage[T1]{fontenc}
+\usepackage[top=25.5mm,bottom=25mm,left=30mm,right=27mm,headheight=24pt,headsep=20pt,footskip=32pt]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{newpxtext,newpxmath}
+\newcommand*{\SourceSansPro@scale}{0.94}% select T1 directly, no LY1 encoding needed
+\renewcommand*{\sfdefault}{SourceSansPro-TLF}
+\usepackage{microtype}
+\usepackage{tikz,fancyhdr,needspace,booktabs,array}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{colorlinks=true,urlcolor=jade,linkcolor=jade,citecolor=jade,
+  hypertexnames=false,pdfauthor={Sinity},pdfdisplaydoctitle=true}
+\urlstyle{same}
+\DeclareUnicodeCharacter{2115}{\ensuremath{\mathbb{N}}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2200}{\ensuremath{\forall}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{27E8}{\ensuremath{\langle}}
+\DeclareUnicodeCharacter{27E9}{\ensuremath{\rangle}}
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+% --- colours. jade: links, labels, marked objects. clay: second kind, or "not in Lean".
+\definecolor{ink}{HTML}{152B38}
+\definecolor{bodyink}{HTML}{17232B}
+\definecolor{jade}{HTML}{006F68}
+\definecolor{clay}{HTML}{994925}
+\definecolor{plum}{HTML}{6A4C93}
+\definecolor{muted}{HTML}{4B626B}
+\definecolor{thinrule}{HTML}{B9CDCC}
+\definecolor{sea}{HTML}{D9EFEB}
+\definecolor{paper}{HTML}{F0F5F5}
+\definecolor{warm}{HTML}{F9E5D8}
+\definecolor{amber}{HTML}{FFF4DC}
+\colorlet{lacquer}{clay}\colorlet{wash}{paper}
+% --- paragraphs and displays
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.2pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{3em}
+\setlength{\jot}{4pt}
+\renewcommand{\baselinestretch}{1.04}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{7pt plus 1.5pt minus 1.5pt}%
+  \setlength{\belowdisplayskip}{7pt plus 1.5pt minus 1.5pt}%
+  \setlength{\abovedisplayshortskip}{4pt plus 1pt minus 1pt}%
+  \setlength{\belowdisplayshortskip}{7pt plus 1.5pt minus 1.5pt}%
+  \color{bodyink}}
+\clubpenalty=10000 \@clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000 \brokenpenalty=7500
+\raggedbottom
+% --- small building blocks
+\newcommand{\smallcapline}[1]{{\sffamily\bfseries\fontsize{8.4}{10}\selectfont\textls[120]{#1}}}
+\newcommand{\orient}[1]{\textcolor{jade}{\smallcapline{#1}}}
+\newcommand{\hairline}{\par\nointerlineskip{\color{thinrule}\hrule height .45pt}\nointerlineskip}
+\newcommand{\masthead}[1]{{\color{muted}\sffamily\fontsize{9.2}{11}\selectfont #1}}
+\newcommand{\slashsep}{\hspace{1.2em}\textcolor{thinrule}{/}\hspace{1.2em}}
+\newcommand{\bd}[1]{\textbf{\color{ink}#1}}
+\newcommand{\lead}[1]{\par\noindent\bd{#1}\enspace}
+\newcommand{\word}[1]{\textnormal{\texttt{#1}}}
+\newcommand{\lean}[1]{\leavevmode{\ttfamily\small\detokenize{#1}}}% Lean names, _ allowed
+% material at the end of the last line, or on a line of its own if it does not fit
+\newcommand{\flushend}[1]{\unskip\nobreak\hfil\penalty50\hskip1em\hbox{}\nobreak\hfil\hbox{#1}%
+  {\parfillskip=0pt\finalhyphendemerits=0\par}}
+\newcommand{\pmark}{\flushend{\textcolor{jade}{$\blacksquare$}}}
+\let\sq\pmark
+% --- opening block. \papertitle[size]{title, \\ allowed}{credit line}
+\newcommand{\@field}{}\newcommand{\field}[1]{\renewcommand{\@field}{#1}}
+\newcommand{\@short}{}\newcommand{\shorttitle}[1]{\renewcommand{\@short}{#1}}
+\newcommand{\@version}{}\newcommand{\version}[1]{\renewcommand{\@version}{#1}}
+\newcommand{\@pdate}{}\newcommand{\paperdate}[1]{\renewcommand{\@pdate}{#1}}
+\newcommand{\@flinks}{}\newcommand{\footlinks}[1]{\renewcommand{\@flinks}{#1}}
+\newcommand{\papertitle}[3][30]{\thispagestyle{opening}\pdfbookmark[0]{\@short}{title}%
+  {\fontsize{#1}{\fpeval{1.14*#1}}\selectfont\bfseries\color{ink}#2\par}\vspace{8pt}%
+  {\sffamily\color{ink}\large\bfseries Sinity\par}%
+  {\sffamily\small\color{muted}#3\par}\vspace{9pt}}
+\AtEndDocument{\label{lastpage}}
+% --- running heads
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{jade}\smallcapline{SINITY}}
+\fancyhead[R]{\masthead{\@short}}
+\fancyfoot[L]{\masthead{\ifx\@flinks\@empty\else\@flinks\slashsep\fi\@pdate}}
+\fancyfoot[R]{\masthead{\textbf{\textcolor{ink}{\thepage}}\hspace{.6em}/\hspace{.6em}\pageref*{lastpage}}}
+\renewcommand{\headrulewidth}{.4pt}\renewcommand{\footrulewidth}{0pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{thinrule}\leaders\hrule height .4pt\hfill}}
+\fancypagestyle{opening}{%
+  \fancyhead[L]{\color{jade}\smallcapline{\@field}}%
+  \fancyhead[R]{\masthead{\ifx\@version\@empty\else\@version\slashsep\fi\@pdate}}%
+  \fancyfoot[L]{\masthead{\@flinks}}}
+% --- headings. \parttitle{number}{title} sets the label sec:number
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{-10pt plus -3pt minus -2pt}{2.6pt}%
+  {\color{jade}\sffamily\bfseries\fontsize{12.6}{15.5}\selectfont}}
+\newcommand{\parttitle}[2]{\Needspace{7\baselineskip}\par\addvspace{16pt}%
+  \phantomsection\def\@currentlabel{#1}\label{sec:#1}\pdfbookmark[1]{#1\space\space#2}{sec:#1}%
+  {\color{ink}\fontsize{18}{22}\selectfont\bfseries
+  \noindent\llap{\textcolor{jade}{\fontsize{15}{18}\selectfont #1}\hspace{11pt}}#2\par}%
+  \nobreak\vspace{1.5pt}\@afterheading}
+\let\stitle\parttitle
+% --- statements. Headline results in a box; the others run in, with Lean names at the end
+\newcommand{\thmbox}[2]{\par\vspace{10pt}\hairline\vspace{7pt}\orient{#1}\par\nobreak{#2\par}\vspace{7pt}\hairline\vspace{7pt}}
+\newcommand{\@leansmall}[1]{{\ttfamily\detokenize{#1}}}
+\newcommand{\@endtag}{}
+\newcommand{\stmt}[2][jade]{\par\if@nobreak\vspace{2pt}\nobreak\else\Needspace{3\baselineskip}\addvspace{7pt}\fi\gdef\@endtag{}%
+  \noindent\textcolor{#1}{\smallcapline{#2}}\quad\ignorespaces}
+\newcommand{\thm}[2]{\stmt{THEOREM #1}\gdef\@endtag{\@leansmall{#2}}}
+\newcommand{\lem}[2]{\stmt{LEMMA #1}\gdef\@endtag{\@leansmall{#2}}}
+\newcommand{\cathm}[1]{\stmt[clay]{COMPUTER-ASSISTED THEOREM #1}}
+\newcommand{\wthm}[1]{\stmt[clay]{THEOREM #1}\gdef\@endtag{\textcolor{clay}{\sffamily written proof, not formalized}}}
+\newsavebox{\@tagbox}
+\newcommand{\upr}{\ifx\@endtag\@empty\par\else
+  \sbox{\@tagbox}{\footnotesize\color{muted}[\@endtag]}%
+  \ifdim\wd\@tagbox>\linewidth\par{\raggedleft\footnotesize\color{muted}[\@endtag]\par}%
+  \else\flushend{\usebox{\@tagbox}}\fi\fi\gdef\@endtag{}\addvspace{3pt}}
+\newcommand{\leanend}[1]{\flushend{\footnotesize\color{muted}[\@leansmall{#1}]}}% inside \thmbox
+\newcommand{\pf}{\par\noindent\textit{Proof.}\ \ignorespaces}
+\newcommand{\pfs}{\par\noindent\textit{Proof sketch.}\ \ignorespaces}
+\renewcommand{\tagform@}[1]{\maketag@@@{\color{jade}\sffamily\small(\ignorespaces#1\unskip\@@italiccorr)}}
+% --- captions, notes, lists
+\newcommand{\figcaption}[2]{\par\vspace{2pt}{\small\bd{Figure #1.}\enspace #2\par}\vspace{5pt}}
+% \fig{number}{picture}{caption}: picture and caption never part. Prefer it to \figcaption.
+\newcommand{\fig}[3]{\par\addvspace{9pt}\noindent\begin{minipage}{\linewidth}{\centering #2\par}\vspace{7pt}%
+  {\small\bd{Figure #1.}\enspace #3\par}\end{minipage}\par\addvspace{9pt}}
+\newcommand{\tabcap}[2]{\par\nobreak\vspace{2pt}{\small\bd{Table #1.}\enspace #2\par}\vspace{5pt}}
+% what Lean checked: rows  \lean{names} & Theorem 1.1 \\   The option replaces the first heading.
+\newenvironment{leantable}[1][Lean name]{\par\addvspace{6pt}\noindent\begin{minipage}{\linewidth}\centering\small
+  \renewcommand{\arraystretch}{1.12}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.77\linewidth}@{\hspace{4mm}}l@{}}\toprule
+  {\sffamily\bfseries #1}&{\sffamily\bfseries In this paper}\\\midrule}{\bottomrule\end{tabular}\end{minipage}\par\addvspace{8pt}}
+\newcommand{\notebox}[2]{\par\addvspace{4pt}\begingroup\setlength{\fboxsep}{6pt}\noindent
+  \colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep}{\small #2}}\endgroup\par\addvspace{4pt}}
+\newcommand{\entry}[2]{\par\noindent\hangindent=1.7em\hangafter=1%
+  \makebox[1.7em][l]{\textcolor{jade}{\sffamily\bfseries #1}}#2\par}
+% --- references. \bibentry{key}{text}; \cite{key}, \cite{a,b} (no spaces), \cite[Section 3]{key} link to it
+\newlength{\bibwidth}\setlength{\bibwidth}{1.7em}
+\newcommand{\references}{\par\addvspace{14pt}\Needspace{6\baselineskip}\hairline\vspace{7pt}%
+  \phantomsection\pdfbookmark[1]{References}{refs}\orient{REFERENCES}\par\nobreak}
+\newcommand{\bibentry}[2]{{\small\emergencystretch=3em\par\noindent\hangindent=\bibwidth\hangafter=1%
+  \hypertarget{bib:#1}{\makebox[\bibwidth][l]{\textcolor{jade}{\sffamily\bfseries #1}}}#2\par}}
+\renewcommand{\cite}[2][]{\textcolor{jade}{[\def\@sep{}\@for\@k:=#2\do{\@sep\def\@sep{,\,}%
+  \hyperlink{bib:\@k}{\@k}}%
+  \if\relax\detokenize{#1}\relax\else, #1\fi]}}
+\newcommand{\provenance}[1]{\par\addvspace{12pt}\Needspace{4\baselineskip}\hairline\vspace{7pt}{\sffamily\small\color{muted}\bd{Provenance.} #1\par}}
+% --- tiles. \pinwheel{x}{y}{cell side}{centre side}
+\newcommand{\pinwheel}[4]{%
+  \pgfmathsetmacro{\ga}{(#3-#4)/2}\pgfmathsetmacro{\gb}{\ga+#4}
+  \draw[white,line width=.9pt] (#1+\gb,#2)--++(0,\ga) (#1+#3,#2+\gb)--++(-\ga,0) (#1+\ga,#2+#3)--++(0,-\ga) (#1,#2+\ga)--++(\ga,0);
+  \fill[ink] (#1+\ga,#2+\ga) rectangle ++(#4,#4);}
+% --- words. \offer{history}{0/x,1/x,2/o}: letters offered after a word; o continues, x completes a forbidden power
+\newcommand{\offer}[2]{\begin{tikzpicture}[x=9mm,y=1mm,baseline=0]
+  \foreach \l/\k [count=\i] in {#2} {\global\let\offern\i}
+  \coordinate (r) at ({(\offern+1)/2},15);
+  \foreach \l/\k [count=\i] in {#2} {\if x\k
+      \draw[clay,line width=.7pt,densely dashed] (r)--(\i,3.2);\draw[clay,line width=.7pt,fill=white] (\i,0) circle[radius=2.5mm];
+      \node[inner sep=0pt,text=clay] at (\i,0) {\small\word{\l}};
+    \else\draw[jade,line width=.8pt] (r)--(\i,3.2);\fill[jade] (\i,0) circle[radius=2.6mm];
+      \node[inner sep=0pt,text=white] at (\i,0) {\small\word{\l}};\fi}
+  \fill[ink] (r) circle[radius=.8mm];\node[anchor=south,inner sep=5pt] at (r) {\word{#1}};
+\end{tikzpicture}}
+\makeatother
+\hypersetup{pdftitle={The sharp third-side threshold for fractionally balanced tripartite matchings}}
+\shorttitle{Fractionally balanced tripartite matchings}
+\field{COMBINATORICS}\version{Research preprint}\paperdate{28 December 2026}
+\begin{document}
+\papertitle[25]{The sharp third-side threshold for\\fractionally balanced tripartite matchings}{AI systems developed the proofs and text under Sinity's direction.}
+{\small\lead{Abstract.} Let a tripartite hypergraph have sides of sizes $n,n,k$, with $n\ge4$. Suppose it admits nonnegative edge weights of positive total with constant weighted degree on each side. We prove that $k>\binom n2$ guarantees a matching of size $n$. The threshold is sharp even for simple hypergraphs regular on each side. We also describe the support of a reduced optimum at equality for $n\ge5$.\par}
+
+\parttitle{1}{From three sides to coloured cells}
+Each edge meets each side once. The common weighted degree may differ between sides. Our result proves \href{https://arxiv.org/pdf/2011.01053v2#page=4}{Conjecture 1.10 of Aharoni, Berger, Briggs, Segal-Halevi and Zerbib} and covers every larger third side directly. Their Theorem 1.8 and Corollary 1.9(1) give the obstruction. We include a uniform realization in Section~4.
+
+Regard the first two sides as rows and columns. The third side supplies colours. An edge is a coloured cell. A rainbow permutation is a choice of one allowed entry per row and per column with all colours different. If parallel triples occur, combine their weights. Normalize the weight of each colour to one, so every row and column has weight \(k/n\).
+
+We prove a stronger statement. Suppose a nonnegative array on the allowed triples gives each colour \textbf{at most} one unit and each row and column the same total \(a_0\). A rainbow permutation exists whenever
+\[
+  a_0>(n-1)/2\quad(n\ge5),\qquad a_0>5/3\quad(n=4).
+\]
+For \(n=4\) the conjecture starts at \(7/4>5/3\).
+
+\parttitle{2}{Eliminate colours confined to one cell}
+
+Suppose no rainbow permutation exists. In a restricted system a colour may be \textbf{reserved} for just one allowed cell. Remove its other choices and drop the upper bound on its weight in this cell. All remaining colours retain capacity one. A permutation can use a reserved colour at most once regardless of that weight. Thus each coloured permutation in every restricted system has at least two entries of unreserved colours, since otherwise it is rainbow.
+
+Maximize the common row and column sum \(a\) over nonnegative weights in the current system, leaving \(a\) as a variable. This is a bounded linear program. In fact any feasible positive array divided by \(a\) decomposes into a convex combination of coloured permutations, allowing repeated colours. To see this, project onto the row-column pairs, find a perfect matching of the positive support by Hall's theorem and choose one positive colour on each of its cells. Subtract the smallest selected weight along that permutation and repeat. All row and column sums decrease equally and each step eliminates a positive entry. Hence the total weight of unreserved colours is at least \(2a\), bounded above by their number. Each individual entry is at most \(a\).
+
+Choose an optimal extreme point. If an unreserved colour has only one positive entry, reserve that colour for this entry and solve again. Keep only this reserved colour in the cell, transferring any other weight there to it and deleting the other entries of that cell. Thus each reserved cell has a distinct private colour. The old objective remains feasible and all future choices still belong to the original system. Each step reserves one more colour, so this stops. At termination take the last optimal extreme point. Write \(s\) for its number of positive reserved entries and \(m\) for its number of positive unreserved colours. In particular
+\[
+                          2a\le m,\qquad a\ge a_0.
+\]
+There are at least \(s+2m\) positive entries. Together with \(a>0\) these are subject to at most \(2n-1\) independent row and column equations, since the sums of both families agree, and at most \(m\) tight colour inequalities. At an extreme point their number cannot exceed this rank bound. Otherwise perturb both ways along a null vector, keeping every zero fixed and respecting slack inequalities for small perturbations. Thus
+\[
+             s+2m+1\le2n-1+m,\qquad s+m\le2n-2.                \tag{1}
+\]
+
+\parttitle{3}{The remaining two rows and columns}
+
+Since \(m\ge 2a>n-1\), we have \(s\le n-2\). Put \(h=n-s\ge2\). At least \(h\) rows contain no positive reserved entry. Their entire mass must come from unreserved colours, whence
+\[
+                         ha\le m\le n+h-2.                 \tag{2}
+\]
+For \(h\ge3\) this gives \(a\le1+(n-2)/3=(n+1)/3\), at most \((n-1)/2\) for \(n\ge5\), and equal to \(5/3\) for \(n=4\). Thus \(h=2\), \(s=n-2\), and \(m\le n\). No three rows or three columns can lack a positive reserved entry, because \(3a>n\). Hence the positive reserved entries occupy distinct rows and distinct columns, forming a matching of size \(n-2\).
+
+Consider the remaining two rows and two columns. Let \(B\) be their \(2\times2\) submatrix of total cell weights. All its weight is unreserved. The two rows and the two columns each carry total unreserved weight \(2a\), so by inclusion-exclusion
+\[
+                      \sum B\ge4a-m>n-2\ge2.
+\]
+At most \(m-2a<1\) unreserved weight lies outside those rows, and likewise for the columns. Each row or column sum of \(B\) therefore lies between \(a-(m-2a)\) and \(a\). Opposite entries differ by less than one, since their difference is a row sum minus a column sum.
+
+If both entries of an opposite pair are positive, they must have just one common colour and no other positive colours. Otherwise they would complete the reserved matching to a rainbow permutation. Thus they sum to at most one by the colour capacity. If one is zero the other is less than one by the difference bound. Together the two pairs have weight at most two, a contradiction.
+
+\parttitle{4}{Sharpness}
+
+Index rows and columns by \([n]\). For each \(i<n\) put a fresh colour on \((i,n)\) and \((n,i)\). For each \(i<j<n\) put another fresh colour on \((i,i)\) and \((j,j)\). This uses \((n-1)+\binom{n-1}{2}=\binom n2\) colours, each exactly twice. Each row and column receives \(n-1\) entries. Any supported permutation must exchange \(n\) with some \(i\) and fix all other points, repeating a colour. There is a matching of size \(n-1\), for instance on the first \(n-1\) diagonal cells using the distinct colours of a cycle on those indices, one outgoing pair per index. The minimum guaranteed matching size at this boundary is exactly \(n-1\) by Aharoni et al.'s Corollary 1.6(2).
+
+\parttitle{5}{What equality forces after optimization}
+
+For \(n\ge5\), suppose there is no rainbow permutation but the common sum \((n-1)/2\) is feasible with unit colour capacities. The terminal optimum still has this value by the stronger statement above. We claim its positive support must be a star of opposite pairs with one reserved cell per remaining row, after reordering rows and columns. This describes the \textbf{reduced optimum}, not necessarily all original entries.
+
+Indeed \(m\ge n-1\), so \(h\ge1\). Equation (2) now allows \(h\ge3\) only at \(n=5,h=3\) and then all inequalities are tight. All unreserved weight would be confined to three uncovered rows and three uncovered columns, and the two reserved cells would be isolated components of the projected support. This contradicts tight rank in (1). In fact on any isolated row-column pair the two margin equations coincide on positive variables including \(a\), giving a dependence in addition to the global one. For \(h=2\) the same two-by-two argument works, with opposite differences at most one and total at least \(n-2>2\).
+
+Thus \(s=m=n-1\) and equality holds in the rank bound. All \(m\) colour capacities are tight and every unreserved colour occurs exactly twice. Every supported coloured permutation uses exactly two unreserved entries. Indeed any such permutation can be subtracted first in the decomposition, and the total unreserved weight is exactly \(2a\). Hence each permutation omits exactly one positive reserved cell. If two reserved cells meet a common row or column, all others must occur in every permutation. There is at least one such other cell, which is then an isolated row-column pair by the positive decomposition, again contradicting rank.
+
+Permute the reserved matching to the first \(n-1\) diagonal cells. The last diagonal cell is absent, since otherwise it would complete the matching. The last row and column consume all \(2a\) unreserved mass. Each positive off-diagonal entry consequently occurs with its opposite in a supported permutation. The two entries must carry only the same colour, or they would complete a rainbow permutation. There are \(n-1\) colours of support two and just \(n-1\) opposite pairs, so every pair occurs with a distinct colour. Equal margins force both weights in each pair to be \(1/2\). The reserved weights are \((n-2)/2\). This is the optimized form of the boundary example.
+
+\parttitle{6}{Scope}
+
+\href{https://mathoverflow.net/questions/365706}{Segal-Halevi's question} concerns nonempty hypergraphs regular on each side. Existence for sufficiently large third sides follows already from Theorems 1.5 and 5.1 of Aharoni et al. We give the sharp threshold for all larger sizes when $n\ge4$. For $n\ge5$, does $2n-1$ suffice in the simple unweighted case? The fractional obstruction in Corollary 1.9(2) need not be simple after clearing denominators, and Section~4 treats only $\binom n2$.
+
+\provenance{AI systems developed and checked the arguments and text under Sinity's direction. The full proof is written. No human peer review or claim of priority.}
+\end{document}
