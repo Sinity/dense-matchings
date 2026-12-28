@@ -1,0 +1,84 @@
+% Copyright 2026 Sinity. CC BY 4.0
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\documentclass[11pt,a4paper]{article}
+\usepackage[hmargin=27mm,vmargin=24mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,xcolor,booktabs}
+\definecolor{ink}{HTML}{135675}
+\usepackage[colorlinks,allcolors=ink,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={The dyadic phase of a random permanent},pdfauthor={Sinity}}
+\title{The dyadic phase of a random permanent}
+\author{Sinity}
+\date{Research preprint \quad 28 December 2026}
+\raggedbottom
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\begin{document}
+\maketitle
+\begin{abstract}
+A fixed interval strictly inside a dyadic octave captures a positive fraction of the permanents of large binary matrices when repeated across all octaves. The fraction does not converge. We describe every subsequential limit and give an absolute error bound uniform in the interval.
+\end{abstract}
+
+\section{The fraction}
+Let $P$ be the permanent of a uniform $n\times n$ zero-one matrix. For $1<b<a<2$ let $p_n$ be the probability that
+\[
+ b2^m\le P\le a2^m \qquad\text{for some }0\le m\le\lfloor\log_2(n!)\rfloor,\quad m\in\mathbb Z .
+\]
+This is the fraction asked for in \href{https://mathoverflow.net/questions/392768}{MathOverflow 392768}, which additionally assumes $ab<2$. The lognormal limit for normalized permanents is classical. See Rempa{\l}a and Weso{\l}owski~\cite[Theorem 6 and Example 1]{RW}. We retain the moving phase and give a quantitative argument for the repeated intervals.
+
+\textbf{Theorem.} Write $L=\log 2$, $I=[\log b,\log a]$ and $s_n=\log(n!)-nL-1/2$, using natural logarithms. For a standard normal $Z$ put $F(s)=\PP(s+Z\in I+L\mathbb Z)$. Then
+\[
+                     p_n=F(s_n)+O(n^{-1/3})
+\]
+with an absolute constant. For fixed $a,b$ the set of subsequential limits is the nondegenerate interval $F([0,L])\subset(0,1)$. In particular a constant lower bound works for all sufficiently large $n$. A positive lower bound for every $n$ is impossible, since $p_1=p_2=0$.
+
+\section{Condition on the rows}
+Let $k_i$ be the row sums. Given them, the rows are independent uniform subsets of the columns, of the prescribed sizes. Suppose $n\ge2$ and $\min_i k_i\ge n/3$. The conditional mean is $M=n!\prod_i(k_i/n)$. We claim
+\[
+                       \E[(P/M-1)^2\mid(k_i)]=O(1/n).                 \tag{1}
+\]
+Given the matrix, draw two independent strings, each choosing a uniform occupied column independently in each row. Each is a permutation with probability $P/\prod_i k_i$. Now condition only on the sizes. The first string is uniform. To obtain the second in row $i$, copy the first choice with probability $\theta_i=(n-k_i)/(k_i(n-1))$, otherwise draw a fresh uniform column. This gives agreement probability $1/k_i$, and symmetry determines all other probabilities. The copying decisions are independent.
+
+Let $T$ count the copies. Given that the first string is a permutation and $T=j$, the second is a permutation with probability $(n-j)!/n^{n-j}$. Dividing this by the marginal success probability $n!/n^n$ gives $g(j)=n^j/(n)_j$, with $(n)_j$ the falling factorial. Thus the conditional second moment of $P/M$ is $\E g(T)$.
+\newpage
+Since $g(0)=g(1)=1$ and $g(j)-g(j-1)=g(j)(j-1)/n$, the union bound on sets of $j$ copied rows gives
+\[
+ \E g(T)-1
+ \le \sum_{j=2}^n g(j)\frac{j-1}{n}\binom nj
+      \left(\frac2{n-1}\right)^j
+ \le \frac1n\sum_{j=2}^{\infty}\frac{(j-1)4^j}{j!}.
+\]
+This proves (1) uniformly over the stated profiles.
+
+\section{From signs to repeating intervals}
+Set $X_i=2k_i/n-1$, the mean of $n$ independent fair signs. Except on an event of probability $O(ne^{-n/18})$, Hoeffding's inequality gives $|X_i|\le1/3$ for all rows. There
+\[
+ \log M=\log(n!)-nL+\sum_i X_i-\tfrac12\sum_i X_i^2+
+                         O\Big(\sum_i|X_i|^3\Big).
+\]
+We have $\E\sum_i X_i^2=1$, $\operatorname{Var}(\sum_i X_i^2)=O(n^{-1})$ and
+$\E(\sum_i|X_i|^3)^2\le n\sum_i\E X_i^6=O(n^{-1})$.
+Indeed $\E X_i^{2r}=O_r(n^{-r})$ since every surviving tuple uses at most $r$ distinct indices. Put $\delta=n^{-1/3}$. By (1) and Chebyshev's inequality, outside an event of probability $O(n^{-1/3})$ we have $|P/M-1|\le\delta$, the sum of squares differs from one by at most $\delta$ and the cubic remainder is $O(\delta)$. Hence for large $n$, $P>0$ there and
+\[
+                 \left|\log P-s_n-\sum_i X_i\right|=O(\delta).
+\]
+
+The Berry--Esseen inequality for the $n^2$ signs gives distribution-function error $O(1/n)$ between $\sum_i X_i$ and $Z$. In $[-n^{1/3},n^{1/3}]$ only $O(n^{1/3})$ translates of an interval of length at most $L$ meet the range, uniformly in the shift. Both tails cost $O(n^{-2/3})$ by variance. Thus the error for a periodic interval is $O(n^{-2/3})$, including closed endpoints by taking left limits. A normal variable reduced modulo $L$ has bounded density by summing Gaussian tails. The two boundary neighborhoods of radius $O(\delta)$ therefore cost $O(\delta)$ for either law. Finally, a positive integer at most $n!$ cannot fall in any excluded octave. This proves the estimate.
+
+\section{All phases occur}
+The wrapped density is continuous and strictly positive, so $0<F<1$. Integrating the first Fourier mode of the periodized Gaussian over $I$ gives the first Fourier coefficient of $F$ in modulus,
+\[
+                 e^{-2\pi^2/L^2}\,|\sin(\pi |I|/L)|/\pi>0 .
+\]
+Indeed the Gaussian characteristic function at $2\pi/L$ supplies the exponential factor. Thus $F$ is nonconstant even though its oscillation is very small.
+
+Along a subsequence of $n_j=3\cdot2^j$ the phases $s_{n_j}/L$ converge modulo one to some $w$. For each fixed integer $t\ge0$, the last $t$ factors in $(n_j+t)!$ give the limit $w+t\log_2 3$ modulo one along the shifted subsequence. These limits are dense by irrationality of $\log_2 3$. The set of limit points is closed, so continuity gives the entire range claimed.\hfill$\square$
+
+\small
+\begin{thebibliography}{1}
+\bibitem{RW} G.~Rempa{\l}a and J.~Weso{\l}owski, \href{https://pages.mini.pw.edu.pl/~wesolowskij/publikacje/2003RemWes.pdf}{Incomplete $U$-statistics of permanent design}, J. Nonparametric Statistics (2003).
+\end{thebibliography}
+\noindent AI systems developed and checked this note under Sinity's direction. No human peer review or priority claim. Written proof with finite checks, no Lean verification.
+\end{document}

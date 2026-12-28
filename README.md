@@ -33,3 +33,13 @@ AI systems developed the argument, the program and the text under Sinity's direc
 For sides of sizes n, n and k with n ≥ 4, suppose that nonnegative edge weights of positive total give equal weighted degrees within each side. If k > n(n − 1)/2, there is a matching of size n. This proves [Conjecture 1.10 of Aharoni and coauthors](https://arxiv.org/html/2011.01053v2#S1) and covers every larger third side. The boundary example has equal edge weights. Section 5 describes a reduced optimum. The simple unweighted question at 2n − 1 for n ≥ 5 remains separate.
 
 AI systems developed and checked the written proof under Sinity’s direction. No human peer review or priority claim. Build with three pdfLaTeX runs in the paper directory using TeX Live 2025.
+
+## The dyadic phase of a random permanent
+
+[Preprint](dyadic/dyadic.pdf) · [LaTeX](dyadic/dyadic.tex) · [Exact checks](dyadic/check.py)
+
+For fixed 1 < b < a < 2, count the zero-one matrices whose permanent lies in some interval [b·2ᵐ, a·2ᵐ]. The fraction stays bounded away from zero for all sufficiently large sizes but does not converge. The paper describes its full set of subsequential limits and gives an absolute error of order n⁻¹ᐟ³. This answers both parts of [MathOverflow 392768](https://mathoverflow.net/questions/392768) in the asymptotic sense. No positive bound can hold at every size. The underlying lognormal limit is classical.
+
+Run `python3 -IB dyadic/check.py` from the repository root with Python 3.10 or later. It checks the conditional first and second moments for every positive row-size profile through size four, the variance estimate on selected larger profiles, and a sample dyadic interval by enumeration. To rebuild the PDF, run `pdflatex -halt-on-error dyadic.tex` three times in the paper directory with TeX Live 2025.
+
+Written proof, no Lean verification. AI systems developed and checked this note under Sinity’s direction. No human peer review or priority claim. Code under Apache 2.0 and text under CC BY 4.0.
