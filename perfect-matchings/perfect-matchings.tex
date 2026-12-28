@@ -1,0 +1,764 @@
+\documentclass[11pt,a4paper]{article}
+\makeatletter
+% merged-paper.sty: sinity-paper with numbered sections, amsthm statements and a standard bibliography. 2026-12-28.
+% inline.py in this directory makes one self-contained .tex file.
+% sinity-paper.sty: shared style of the Sinity mathematics papers. 2026-12-22.
+% Plain pdfLaTeX, two runs. Fonts: newpx (Pagella), Source Sans Pro, both in TeX Live.
+% Usage: \documentclass[11pt,a4paper]{article} \usepackage{sinity-paper}
+% See README.md beside this file for the commands. `inline.py` makes one self-contained .tex file.
+% --- reproducible PDF
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+% --- page and fonts
+\usepackage[T1]{fontenc}
+\usepackage[top=25.5mm,bottom=25mm,left=30mm,right=27mm,headheight=24pt,headsep=20pt,footskip=32pt]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{newpxtext,newpxmath}
+\newcommand*{\SourceSansPro@scale}{0.94}% select T1 directly, no LY1 encoding needed
+\renewcommand*{\sfdefault}{SourceSansPro-TLF}
+\usepackage{microtype}
+\usepackage{tikz,fancyhdr,needspace,booktabs,array}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{colorlinks=true,urlcolor=jade,linkcolor=jade,citecolor=jade,
+  hypertexnames=false,pdfauthor={Sinity},pdfdisplaydoctitle=true}
+\urlstyle{same}
+\DeclareUnicodeCharacter{2115}{\ensuremath{\mathbb{N}}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2200}{\ensuremath{\forall}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{27E8}{\ensuremath{\langle}}
+\DeclareUnicodeCharacter{27E9}{\ensuremath{\rangle}}
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+% --- colours. jade: links, labels, marked objects. clay: second kind, or "not in Lean".
+\definecolor{ink}{HTML}{152B38}
+\definecolor{bodyink}{HTML}{17232B}
+\definecolor{jade}{HTML}{006F68}
+\definecolor{clay}{HTML}{994925}
+\definecolor{plum}{HTML}{6A4C93}
+\definecolor{muted}{HTML}{4B626B}
+\definecolor{thinrule}{HTML}{B9CDCC}
+\definecolor{sea}{HTML}{D9EFEB}
+\definecolor{paper}{HTML}{F0F5F5}
+\definecolor{warm}{HTML}{F9E5D8}
+\definecolor{amber}{HTML}{FFF4DC}
+\colorlet{lacquer}{clay}\colorlet{wash}{paper}
+% --- paragraphs and displays
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.2pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{3em}
+\setlength{\jot}{4pt}
+\renewcommand{\baselinestretch}{1.04}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{7pt plus 1.5pt minus 1.5pt}%
+  \setlength{\belowdisplayskip}{7pt plus 1.5pt minus 1.5pt}%
+  \setlength{\abovedisplayshortskip}{4pt plus 1pt minus 1pt}%
+  \setlength{\belowdisplayshortskip}{7pt plus 1.5pt minus 1.5pt}%
+  \color{bodyink}}
+\clubpenalty=10000 \@clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000 \brokenpenalty=7500
+\raggedbottom
+% --- small building blocks
+\newcommand{\smallcapline}[1]{{\sffamily\bfseries\fontsize{8.4}{10}\selectfont\textls[120]{#1}}}
+\newcommand{\orient}[1]{\textcolor{jade}{\smallcapline{#1}}}
+\newcommand{\hairline}{\par\nointerlineskip{\color{thinrule}\hrule height .45pt}\nointerlineskip}
+\newcommand{\masthead}[1]{{\color{muted}\sffamily\fontsize{9.2}{11}\selectfont #1}}
+\newcommand{\slashsep}{\hspace{1.2em}\textcolor{thinrule}{/}\hspace{1.2em}}
+\newcommand{\bd}[1]{\textbf{\color{ink}#1}}
+\newcommand{\lead}[1]{\par\noindent\bd{#1}\enspace}
+\newcommand{\word}[1]{\textnormal{\texttt{#1}}}
+\newcommand{\lean}[1]{\leavevmode{\ttfamily\small\detokenize{#1}}}% Lean names, _ allowed
+% material at the end of the last line, or on a line of its own if it does not fit
+\newcommand{\flushend}[1]{\unskip\nobreak\hfil\penalty50\hskip1em\hbox{}\nobreak\hfil\hbox{#1}%
+  {\parfillskip=0pt\finalhyphendemerits=0\par}}
+\newcommand{\pmark}{\flushend{\textcolor{jade}{$\blacksquare$}}}
+\let\sq\pmark
+% --- opening block. \papertitle[size]{title, \\ allowed}{credit line}
+\newcommand{\@field}{}\newcommand{\field}[1]{\renewcommand{\@field}{#1}}
+\newcommand{\@short}{}\newcommand{\shorttitle}[1]{\renewcommand{\@short}{#1}}
+\newcommand{\@version}{}\newcommand{\version}[1]{\renewcommand{\@version}{#1}}
+\newcommand{\@pdate}{}\newcommand{\paperdate}[1]{\renewcommand{\@pdate}{#1}}
+\newcommand{\@flinks}{}\newcommand{\footlinks}[1]{\renewcommand{\@flinks}{#1}}
+\newcommand{\papertitle}[3][30]{\thispagestyle{opening}\pdfbookmark[0]{\@short}{title}%
+  {\fontsize{#1}{\fpeval{1.14*#1}}\selectfont\bfseries\color{ink}#2\par}\vspace{8pt}%
+  {\sffamily\color{ink}\large\bfseries Sinity\par}%
+  {\sffamily\small\color{muted}#3\par}\vspace{9pt}}
+\AtEndDocument{\label{lastpage}}
+% --- running heads
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{jade}\smallcapline{SINITY}}
+\fancyhead[R]{\masthead{\@short}}
+\fancyfoot[L]{\masthead{\ifx\@flinks\@empty\else\@flinks\slashsep\fi\@pdate}}
+\fancyfoot[R]{\masthead{\textbf{\textcolor{ink}{\thepage}}\hspace{.6em}/\hspace{.6em}\pageref*{lastpage}}}
+\renewcommand{\headrulewidth}{.4pt}\renewcommand{\footrulewidth}{0pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{thinrule}\leaders\hrule height .4pt\hfill}}
+\fancypagestyle{opening}{%
+  \fancyhead[L]{\color{jade}\smallcapline{\@field}}%
+  \fancyhead[R]{\masthead{\ifx\@version\@empty\else\@version\slashsep\fi\@pdate}}%
+  \fancyfoot[L]{\masthead{\@flinks}}}
+% --- headings. \parttitle{number}{title} sets the label sec:number
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{-10pt plus -3pt minus -2pt}{2.6pt}%
+  {\color{jade}\sffamily\bfseries\fontsize{12.6}{15.5}\selectfont}}
+\newcommand{\parttitle}[2]{\Needspace{7\baselineskip}\par\addvspace{16pt}%
+  \phantomsection\def\@currentlabel{#1}\label{sec:#1}\pdfbookmark[1]{#1\space\space#2}{sec:#1}%
+  {\color{ink}\fontsize{18}{22}\selectfont\bfseries
+  \noindent\llap{\textcolor{jade}{\fontsize{15}{18}\selectfont #1}\hspace{11pt}}#2\par}%
+  \nobreak\vspace{1.5pt}\@afterheading}
+\let\stitle\parttitle
+% --- statements. Headline results in a box; the others run in, with Lean names at the end
+\newcommand{\thmbox}[2]{\par\vspace{10pt}\hairline\vspace{7pt}\orient{#1}\par\nobreak{#2\par}\vspace{7pt}\hairline\vspace{7pt}}
+\newcommand{\@leansmall}[1]{{\ttfamily\detokenize{#1}}}
+\newcommand{\@endtag}{}
+\newcommand{\stmt}[2][jade]{\par\if@nobreak\vspace{2pt}\nobreak\else\Needspace{3\baselineskip}\addvspace{7pt}\fi\gdef\@endtag{}%
+  \noindent\textcolor{#1}{\smallcapline{#2}}\quad\ignorespaces}
+\newcommand{\thm}[2]{\stmt{THEOREM #1}\gdef\@endtag{\@leansmall{#2}}}
+\newcommand{\lem}[2]{\stmt{LEMMA #1}\gdef\@endtag{\@leansmall{#2}}}
+\newcommand{\cathm}[1]{\stmt[clay]{COMPUTER-ASSISTED THEOREM #1}}
+\newcommand{\wthm}[1]{\stmt[clay]{THEOREM #1}\gdef\@endtag{\textcolor{clay}{\sffamily written proof, not formalized}}}
+\newsavebox{\@tagbox}
+\newcommand{\upr}{\ifx\@endtag\@empty\par\else
+  \sbox{\@tagbox}{\footnotesize\color{muted}[\@endtag]}%
+  \ifdim\wd\@tagbox>\linewidth\par{\raggedleft\footnotesize\color{muted}[\@endtag]\par}%
+  \else\flushend{\usebox{\@tagbox}}\fi\fi\gdef\@endtag{}\addvspace{3pt}}
+\newcommand{\leanend}[1]{\flushend{\footnotesize\color{muted}[\@leansmall{#1}]}}% inside \thmbox
+\newcommand{\pf}{\par\noindent\textit{Proof.}\ \ignorespaces}
+\newcommand{\pfs}{\par\noindent\textit{Proof sketch.}\ \ignorespaces}
+\renewcommand{\tagform@}[1]{\maketag@@@{\color{jade}\sffamily\small(\ignorespaces#1\unskip\@@italiccorr)}}
+% --- captions, notes, lists
+\newcommand{\figcaption}[2]{\par\vspace{2pt}{\small\bd{Figure #1.}\enspace #2\par}\vspace{5pt}}
+% \fig{number}{picture}{caption}: picture and caption never part. Prefer it to \figcaption.
+\newcommand{\fig}[3]{\par\addvspace{9pt}\noindent\begin{minipage}{\linewidth}{\centering #2\par}\vspace{7pt}%
+  {\small\bd{Figure #1.}\enspace #3\par}\end{minipage}\par\addvspace{9pt}}
+\newcommand{\tabcap}[2]{\par\nobreak\vspace{2pt}{\small\bd{Table #1.}\enspace #2\par}\vspace{5pt}}
+% what Lean checked: rows  \lean{names} & Theorem 1.1 \\   The option replaces the first heading.
+\newenvironment{leantable}[1][Lean name]{\par\addvspace{6pt}\noindent\begin{minipage}{\linewidth}\centering\small
+  \renewcommand{\arraystretch}{1.12}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.77\linewidth}@{\hspace{4mm}}l@{}}\toprule
+  {\sffamily\bfseries #1}&{\sffamily\bfseries In this paper}\\\midrule}{\bottomrule\end{tabular}\end{minipage}\par\addvspace{8pt}}
+\newcommand{\notebox}[2]{\par\addvspace{4pt}\begingroup\setlength{\fboxsep}{6pt}\noindent
+  \colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep}{\small #2}}\endgroup\par\addvspace{4pt}}
+\newcommand{\entry}[2]{\par\noindent\hangindent=1.7em\hangafter=1%
+  \makebox[1.7em][l]{\textcolor{jade}{\sffamily\bfseries #1}}#2\par}
+% --- references. \bibentry{key}{text}; \cite{key}, \cite{a,b} (no spaces), \cite[Section 3]{key} link to it
+\newlength{\bibwidth}\setlength{\bibwidth}{1.7em}
+\newcommand{\references}{\par\addvspace{14pt}\Needspace{6\baselineskip}\hairline\vspace{7pt}%
+  \phantomsection\pdfbookmark[1]{References}{refs}\orient{REFERENCES}\par\nobreak}
+\newcommand{\bibentry}[2]{{\small\emergencystretch=3em\par\noindent\hangindent=\bibwidth\hangafter=1%
+  \hypertarget{bib:#1}{\makebox[\bibwidth][l]{\textcolor{jade}{\sffamily\bfseries #1}}}#2\par}}
+\renewcommand{\cite}[2][]{\textcolor{jade}{[\def\@sep{}\@for\@k:=#2\do{\@sep\def\@sep{,\,}%
+  \hyperlink{bib:\@k}{\@k}}%
+  \if\relax\detokenize{#1}\relax\else, #1\fi]}}
+\newcommand{\provenance}[1]{\par\addvspace{12pt}\Needspace{4\baselineskip}\hairline\vspace{7pt}{\sffamily\small\color{muted}\bd{Provenance.} #1\par}}
+% --- tiles. \pinwheel{x}{y}{cell side}{centre side}
+\newcommand{\pinwheel}[4]{%
+  \pgfmathsetmacro{\ga}{(#3-#4)/2}\pgfmathsetmacro{\gb}{\ga+#4}
+  \draw[white,line width=.9pt] (#1+\gb,#2)--++(0,\ga) (#1+#3,#2+\gb)--++(-\ga,0) (#1+\ga,#2+#3)--++(0,-\ga) (#1,#2+\ga)--++(\ga,0);
+  \fill[ink] (#1+\ga,#2+\ga) rectangle ++(#4,#4);}
+% --- words. \offer{history}{0/x,1/x,2/o}: letters offered after a word; o continues, x completes a forbidden power
+\newcommand{\offer}[2]{\begin{tikzpicture}[x=9mm,y=1mm,baseline=0]
+  \foreach \l/\k [count=\i] in {#2} {\global\let\offern\i}
+  \coordinate (r) at ({(\offern+1)/2},15);
+  \foreach \l/\k [count=\i] in {#2} {\if x\k
+      \draw[clay,line width=.7pt,densely dashed] (r)--(\i,3.2);\draw[clay,line width=.7pt,fill=white] (\i,0) circle[radius=2.5mm];
+      \node[inner sep=0pt,text=clay] at (\i,0) {\small\word{\l}};
+    \else\draw[jade,line width=.8pt] (r)--(\i,3.2);\fill[jade] (\i,0) circle[radius=2.6mm];
+      \node[inner sep=0pt,text=white] at (\i,0) {\small\word{\l}};\fi}
+  \fill[ink] (r) circle[radius=.8mm];\node[anchor=south,inner sep=5pt] at (r) {\word{#1}};
+\end{tikzpicture}}
+
+\let\openbox\relax\usepackage{amsthm}
+\usepackage{enumitem}
+\setlist{topsep=2pt,itemsep=1.5pt,parsep=1pt,leftmargin=2em}
+\setlist[enumerate,1]{label=\textup{(\alph*)}}
+\let\@version\@empty\let\@flinks\@empty
+% --- sections
+\setcounter{secnumdepth}{2}
+\renewcommand{\@seccntformat}[1]{\textcolor{jade}{\csname the#1\endcsname}\hspace{.7em}}
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{-18pt plus -4pt minus -2pt}{4pt}%
+  {\color{ink}\fontsize{17}{21}\selectfont\bfseries}}
+\renewcommand{\paragraph}[1]{\lead{#1}\ignorespaces}
+\numberwithin{equation}{section}
+% --- statements
+\newtheoremstyle{sinityplain}{9pt plus 2pt}{6pt plus 1pt}{\itshape}{0pt}{\color{jade}\sffamily\bfseries\small}{.}{.6em}%
+  {\thmname{#1}\thmnumber{ #2}\thmnote{ {\normalfont\sffamily\small(#3)}}}
+\newtheoremstyle{sinityremark}{7pt plus 1pt}{5pt plus 1pt}{}{0pt}{\color{jade}\sffamily\bfseries\small}{.}{.6em}%
+  {\thmname{#1}\thmnumber{ #2}\thmnote{ {\normalfont\sffamily\small(#3)}}}
+\theoremstyle{sinityplain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{sinityremark}
+\newtheorem{example}[theorem]{Example}
+\newtheorem*{remark}{Remark}
+\renewcommand{\qedsymbol}{\textcolor{jade}{$\blacksquare$}}
+% --- abstract, status tags
+\renewenvironment{abstract}{\par\small\lead{Abstract.}}{\par\normalsize\vspace{4pt}}
+\newcommand{\status}[1]{\textcolor{clay}{\sffamily\small#1}}
+% --- Lean names may break after an underscore
+\newcommand{\lean@break}[1]{\ifx#1\relax\else#1\ifnum`#1=95 \discretionary{}{}{}\fi\ifnum`#1=46 \discretionary{}{}{}\fi\expandafter\lean@break\fi}
+\renewcommand{\lean}[1]{\leavevmode{\ttfamily\small\expandafter\lean@break\detokenize{#1}\relax}}
+% --- standard citations and bibliography
+\DeclareRobustCommand\cite{\@ifnextchar[{\@tempswatrue\@citex}{\@tempswafalse\@citex[]}}
+\renewenvironment{thebibliography}[1]{\par\addvspace{14pt}\Needspace{6\baselineskip}\hairline\vspace{7pt}%
+  \phantomsection\pdfbookmark[1]{References}{refs}\orient{REFERENCES}\par\nobreak\small
+  \list{\@biblabel{\@arabic\c@enumiv}}{\settowidth\labelwidth{\@biblabel{#1}}\leftmargin\labelwidth\advance\leftmargin\labelsep
+  \itemsep2pt\parsep0pt\@openbib@code\usecounter{enumiv}\let\p@enumiv\@empty\renewcommand\theenumiv{\@arabic\c@enumiv}}%
+  \sloppy\sfcode`\.\@m}{\endlist}
+\makeatother
+\field{PERFECT MATCHINGS}\shorttitle{How many perfect matchings?}\paperdate{28 December 2026}
+\hypersetup{pdftitle={How many perfect matchings? Comparison with the random count},pdfsubject={Extremal and typical numbers of perfect matchings in graphs and hypergraphs},pdfkeywords={perfect matching, Dirac hypergraph, entropy, permanent, random bipartite graph, biclique, lognormal law, Lean}}
+\newcommand{\E}{\mathbb E}
+\renewcommand{\P}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\begin{document}
+\papertitle[25]{How many perfect matchings?\\ Comparison with the random count}{AI systems developed the proofs, programs and text under Sinity's direction.}
+\begin{abstract}
+A random host in which a fraction $p$ of all possible edges is present has on average $p^N$ times as many perfect matchings as the complete host, where $N$ is the number of edges of a matching. How far can other hosts be from this number? Let $1\le d<k/2$ and $r=\lceil k/d\rceil$. We show that a $k$-uniform hypergraph in which every $d$ vertices lie in at least a fraction $p\ge1-1/r$ of the possible edges has at least $(p-o(1))^N$ times the complete number, and more if its density exceeds $p$. A graph without $K_{3,3}$ has at most as many as a random graph with the extremal number of edges, up to a factor $(1+o(1))^N$, and this is attained. In a random bipartite graph with $n+n$ vertices and $Dn$ edges the number is smaller than $((1-\varepsilon)D/e)^n$ only if there is an isolated vertex, up to a relative error $o(1)$ in the probability. For random binary matrices we give the lognormal law with a rate and show that the leading binary digits of the permanent have no limiting distribution. At the other extreme, if no two perfect matchings share an edge, the trivial bound by the degree is nearly attained for large edges.
+\end{abstract}
+
+\section{Results}
+\subsection{The random count}
+Let $K$ be a complete host: the complete $k$-uniform hypergraph on $n$ vertices, where $k$ divides $n$, or the complete bipartite graph with two sides of size $n$. Let $N$ be the number of edges in a perfect matching, so $N=n/k$ or $N=n$. For a spanning subgraph $G$ of $K$ let $\Phi(G)$ be the number of perfect matchings and $\rho=|E(G)|/|E(K)|$ the density. If every edge of $K$ is kept with probability $p$ independently, the expected number of perfect matchings is $p^N\Phi(K)$. We therefore write
+\[
+ R(G)=\Bigl(\frac{\Phi(G)}{\Phi(K)}\Bigr)^{1/N}
+\]
+and compare $R(G)$ with the density. We consider hosts with a condition on the degrees, hosts without a small biclique, and random hosts. In all three cases the random count is the right answer in the exponential scale, in a precise sense. All logarithms are natural unless a base is shown.
+
+\subsection{Extremal hosts}
+For a $k$-uniform hypergraph $G$ on $n$ vertices let $p_d(G)$ be the least fraction of the $\binom{n-d}{k-d}$ possible edges through $d$ vertices that belong to $G$. All hypergraphs are simple.
+\begin{theorem}\label{t:dense}
+Fix integers $1\le d<k/2$, put $r=\lceil k/d\rceil$ and $p_*=1-1/r$, and let $n\to\infty$ through multiples of $k$. For every fixed real $p$ with $p_*\le p\le1$,
+\[
+ \min_{G:\,p_d(G)\ge p}R(G)=p+o(1).
+\]
+If $p>p_*$, every such $G$ of density $\rho$ satisfies
+\[
+ R(G)\ \ge\ p+\frac{(1-r(1-p))(\rho-p)}{1-r(\rho-p)}-o(1).
+\]
+The $o(1)$ terms depend only on $n,k,d$ and $p$.
+\end{theorem}
+The denominator is positive since $\rho\le1$. Thus an excess $\rho-p$ bounded away from zero gives an exponential improvement. At $p=p_*$ we claim only the first conclusion. For triples and $d=1$ the interval starts at $2/3$. For $k=5$, $d=2$ it also starts at $2/3$, using two pairs and one single vertex.
+
+\begin{theorem}\label{t:biclique}
+Let $M(N)$ be the largest number of perfect matchings in a graph on $N=2n$ vertices without $K_{3,3}$ as a subgraph. As $n\to\infty$,
+\[
+ M(2n)^{1/n}\ \sim\ \frac{(2n)^{2/3}}e .
+\]
+\end{theorem}
+A random graph on $N$ vertices of average degree $D$ has $((1+o(1))D/e)^n$ perfect matchings on average, and $N^{2/3}$ is asymptotically the largest average degree without $K_{3,3}$. So the random count at the extremal density is right again. Theorem~\ref{t:brown} in Section~\ref{s:biclique} gives an explicit upper bound for every~$n$.
+
+The last extremal question goes the other way. Let $M(kr,r)$ be the largest number of perfect matchings in an $r$-uniform hypergraph on $kr$ vertices in which any two different perfect matchings are edge-disjoint. We impose this on \emph{all} perfect matchings. A family of edge-disjoint matchings need not work, since its union may have further perfect matchings.
+\begin{theorem}\label{t:isolated}
+For $k\ge3$ and $t=r-1\ge32\log(2k)$, with an absolute constant $C$,
+\[
+ \binom{kr-1}{r-1}\exp(-C\sqrt t\log k)\ \le\ M(kr,r)\ \le\ \binom{kr-1}{r-1}.
+\]
+In particular $M(kr,r)^{1/r}\to k^k/(k-1)^{k-1}$ as $r\to\infty$, for each fixed $k\ge3$.
+\end{theorem}
+The upper bound counts the possible edges through one vertex. For $k=2$ all $r$-sets can be taken, since each has just one complement.
+
+\subsection{Random bipartite graphs}
+Now $K$ is the complete bipartite graph with two fixed sides of size $n$. Let $X$ be the number of perfect matchings and $Z$ the number of isolated vertices. For $0\le j\le n^2$ let $\P_j$ be the uniform law on the graphs with exactly $j$ edges, and
+\[
+ D=\frac jn,\qquad \pi_j=\binom{n^2-n}j\Big/\binom{n^2}j ,
+\]
+the average degree and the probability that a given vertex is isolated. If $Z>0$ then $X=0$.
+\begin{theorem}\label{t:tail}
+Fix $\varepsilon,\delta\in(0,1)$. As $n\to\infty$, uniformly in $0\le j\le(1-\delta)n^2$ and in real numbers $T$ with
+\[
+ 0\le T\le\Bigl((1-\varepsilon)\frac{\max(D,\log n)}e\Bigr)^n,
+\]
+we have
+\[
+ \P_j(X\le T)\ \sim\ \P_j(Z>0)\ \sim\ 1-\exp(-2n\pi_j).
+\]
+\end{theorem}
+Here $\sim$ means that the quotient tends to one, also when the probabilities are exponentially small. The threshold is sharp. We have $\E_jX\le n!(D/n)^n$, so by Markov's inequality $\P_j(X\le((1+\varepsilon)D/e)^n)\to1$ if $D\to\infty$, while $\P_j(Z>0)\to0$ if $D-\log n\to\infty$. In terms of $R$, whose normalization is $\Phi(K)^{1/n}\sim n/e$: for $D\ge\log n$ the event $R(G)\le(1-\varepsilon)\rho$ is asymptotically as likely as an isolated vertex, and $R(G)\le(1+\varepsilon)\rho$ holds with probability tending to one. One cannot take $\varepsilon=0$ either. For $j=\lfloor n(\log n-1)\rfloor$ and $T=((\log n)/e)^n$ we get $\E_jX/T=O(\sqrt n)(1-1/\log n)^n\to0$, but $\P_j(Z>0)\to1-e^{-2e}<1$.
+
+The question that led to this \cite{MOfew} concerns graphs with \emph{at most} $m$ edges, all equally likely. Let $\P_{\le m}$ be this law and $p_0$ the probability under $\P_{\le m}$ that a given vertex is isolated.
+\begin{corollary}\label{c:cap}
+Fix $\varepsilon\in(0,1)$. Uniformly in $0\le m\le n^2$ and $0\le T\le\bigl((1-\varepsilon)\max(D',\log n)/e\bigr)^n$, where $D'=\min(m,n^2/2)/n$,
+\[
+ \P_{\le m}(X\le T)\ \sim\ \P_{\le m}(Z>0)\ \sim\ 1-\exp(-2np_0).
+\]
+In particular let $\alpha,c>0$ be fixed, $T=n^\alpha$ and $m=\min(n^2,\lfloor cn^\beta\rfloor)$. The probability is $1$ for $\beta<1$ and large $n$, it is $1-\exp(-\Omega_c(n))$ for $\beta=1$, and it is $(1+o(1))\,2np_0$ for $\beta>1$. If $m=n(\log n+s+o(1))$ with a fixed real $s$, the limit is $1-\exp(-2e^{-s})$.
+\end{corollary}
+
+At density $1/2$ the number $X$ is the permanent of a uniformly random binary matrix. Its logarithm is asymptotically normal, as is known from \cite{RW}. We give a rate.
+\begin{theorem}\label{t:law}
+Let $P$ be the permanent of a uniformly random $n\times n$ matrix with entries $0,1$, and $s_n=\log(n!)-n\log2-\frac12$. Then
+\[
+ \sup_{x\in\mathbb R}\bigl|\P(\log P\le s_n+x)-\P(Z\le x)\bigr|=O(n^{-1/3})
+\]
+for a standard normal $Z$, where $\log0=-\infty$.
+\end{theorem}
+The variance does not grow, so the arithmetic of $s_n$ remains visible. For $1<b<a<2$ let $q_n$ be the fraction of binary $n\times n$ matrices with
+\begin{equation}\label{e:window}
+ b2^i\le P\le a2^i\qquad\text{for some integer }i .
+\end{equation}
+Put $L=\log2$, $I=[\log b,\log a]$ and $F(s)=\P(s+Z\in I+L\mathbb Z)$, a function of period~$L$.
+\begin{theorem}\label{t:dyadic}
+\begin{enumerate}
+\item $q_n=F(s_n)+O(n^{-1/3})$ with an absolute constant. For fixed $a,b$ the set of limit points of $(q_n)$ is the interval $F([0,L])\subset(0,1)$, which is not a single point.
+\item For integers $1\le H\le N$ the mean of $q_{N+1},\dots,q_{N+H}$ is $\log_2(a/b)+O(N^{-1/3}+\sqrt N/H)$, with an absolute constant. The mean of $q_1,\dots,q_N$ is $\log_2(a/b)+O(N^{-1/3})$.
+\item If $H/\sqrt N\to\infty$, the empirical distribution of these $H$ numbers tends weakly to the law of $F(U)$ for $U$ uniform in $[0,L]$. For some fixed $A$ and $H=\lfloor A\sqrt N\rfloor$ the mean does not tend to $\log_2(a/b)$ along the powers $N$ of two.
+\end{enumerate}
+\end{theorem}
+So $q_n$ is bounded away from zero for all large $n$ and does not converge. This answers the two parts of \cite{MOdyadic} asymptotically. No positive lower bound holds for every $n$, since $q_1=q_2=0$.
+
+\subsection{Earlier work}
+\emph{Theorem~\ref{t:dense}.} Ferber, Hardiman and Mond \cite[Section~5]{F} raised the extremal question, and Kwan, Safavi and Wang \cite[Section~1.4]{K} took it up: how few perfect matchings can a minimum $d$-degree force when $d<k/2$? Sauermann's example reported in \cite[Section~5]{F} rules out the random count in general, already for triples near the existence threshold. Kwan, Safavi and Wang prove the random lower bound for $d\ge k/2$ \cite[Theorem~1.8]{K} and give the counting theorem that we use.
+Gvozdi\'c \cite[Theorems~1.4 and 4.1]{G} obtains the required entropy bound for $p_d(G)>(1-1/k)n/(n-1)$, and the asymptotic bound above $1-d/k$ by a fixed margin when $d$ divides $k$. In particular the strict range for triples is known. His proof of Theorem~2.1 also uses additive weights and a second moment. His reduction groups vertices into equal sets. Theorem~4.2 there permits a reduction to $(k-\ell,d-\ell)$ for $1\le\ell<d$. For $(5,2)$ this gives $(4,1)$ and hence the sufficient strict cutoff $3/4$. We obtain $2/3$ inclusive. New here are the values of $d$ that do not divide $k$, the endpoint $p_*$, and the gain from a larger density. In the notation of \cite{G} we get $\beta_d(k)\le1-1/\lceil k/d\rceil$ for the approximate counting threshold. We make no priority claim for cases obtainable by other reductions.
+
+\emph{Theorem~\ref{t:biclique}.} Oszmaniec asked for upper bounds in \cite{MObiclique}. A comment by alpmu there gives the route through an extremal bound for the edges and the inequality of Alon and Friedland \cite{AF}. A formal proof credited to @jpollard-cs \cite{JP} gives $M(2n)^3\le(64n^2)^n$, so the scale of the upper bound was known. With $2n$ vertices, the coefficient $1/2$ in the questioner's follow-up comment is too small even asymptotically.
+
+\emph{Theorem~\ref{t:isolated}.} The exact maximum is the question \cite{MOisolated}, which credits Ilya Bogdanov with the case of graphs. The lower bound uses the average-free sets and the isolation method of Coppersmith and Winograd in its multipartite form. Compare in particular Vrana and Christandl \cite[Theorem~11]{VC}. Their balanced binary strings, with the zero positions as blocks, encode the ordered partitions below, and the exponential rate for fixed $k$ is the corresponding entropy rate. Our purpose is a direct bound for hypergraphs with explicit dependence on both parameters.
+
+\emph{Theorem~\ref{t:tail}.} The transition for the existence of a perfect matching with a fixed number of edges is due to Erd\H os and R\'enyi \cite{ER}. The comparison here is relative and includes graphs with few perfect matchings.
+
+\section{Two tools for bipartite graphs}
+\begin{lemma}\label{l:factor}
+Let $d$ be a positive integer and $G$ a bipartite graph with two sides of size~$t$. Suppose that $e(A,B)\ge d(|A|+|B|-t)$ for all subsets $A,B$ of the two sides. Then $G$ has a spanning $d$-regular subgraph, and at least $(d/e)^t$ perfect matchings.
+\end{lemma}
+\begin{proof}
+Put capacity $d$ on an arc from a source to each vertex of the first side and from each vertex of the second side to a sink, and capacity one on the edges. A cut that keeps $A$ on the side of the source and $B$ on the side of the sink costs $d(2t-|A|-|B|)+e(A,B)\ge dt$. By integral max flow there is a flow of value $dt$, which is a $d$-regular subgraph. Its adjacency matrix divided by $d$ is doubly stochastic. So by the theorem of Egorychev and Falikman (van der Waerden's conjecture) it has at least $d^tt!/t^t\ge(d/e)^t$ perfect matchings.
+\end{proof}
+\begin{lemma}\label{l:jensen}
+Let $f(k)=\log(k!)/k$ for integers $k\ge1$, extended linearly between them. A graph on $2n$ vertices with average degree at most $\bar d$ has at most $\exp(nf(\bar d))$ perfect matchings, for $\bar d\ge1$.
+\end{lemma}
+\begin{proof}
+Suppose that there are $P>0$ perfect matchings. Then all degrees $d_v$ are positive, and the inequality of Alon and Friedland \cite{AF} says $2\log P\le\sum_vf(d_v)$. We recall the reason. An ordered pair of perfect matchings forms doubled edges and alternating even cycles. Record the doubled edges as transpositions and direct each longer cycle so that its least vertex is left along the first matching. This encodes the pair injectively as a permutation supported by the adjacency matrix. The bound of Br\'egman for the permanent gives the inequality: reveal a uniformly random supported permutation one row at a time in a random order. The logarithm of the permanent is at most the sum of the expected logarithms of the numbers of available columns, and conditional on the permutation row $v$ has uniform rank among the rows that take its $d_v$ columns. So its contribution is at most $f(d_v)$.
+
+The slopes
+\[
+ f(k+1)-f(k)=\frac1{k(k+1)}\sum_{i=1}^ki\log\Bigl(1+\frac1i\Bigr)
+\]
+are positive. They decrease, because the next term of the sum is less than one, and this is less than twice the mean of the earlier terms, as $(1+1/i)^i\ge2$. So $f$ is increasing and concave, and Jensen's inequality gives $2\log P\le2nf(\bar d)$.
+\end{proof}
+
+\parttitle{I}{Extremal hosts}
+
+\section{Hypergraphs of large minimum degree}\label{s:dense}
+We prove Theorem~\ref{t:dense}. Write $\mathcal L=\binom nk$ for the number of possible edges.
+\subsection{Reduction to a probability law}
+Let $\alpha=\alpha_d(k)$ be the limit of the least $d$-degree that forces a perfect matching, divided by $\binom{n-d}{k-d}$ \cite[Definition~1.6]{K}. By K\"uhn, Osthus and Townsend \cite[Theorem~1.2]{T},
+\begin{equation}\label{e:gap}
+ \alpha<1-d/k\le1-1/r=p_*\le p .
+\end{equation}
+(Han, Lu, Wang and Yuan \cite{H} have since announced the exact existence thresholds for large $n$.) This gap is needed for counting and for the repair in Section~\ref{s:repair}. Neither step assumes a counting statement at the existence threshold.
+
+A fractional perfect matching has weights $x_A\ge0$ on the edges with $\sum_{A\ni v}x_A=1$ for every vertex~$v$. Let $h(G)$ be the maximum of $\sum_Ax_A\log(1/x_A)$ over these weights. By \cite[Theorem~1.7]{K} with $\gamma=(p-\alpha)/2$ we have $\log\Phi(G)=h(G)-(1-1/k)n+o(n)$ for $G$ and for the complete hypergraph $K$. No further regularity of the weights is required.
+
+Let $\nu$ be uniform on all $k$-sets. A law $Q$ on the edges under which every vertex is covered with probability $k/n$ gives the weights $x=NQ$, with entropy $N(\log(\mathcal L/N)-D(Q\|\nu))$, where $D(Q\|\nu)=\sum_AQ(A)\log(\mathcal L\,Q(A))$ is the relative entropy. Uniform weights attain the maximum on $K$, since $\sum x_A=N$. Subtracting the two formulas gives
+\begin{equation}\label{e:target}
+ \log R(G)\ge-D(Q\|\nu)+o(1).
+\end{equation}
+
+\subsection{A coupling with a bound for the second moment}
+Let $X_1,\dots,X_r$ be independent variables on finite spaces with positive atoms. Expectations refer to their product law~$\mu$. A density $f\ge0$ preserves the law of each coordinate if and only if $\E[f\mid X_i]=1$ for each~$i$.
+\begin{lemma}\label{l:couple}
+Suppose that $0\le W\le1$ and $\E[W\mid X_i]\le B<1/r$ for every $i$, and let $e=\E W$. There is a density $f=(1-W)g$ that preserves the laws of all coordinates, with $0\le g\le r/(1-B)$ and
+\[
+ \E f^2\le\frac1{P_0},\qquad P_0=\frac{1-rB+(r-1)e}{1-rB+re}=1-B+\frac{(1-rB)(B-e)}{1-rB+re}.
+\]
+\end{lemma}
+\begin{proof}
+We look for functions $u_i=u_i(X_i)$ with
+\[
+ u_i=\E\Bigl[W\Bigl(1+\sum_{j=1}^ru_j\Bigr)\,\Big|\,X_i\Bigr].
+\]
+The right side contracts the maximum of the sup norms by a factor of at most $rB$. So iteration from zero converges to a nonnegative solution. Integration shows that all $u_i$ have the same mean $U$. Conditioning each product $Wu_j$ on $X_j$ gives
+\[
+ U=e+\sum_j\E[Wu_j]\le e+rBU,\qquad U\le\frac e{1-rB}.
+\]
+Put $M=1+(r-1)U$ and $g=(1+\sum_ju_j)/M$. By independence $\E[g\mid X_i]=1+u_i/M$, and the equations give $\E[Wg\mid X_i]=u_i/M$. The difference is $\E[f\mid X_i]=1$. Since $g\ge(1+u_i)/M$, it follows that $1\ge(1-B)(1+u_i)/M$, and summing over $i$ gives the bound for~$g$. Finally $f\le g$, and as $f$ preserves the law of $X_i$,
+\[
+ \E f^2\le\E[fg]=\frac{1+rU}{1+(r-1)U}\le\frac{1-rB+re}{1-rB+(r-1)e}.
+\]
+The middle fraction increases with $U$, and the last step inserts the bound for~$U$.
+\end{proof}
+For an indicator $W$ with constant conditional means $B$, the density $(1-W)/(1-B)$ has the second moment $1/(1-B)$, and this is best possible by Cauchy--Schwarz. At $B=1/r$ the weaker bound $1/(1-B)$ still follows, by applying the lemma to $(1-\theta)W$ and taking a convergent subsequence of the bounded $g$ as $\theta\downarrow0$. In the application collisions can push $B$ \emph{above} $1/r$.
+
+\subsection{From lists to edges}
+Partition $k$ positions into blocks of lengths $b_1,\dots,b_r$, the first $r-1$ of size $d$ and the last of size $k-(r-1)d\in[1,d]$. Choose independently each $X_i$ uniformly among the ordered lists of $b_i$ distinct vertices. Let $C$ be the event that the lists are disjoint. By symmetry $\P(C\mid X_i)=\P(C)=c$, and a union bound over pairs of positions gives $1-\binom k2/n\le c\le1$. Call a tuple legal if $C$ holds and its union is an edge. If $W$ is the indicator of illegal tuples, then
+\begin{equation}\label{e:loads}
+ \E[W\mid X_i]\le B=1-cp,\qquad e=\E W=1-c\rho .
+\end{equation}
+Indeed, given $C$ the concatenation is a uniform injection. If one list is fixed, it gives a uniform completion of the underlying set of size $b_i\le d$. We can first extend this set uniformly to size $d$ and then to size $k$. So the completion is an edge with probability at least~$p$.
+
+\paragraph{Projection.}
+For a density $h$ supported on legal tuples let $Q$ be its image under the union map $A$. Under $\mu$ conditioned on $C$ the image is $\nu$. So the ratio $Q/\nu$ at $A$ equals $c\,\E_\mu[h\mid C,A]$, and by Jensen's inequality twice
+\[
+ D(Q\|\nu)=\E_Q\log\frac Q\nu\le\log\E_\nu\Bigl(\frac Q\nu\Bigr)^2\le\log\bigl(c^2\E_\mu[h^2\mid C]\bigr)=\log\bigl(c\,\E_\mu h^2\bigr).
+\]
+If $h$ preserves the laws of the blocks, each vertex is covered with probability $\sum_ib_i/n=k/n$, because the lists are disjoint under~$h$.
+
+\paragraph{The strict range.}
+For fixed $p>p_*$ and large $n$ we have $B<1/r$. Take $h=f$ from Lemma~\ref{l:couple}. Since $W$ is an indicator, $f$ vanishes on illegal tuples. By (\ref{e:target}) we get $R(G)\ge P_0/c-o(1)$, where
+\[
+ \frac{P_0}c=p+\frac{(1-r(1-cp))(\rho-p)}{1-rc(\rho-p)} .
+\]
+The denominator is at least $1-r(1-p)>0$. Replacing $c$ by $1$ costs $O_{k,p}(1/n)$ uniformly in $\rho\in[p,1]$. This proves the second assertion of Theorem~\ref{t:dense}, and the lower bound in the first for $p>p_*$.
+
+\subsection{Repair at the endpoint}\label{s:repair}
+Let $p=p_*$. Write $D_0=\binom k2$ and $\theta=(rD_0+1)/n$. For large $n$ we have $0<\theta<1$ and
+\[
+ (1-\theta)B\le(1-\theta)\Bigl(\frac1r+\frac{D_0}n\Bigr)<\frac1r .
+\]
+Apply Lemma~\ref{l:couple} to $(1-\theta)W$ with the bound $(1-\theta)B$. It gives $\E f^2\le1/(1-(1-\theta)B)\le1/p$. On illegal tuples $f=\theta g\le\theta r/p$. So $a_i=\E[fW\mid X_i]$ and $a_0=\E[fW]$ are $O_k(1/n)$ uniformly, for every value of a list.
+
+Use $h=f(1-W)/(1-a_0)$. Each value of a block now has its original probability multiplied by $(1-a_i)/(1-a_0)=1+O_k(1/n)$. By projection and disjointness the resulting law $Q$ on edges satisfies
+\[
+ q_v:=Q(v\in A)=\frac kn(1+O_k(1/n)),\qquad D(Q\|\nu)\le\log\frac c{p(1-a_0)^2}.
+\]
+We need exact probabilities. Set $\sigma=n^{-1/2}$ and prescribe
+\[
+ b_v=\frac{k/n-(1-\sigma)q_v}\sigma=\frac kn(1+O_k(n^{-1/2})),\qquad\sum_vb_v=k.
+\]
+To realize them, choose a fixed $\eta>0$ so small that $1-(1-p)/(1-\eta)^{k-d}>\alpha$, which is possible by (\ref{e:gap}). Put $m=k\lfloor(1-\eta)n/k\rfloor$. For every $m$-set $S$ of vertices
+\[
+ p_d(G[S])\ge1-(1-p)\frac{\binom{n-d}{k-d}}{\binom{m-d}{k-d}}=1-\frac{1-p}{(1-\eta)^{k-d}}+o(1),
+\]
+because missing completions in $S$ are missing globally. So every such $S$ has a perfect matching if $n$ is large.
+
+The numbers $z_v=mb_v/k$ lie in $[0,1]$ for large $n$ and have the sum~$m$. Partition $[0,m)$ into half-open intervals of lengths $z_v$. For uniform $u\in[0,1)$ select the vertices whose intervals contain one of the points $u,u+1,\dots,u+m-1$. Each interval contains at most one of them, with probability $z_v$. This selects an $m$-set. A uniform edge of a fixed perfect matching on this set has a law $Q'$ with $Q'(v\in A)=z_vk/m=b_v$.
+
+Now $\widetilde Q=(1-\sigma)Q+\sigma Q'$ covers every vertex with probability exactly $k/n$. By convexity and $D(Q'\|\nu)\le\log\mathcal L$,
+\[
+ D(\widetilde Q\|\nu)\le-\log p-2\log(1-a_0)+\sigma\log\mathcal L=-\log p+o(1).
+\]
+With (\ref{e:target}) this is the lower bound at the endpoint.
+
+\subsection{Sharpness}
+For fixed $p<1$ take independent edges with probability $w=p+n^{-1/4}$. Each $d$-degree is a sum of $\binom{n-d}{k-d}$ independent indicators. Hoeffding's inequality and a union bound give
+\[
+ \P(p_d(G)<p)\le\binom nd\exp\Bigl(-2n^{-1/2}\binom{n-d}{k-d}\Bigr)=o(1).
+\]
+The expected number of perfect matchings is $\Phi(K)w^N$. So some successful $G$ has at most this number divided by the probability of success. Taking normalized $N$th roots gives the upper bound $p+o(1)$. For $p=1$ every edge is present. The lower bounds apply along any sequence of minimizers. This completes the proof of Theorem~\ref{t:dense}.\qed
+
+\paragraph{Why irregular hosts matter.}
+For triples take all edges that meet a set $Y$ of $9n/20$ vertices, with $60\mid n$, and let $V$ be the other vertices and $D_1=\binom{n-1}2$. Vertices in $V$ have degree $(279/400+o(1))D_1$, since the missing fraction tends to $(11/20)^2$. This is above the cutoff. A spanning regular subgraph of this asymptotic degree could lose only $o(nD_1)$ incidences at $V$. Yet each vertex of $Y$ lies in $(319/400+o(1))D_1$ edges that meet $V$, since the excluded fraction here tends to $(9/20)^2$. Reducing those degrees requires deleting $\Omega(nD_1)$ edges that meet $V$, a contradiction. So it is not enough to extract a regular subgraph and to weight its edges uniformly.
+
+\section{Graphs without \texorpdfstring{$K_{3,3}$}{K33}}\label{s:biclique}
+The two parts of a forbidden biclique may span further edges, so $K_{3,3}$ is excluded as a subgraph, not as an induced subgraph or minor. For $N=2n$ put
+\[
+ b=(N-1)^{2/3},\qquad\bar D=\min\Bigl\{N-1,\ \tfrac12\bigl(1+b+\sqrt{(1+b)^2+8(N-1)}\bigr)\Bigr\},
+\]
+and let $f$ be the function of Lemma~\ref{l:jensen}.
+\begin{theorem}\label{t:brown}
+$M(N)\le\exp(nf(\bar D))$ for every even $N=2n\ge2$.
+\end{theorem}
+\begin{proof}
+Let $\bar d$ be the average degree. Fix a vertex $v$ and write $c_u$ for the number of common neighbours of $v$ and $u$. Three neighbours of $v$ have at most one further common neighbour, since a third centre would give $K_{3,3}$. Thus
+\[
+ \sum_{u\ne v}(c_u-2)_+^3\le6\sum_{u\ne v}\binom{c_u}3\le6\binom{d_v}3\le d_v^3 .
+\]
+By H\"older's inequality
+\begin{equation}\label{e:codegree}
+ \sum_{x\sim v}(d_x-1)=\sum_{u\ne v}c_u\le2(N-1)+b\,d_v .
+\end{equation}
+Sum over $v$ and use $\sum_vd_v^2\ge N\bar d^{\,2}$. This gives $\bar d^{\,2}-(1+b)\bar d\le2(N-1)$ and hence $\bar d\le\bar D$. Now apply Lemma~\ref{l:jensen}.
+\end{proof}
+As $\bar D=N^{2/3}+O(N^{1/3})$, Stirling's formula gives the upper bound in Theorem~\ref{t:biclique}.
+
+\paragraph{A necessary condition.}
+If a sequence of such graphs has $P$ perfect matchings with $P^{1/n}\sim N^{2/3}/e$, the same argument forces $\bar d\sim N^{2/3}$. The sum of (\ref{e:codegree}) over $v$ gives $\sum_vd_v^2\le N((1+b)\bar d+2(N-1))$. So $\sum_v(d_v-\bar d)^2=o(N^{7/3})$.
+
+\subsection{A sphere with small codegrees}
+For the lower bound we use the construction of Brown \cite{Br}. Choose an odd prime $p$ with $\Lambda=p^3\ge N$ and $\Lambda/N\to1$, possible by the prime number theorem. In $\mathbb F_p^3$ let $q(x,y,z)=xy-z^2$, and choose $a$ such that $-a$ is not a square. Join two points if $q$ takes the value $a$ at their difference. The graph is regular of degree $d_0=p(p-1)$, since $x$ must be nonzero and $z$ is arbitrary.
+
+\emph{No affine line lies in the sphere $q=a$.} At a point $(x,y,z)$ of such a line its direction $(s,t,u)$ would satisfy $st=u^2$ and $sy+tx=2uz$. If $s\ne0$, substitution gives $q=-(z-xu/s)^2$, which is not $a$. If $s=0$, then $u=x=0$ and $q=-z^2$, again impossible.
+
+\emph{There is no $K_{3,3}$.} Three distinct collinear centres have no common neighbour. Otherwise the quadratic polynomial that gives $q$ along their line relative to this neighbour would be constant at three points and hence everywhere. For three centres that are not collinear, subtracting the equations gives two independent linear conditions, because the polar form is nondegenerate. So the common neighbours lie on a line, and a line meets the sphere at most twice.
+
+\emph{Two distinct centres have at most $p+2$ common neighbours.} They lie in a plane section of the sphere. If it is not empty, draw the $p+1$ lines of this plane through one of its points. Each contains at most one further point of the section.
+
+\emph{Mixing.} For a set $T$ of $t$ vertices let $g_T$ be the sum of the indicators of their neighbourhoods minus the constant $td_0/\Lambda$. The bound for pairs gives
+\[
+ \|g_T\|_2^2\le td_0+t(t-1)(p+2)-\frac{t^2d_0^2}\Lambda\le td_0+4t^2\le5p^3t ,
+\]
+since $d_0^2/\Lambda=p-2+1/p$. So for disjoint $T,Y$ with $|Y|=y$
+\begin{equation}\label{e:mixing}
+ e(T,Y)\le\frac{d_0ty}\Lambda+\sqrt5\,p^{3/2}\sqrt{ty} .
+\end{equation}
+No calculation of eigenvalues is needed, and the argument uses only an upper bound for the common neighbourhoods.
+
+\subsection{Many cuts of one graph}
+Choose disjoint $n$-sets $U,W$ of vertices uniformly as an ordered pair. Put
+\[
+ h=\frac{d_0n}\Lambda\sim\frac{N^{2/3}}2,\qquad E=3p^{3/2},\qquad r=\lfloor h-3E\rfloor .
+\]
+For large $p$ we have $r>0$ and $E=o(h)$. With probability $1-o(1)$ every vertex on either side has between $h-E$ and $h+E$ neighbours across the cut. Indeed, given that a vertex is in one side, the other side is a uniform sample of $n$ among the $\Lambda-1$ other vertices. Its number of neighbours has a mean that differs from $h$ by less than one, and by Hoeffding's inequality for samples without replacement the probability of failure is at most $2\exp(-2(E-1)^2/d_0)$. A union bound suffices.
+
+\emph{The regular factor.} In every such cut Lemma~\ref{l:factor} applies with $d=r$. Let $A\subseteq U$, $Y\subseteq W$, and $x=|A|\ge y=|Y|$, without loss of generality. Assume $x+y>n$, and write $T=U\setminus A$, $t=n-x<y$. If $y\le3n/4$, subtract the bound (\ref{e:mixing}) for $e(T,Y)$ from $(h-E)y$. Since $d_0y/\Lambda\le3h/4$ and $\sqrt{ty}\le y$, the excess of $e(A,Y)$ over $(h-3E)(y-t)$ is at least $(h/4-3E)t+Ey\ge0$. If $y>3n/4$, use $e(T,Y)\le(h+E)t$ instead. The excess is at least $2Ey-4Et\ge0$, since $t\le n-y$.
+
+\emph{Counting across cuts.} There is one set $U\cup W$, and so one induced graph on $2n$ vertices, for which a fraction $1-o(1)$ of the ordered balanced cuts have such a factor. Each factor gives at least $(r/e)^n$ perfect matchings. Every perfect matching of this graph crosses exactly $2^n$ ordered balanced cuts, by the choice of one end of each edge for the first side. Hence
+\[
+ M(2n)\ge(1-o(1))\binom{2n}n2^{-n}\Bigl(\frac re\Bigr)^n .
+\]
+Taking $n$th roots proves Theorem~\ref{t:biclique}, since $2r\sim N^{2/3}$. Counting over all cuts gains the factor two that a single cut loses. The argument covers all large even orders, without an assumption about primes among them.\qed
+
+\section{Perfect matchings that share no edge}\label{s:isolated}
+We prove Theorem~\ref{t:isolated}. The upper bound is clear, since different perfect matchings use different edges at a fixed vertex. The limit follows from Stirling's formula.
+\subsection{Filtering ordered partitions}
+Reserve $k$ vertices as anchors. Every edge will contain one anchor and $t=r-1$ of the other $kt$ points. A perfect matching is then an ordered partition $P=(P_1,\dots,P_k)$ into $t$-sets, with $P_i$ assigned to anchor~$i$. Put
+\[
+ D_b=\frac{(bt)!}{(t!)^b},\qquad m=\bigl\lceil(4kD_{k-1})^{1/(k-2)}\bigr\rceil .
+\]
+There are $D_k$ partitions. Before rounding the modulus is at least~$k$. Indeed $D_{k-1}\ge((k-1)!)^t$, by putting one point of each of $t$ layers into each block, and $(k-1)!\ge(k-1)^{(k-1)/2}$, by pairing the factors $i$ and $k-i$. Also $D_{k-1}\le(k-1)^{(k-1)t}$, so $\log m=O(t\log k)$.
+
+\emph{An average-free set.} We choose a set $S$ of integers in $[0,m/k)$ such that
+\[
+ s_1+\dots+s_{k-1}=(k-1)s_k,\quad s_i\in S\qquad\Longrightarrow\qquad s_1=\dots=s_k ,
+\]
+where repetitions are allowed, with $|S|\ge m\exp(-O(\sqrt t\log k))$. This is the usual construction with a sphere. Let $\ell=\lceil\sqrt t\rceil$ and $H=\lfloor(m/k)^{1/\ell}\rfloor$, which is at least $2$ by the bound for $(k-1)!$. Take all numbers with $\ell$ digits less than $\lceil H/k\rceil$ in base $H$, and among them a largest class with equal sum of the squares of the digits. There is no carry in either sum. By strict convexity vectors of the same norm whose average has this norm are equal. The size is at least $(H/k)^\ell/(1+\ell H^2)$. Now use $H^\ell\ge m/(k2^\ell)$ and $\log H\le(\log m)/\ell$.
+
+\emph{Random labels.} Give the ordinary points independent uniform weights modulo $m$, and let $w(U)$ be their sum on $U$. Choose $k-1$ independent uniform offsets $a_i$, independent of the weights, and $a_k$ such that $\sum_ia_i=-w(\text{all points})$. At anchor $i$ keep a block $U$ if
+\[
+ w(U)+a_i\in S\quad(i<k),\qquad w(U)+a_k\in-(k-1)S\quad(i=k).
+\]
+A partition survives if all its blocks are kept. Then all labels come from a common $s\in S$, because the congruence is an equality of integers by the range of~$S$. For every choice of the weights a fixed partition survives with probability $|S|/m^{k-1}$ over the offsets. So conditional on its survival the weights are still independent and uniform.
+
+\subsection{Removing collisions}
+Fix a surviving $P$. Suppose that another survivor $Q$ shares an edge with $P$. Its common label is the same, even if the shared edge is at the last anchor, since $(k-1)s$ lies in $[0,m)$. Hence $w(P_i)=w(Q_i)$ for all~$i$.
+
+Draw an arrow for every moved point from its old block to its new block. A shared block is isolated. Since $Q\ne P$, there is a component of size $b$ with $2\le b\le k-1$, ignoring directions. Consider only this component. There are at most $\binom kbD_b$ choices of its indices and of the redistribution within them. For each connected choice the equalities have probability exactly $m^{-(b-1)}$. Indeed, keep one moved point for each edge of a spanning tree and condition on all other weights. Stripping leaves successively determines each remaining weight, and the last equation is redundant. Only coefficients $\pm1$ have to be inverted.
+
+So the conditional probability of \emph{any} collision is at most
+\begin{equation}\label{e:collision}
+ \sum_{b=2}^{k-1}\binom kbD_bm^{1-b}<\frac12 .
+\end{equation}
+To see this, note that the last term is at most $1/4$. For the others put $\varphi(b)=\log D_b$, so $\varphi(1)=0$. At $2\le b\le k-2$ the second difference of $\varphi$ is
+\[
+ \sum_{i=1}^t\log\Bigl(1+\frac t{(b-1)t+i}\Bigr)\ge t\log\Bigl(1+\frac1b\Bigr)\ge\frac tk .
+\]
+So successive differences increase by at least $t/k$, and comparing their averages gives
+\[
+ \frac{\varphi(k-1)}{k-2}-\frac{\varphi(b)}{b-1}\ge\frac{(k-1-b)t}{2k}.
+\]
+For $i=\min(b-1,k-1-b)\ge1$ we have $(b-1)(k-1-b)\ge ik/4$. Thus each remaining term is at most $k^{i+1}e^{-it/8}\le k^{i+1}(2k)^{-4i}$. There are at most two for each $i$, so their sum is less than $1/4$.
+
+Keep just the edges of survivors without a collision. Every perfect matching of the remaining hypergraph is a survivor and shares an edge with one that we kept. So it equals this one. By expectation some outcome retains at least
+\[
+ \frac{D_k|S|}{2m^{k-1}}\ge\frac{D_k}{D_{k-1}}\exp(-O(\sqrt t\log k))
+\]
+perfect matchings. Here rounding the modulus costs a factor of at most $(1+1/k)^{k-2}\le e$ in $m^{k-2}$. Finally $D_k/D_{k-1}=\binom{kt}t$, and $\binom{kt+k-1}t/\binom{kt}t\le(k/(k-1))^{k-1}\le e$.\qed
+
+\parttitle{II}{Random bipartite graphs}
+
+\section{The lower tail}\label{s:tail}
+We prove Theorem~\ref{t:tail}. Write $p=j/n^2$, so $D=pn$, and let $\P_{(p)}$ be the law in which the $n^2$ possible edges are present independently with probability~$p$. A set of possible edges is called a set of \emph{cells}.
+\subsection{Isolated vertices}
+\begin{lemma}\label{l:isolates}
+Uniformly in $0\le j\le(1-\delta)n^2$ we have $\P_j(Z>0)\sim1-\exp(-2n\pi_j)$. Moreover $c(1-p)^n\le\pi_j\le(1-p)^n$ with $c=e^{-2/\delta}$, for $n\ge2/\delta$.
+\end{lemma}
+\begin{proof}
+We have $\pi_j=\prod_{i<n}(1-j/(n^2-i))$, which gives the upper bound. Each factor is at least $1-j/(n^2-n)=\bigl(1-p\bigr)\bigl(1-\frac n{n^2-j}\bigr)/\bigl(1-\frac1n\bigr)\ge(1-p)(1-\frac1{\delta n})$. This gives the lower bound.
+
+It suffices to consider sequences $j=j(n)$ along which $u=n\pi_j$ tends to a limit in $[0,\infty]$. Given that a vertex is isolated, another one is isolated with probability at most $(1-p)^{n-1}$ if they are on different sides, by the same product formula, and at most $\pi_j$ if they are on the same side.
+
+If $u\to\infty$, let $Z_1$ be the number of isolated vertices on one side. Its mean is $u$ and its variance at most $u$. So $\P_j(Z_1=0)\le1/u\to0$. If $u\to0$, then $\E_jZ=2u$ and $\E_jZ(Z-1)\le4n^2\pi_j(1-p)^{n-1}=4u\cdot n(1-p)^{n-1}$. The last factor tends to zero: for $D\le2\log n$ we have $n(1-p)^{n-1}\sim n\pi_j$, and for larger $D$ it is at most $n\cdot n^{-2(n-1)/n}$. By the first two Bonferroni inequalities $\P_j(Z>0)\sim2u$. If $u\to u_0\in(0,\infty)$, then $D=\log n+O(1)$, and for fixed $k$
+\[
+ \E_j[Z(Z-1)\cdots(Z-k+1)]=\sum_{a+b=k}\binom ka(n)_a(n)_b\prod_{i<kn-ab}\Bigl(1-\frac j{n^2-i}\Bigr)\to(2u_0)^k,
+\]
+where $(n)_a=n(n-1)\cdots(n-a+1)$. So $Z$ tends in law to a Poisson variable with mean $2u_0$.
+\end{proof}
+If $n\pi_j\to\infty$, both probabilities in Theorem~\ref{t:tail} tend to one, since $X=0$ if $Z>0$. By Lemma~\ref{l:isolates} and passing to subsequences it remains to show
+\begin{equation}\label{e:goal}
+ \P_j(X\le T,\ Z=0)=o(n\pi_j)\qquad\text{if }n\pi_j\text{ is bounded.}
+\end{equation}
+Then $D\ge\log n-O(1)$, because $\pi_j\ge c(1-p)^n$, and $(1-p)^n\sim e^{-D}$ if $D\le\log n$.
+
+\subsection{Existence}
+\begin{lemma}\label{l:exist}
+If $n\pi_j$ is bounded, then $\P_j(X=0,\ Z=0)=o(n\pi_j)$.
+\end{lemma}
+\begin{proof}
+Suppose $X=0$. By Hall's theorem there is a set $S$ in one of the sides with fewer than $|S|$ neighbours. Let $S$ be a smallest such set in either side and $a=|S|$. Then $S$ has exactly $a-1$ neighbours, since otherwise a vertex could be deleted from~$S$. The $n-a+1$ other vertices of the opposite side have at most $n-a$ neighbours, so $a\le n-a+1$. If $a=1$, the vertex is isolated. Let $a\ge2$. Then every neighbour of $S$ has at least two neighbours in $S$, because otherwise deleting its only neighbour in $S$ would leave a smaller set of this kind.
+
+So for some sets $S$ and $S'$ of sizes $a$ and $a-1$ in different sides, all $e=a(n-a+1)$ cells between $S$ and the complement of $S'$ are empty, and $2(a-1)$ prescribed cells between $S$ and $S'$, two for each vertex of $S'$, are occupied. This has the probability
+\[
+ \prod_{i<2(a-1)}\frac{j-i}{n^2-i}\cdot\prod_{i<e}\Bigl(1-\frac{j-2(a-1)}{n^2-2(a-1)-i}\Bigr)\le p^{2(a-1)}(1-p)^e\,e^{8(a-1)} .
+\]
+Indeed each factor of the second product is at most $(n^2-j)/(n^2-2(a-1))\le(1-p)\exp(4(a-1)/n^2)$ and $e\le an\le2n(a-1)$. Since $e-n=(a-1)(n-a)$, the union bound and Lemma~\ref{l:isolates} give
+\begin{align*}
+ \frac{\P_j(X=0,Z=0)}{n\pi_j}&\le\frac{2e^{2/\delta}}n\sum_{2\le a\le(n+1)/2}\binom na\binom n{a-1}\Bigl(\frac{a^2p^2e^8}2\Bigr)^{a-1}(1-p)^{(a-1)(n-a)}\\
+ &\le2e^{2/\delta}\sum_{a\ge2}\bigl(e^{11}D^2e^{-D/3}\bigr)^{a-1}\to0 .
+\end{align*}
+Here we used $\binom na\le(en/a)^a$, $\binom n{a-1}\le(en/(a-1))^{a-1}$ and $1-a/n\ge\frac13$.
+\end{proof}
+
+\subsection{Many perfect matchings from one}\label{s:many}
+After a change of $\varepsilon$ we may assume that $0<\varepsilon<\frac1{10}$ and that the condition on $T$ in Theorem~\ref{t:tail} holds with $1-5\varepsilon$ in place of $1-\varepsilon$. Call a vertex \emph{deficient} if its degree is less than $(1-\varepsilon)D$. Let $\lambda$ be a large and $\varrho\in(0,\frac14]$ a small constant that depend only on $\varepsilon$ and $\delta$. We exclude four events.
+\begin{enumerate}
+\item[(a)] More than $n/\log^2n$ vertices are deficient.
+\item[(b)] There are a vertex and $\lambda$ paths from it, of length one or two, to deficient vertices, such that the paths are disjoint except for the start.
+\item[(c)] For some $1\le a\le\varrho n$ there are sets of size $a$ in the two sides with at least $\varepsilon Da$ edges between them.
+\item[(d)] There are sets of sizes $a\ge\varrho n$ and $b\ge n/4$ in the two sides, in either order, with fewer than $(1-\varepsilon)Dab/n$ edges between them.
+\end{enumerate}
+\begin{lemma}\label{l:events}
+If $n\pi_j$ is bounded, the four events have probability $o(n\pi_j)$ under $\P_j$.
+\end{lemma}
+\begin{proof}
+Under $\P_{(p)}$ exactly $j$ edges are present with probability at least $c_1/n$, where $c_1>0$ is absolute. So every event has at most $n/c_1$ times its probability under $\P_{(p)}$. By Lemma~\ref{l:isolates} and convexity of $-\log(1-p)$ we have $\pi_j\ge ce^{-\kappa D}$ with $\kappa=\log(1/\delta)/(1-\delta)$. So it suffices to show that the events have probability $o(e^{-\kappa D})$ under $\P_{(p)}$. We use Chernoff's inequality: a sum of independent indicators with mean $\mu$ is less than $(1-\theta)\mu$ with probability at most $e^{-\theta^2\mu/2}$. Put $c_2=\varepsilon^2/8$. Recall that $D\ge\log n-O(1)$ and let $n$ be large.
+
+(a) A given vertex is deficient with probability at most $e^{-c_2D}$, and vertices on one side are independent. If (a) holds, one side has at least $l=\lceil n/(2\log^2n)\rceil$ deficient vertices. This has probability at most $2\binom nle^{-c_2Dl}\le2\exp(l(\log(en/l)-c_2D))\le2e^{-c_2Dl/2}$, since $\log(en/l)=O(\log\log n)$.
+
+(b) Fix the lengths of the paths, with sum $l\le2\lambda$. There are at most $2n\cdot n^l$ choices of the start and the paths. The $l$ edges of the paths must be present. For each end vertex count only its neighbours outside the paths. These counts refer to disjoint sets of cells, also for ends on different sides, and are independent of the edges of the paths. Their means are at least $(1-(2\lambda+1)/n)D$. So each end is deficient with probability at most $e^{-c_2D}$, and the event has probability at most $2^\lambda\cdot2nD^{2\lambda}e^{-c_2\lambda D}$. Since $n=O(e^D)$, it suffices that $c_2\lambda>\kappa+2$.
+
+(c) For one pair of sets of size $a$ the probability is at most
+\[
+ \Bigl(\frac{ea^2p}{\varepsilon Da}\Bigr)^{\varepsilon Da}=\Bigl(\frac{ea}{\varepsilon n}\Bigr)^{\varepsilon Da}\le\Bigl(\frac an\Bigr)^{\varepsilon Da/2}
+\]
+if $\varrho$ is so small that $(e/\varepsilon)\sqrt\varrho\le1$. There are at most $(en/a)^{2a}\le(n/a)^{4a}$ pairs. So the total is at most $\sum_a\exp(-\frac14\varepsilon Da\log(n/a))\le n\exp(-\frac14\varepsilon D\log n)$.
+
+(d) This has probability at most $2\cdot4^n\exp(-\varepsilon^2D\varrho n/8)$ by Chernoff's inequality.
+
+All four bounds are $o(e^{-\kappa D})$.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{t:tail}]
+Let $n\pi_j$ be bounded. Suppose that there is a perfect matching $M$ and that none of the events (a) to (d) holds. Let $M_1$ be the set of the edges of $M$ that contain a deficient vertex, and delete all vertices of $M_1$. A remaining vertex $v$ has lost fewer than $\lambda$ neighbours. Indeed each lost neighbour $w$ belongs to an edge $ww'$ of $M_1$. If $w$ is deficient, the path $vw$ ends at a deficient vertex, and otherwise the path $vww'$ does. For different $w$ these paths are disjoint except for $v$, because the lost neighbours of $v$ are on one side and $M$ is a matching.
+
+Two sides of size $t\ge n-n/\log^2n$ remain. We apply Lemma~\ref{l:factor} with $d=\lfloor(1-4\varepsilon)D\rfloor$. Let $A,B$ be subsets of the two sides with $a+b>t$, where $a=|A|\le b=|B|$. So $b\ge n/4$. If $a\le\varrho n$, the vertices of the other side outside $B$ are fewer than $a$. By (c) they receive fewer than $\varepsilon Da$ edges from $A$, so
+\[
+ e(A,B)\ge a\bigl((1-\varepsilon)D-\lambda-\varepsilon D\bigr)\ge da\ge d(a+b-t).
+\]
+If $a>\varrho n$, then $(n-a)(n-b)\ge0$ gives $a+b-t\le ab/n+(n-t)\le(1+\varepsilon)ab/n$ for large $n$. By (d)
+\[
+ e(A,B)\ge(1-\varepsilon)\frac{Dab}n\ge(1-4\varepsilon)(1+\varepsilon)\frac{Dab}n\ge d(a+b-t).
+\]
+So there are at least $(d/e)^t$ perfect matchings of the remaining graph, and each extends by $M_1$. Since $n-t\le n/\log^2n$ and $D\le n$,
+\[
+ t\log\frac de=n\log\frac{(1-4\varepsilon)D}e-o(n).
+\]
+As $\max(D,\log n)=(1+o(1))D$, this exceeds $\log T$ for large $n$, uniformly in~$T$. With Lemmas~\ref{l:exist} and~\ref{l:events} this proves (\ref{e:goal}).
+\end{proof}
+
+\subsection{Graphs with at most \texorpdfstring{$m$}{m} edges}
+\begin{proof}[Proof of Corollary~\ref{c:cap}]
+Let $J$ be the number of edges under $\P_{\le m}$. So $\P(J=j)$ is proportional to $\binom{n^2}j$ for $j\le m$, and $p_0=\E\pi_J$. Also $p_0\ge2^{-n}$, because deleting the $n$ cells at a vertex maps at most $2^n$ graphs to one. Put $\phi(x)=1-e^{-2x}$ and $m'=\min(m,n^2/2)=D'n$. Call $J$ exceptional if $J>\frac34n^2$, or if $D'\ge\log n$ and $J<(1-\frac\varepsilon2)m'$. The ratio $\binom{n^2}{i-1}/\binom{n^2}i=i/(n^2-i+1)$ is at most $1-\frac\varepsilon4$ for $i\le(1-\frac\varepsilon4)m'$, and at most one up to $i=m'$. So $J$ is exceptional with probability $\exp(-\Omega_\varepsilon(m'))+\exp(-\Omega(n^2))$, where the first term occurs only if $m'\ge n\log n$. This is $o(p_0)$.
+
+For the other $J$ Theorem~\ref{t:tail} applies with $\delta=\frac14$ and $\frac\varepsilon3$ in place of $\varepsilon$, since $1-\varepsilon\le(1-\frac\varepsilon3)(1-\frac\varepsilon2)$. So $\P_J(X\le T)$ and $\P_J(Z>0)$ are $(1+o(1))\phi(n\pi_J)$ uniformly. It remains to show
+\[
+ \E\phi(n\pi_J)\sim\phi(np_0).
+\]
+The left side is at most the right side, as $\phi$ is concave. If $m\ge n\log^2n$, then $n\pi_J\to0$ uniformly for the $J$ that are not exceptional, and there $\phi(n\pi_J)\sim2n\pi_J$. If $m<n\log^2n$, then $\pi_J\ge\pi_m$ gives $\E\phi(n\pi_J)\ge\phi(n\pi_m)$. On the other hand $\pi_{i-1}/\pi_i=1+n/(n^2-n-i+1)\le1+2/n$ and $\P(J=m-i)\le\theta^i$ with $\theta=m/(n^2-m+1)\to0$. So $p_0\le(1+o(1))\pi_m$ and $\phi(np_0)\le(1+o(1))\phi(n\pi_m)$.
+
+For the special cases note first that $X=0$ if $m<n$. If $m\le cn$, it suffices by monotonicity to bound $\P_m(Z=0)$ for $n\le m\le cn$. As in the proof of Lemma~\ref{l:events} it is at most $n/c_1$ times the probability under $\P_{(m/n^2)}$ that no vertex of the first side is isolated, which is $(1-(1-m/n^2)^n)^n=e^{-\Omega_c(n)}$. If $\beta>1$, then $np_0\to0$. If $m=n(\log n+s+o(1))$, then $p_0\sim\pi_m\sim e^{-s}/n$.
+\end{proof}
+
+\section{The permanent of a random binary matrix}\label{s:permanent}
+\subsection{Condition on the rows}
+Let $k_1,\dots,k_n$ be the row sums. Given them, the rows are independent uniform subsets of the columns of these sizes. Suppose that $n\ge2$ and all $k_i\ge n/3$. The conditional mean of $P$ is $\mathcal M=n!\prod_i(k_i/n)$.
+\begin{lemma}\label{l:second}
+$\E[(P/\mathcal M-1)^2\mid(k_i)]=O(1/n)$, uniformly in these row sums.
+\end{lemma}
+\begin{proof}
+Given the matrix, draw two independent strings, each of which chooses a uniform occupied column independently in each row. Each is a permutation with probability $P/\prod_ik_i$. Now condition only on the row sums. The first string is uniform. To obtain the second in row $i$, copy the first choice with probability $\theta_i=(n-k_i)/(k_i(n-1))$, and otherwise draw a new uniform column. The two choices then agree with probability $1/k_i$, and all other probabilities are determined by symmetry. The decisions to copy are independent.
+
+Let $S$ be the number of copies. Given that the first string is a permutation and $S=j$, the second is a permutation with probability $(n-j)!/n^{n-j}$. Dividing by the probability $n!/n^n$ gives $g(j)=n^j/(n)_j$. So the conditional second moment of $P/\mathcal M$ is $\E g(S)$. Since $g(0)=g(1)=1$, $g(j)-g(j-1)=g(j)(j-1)/n$ and $\theta_i\le2/(n-1)$, a union bound over sets of $j$ copied rows gives
+\[
+ \E g(S)-1\le\sum_{j=2}^ng(j)\frac{j-1}n\binom nj\Bigl(\frac2{n-1}\Bigr)^j\le\frac1n\sum_{j=2}^\infty\frac{(j-1)4^j}{j!}.\qedhere
+\]
+\end{proof}
+
+\subsection{From signs to the normal law}
+Set $X_i=2k_i/n-1$, the mean of $n$ independent signs. Except with probability $O(ne^{-n/18})$, Hoeffding's inequality gives $|X_i|\le\frac13$ for all rows. Then
+\[
+ \log\mathcal M=\log(n!)-nL+\sum_iX_i-\frac12\sum_iX_i^2+O\Bigl(\sum_i|X_i|^3\Bigr).
+\]
+We have $\E\sum_iX_i^2=1$, $\Var(\sum_iX_i^2)=O(n^{-1})$ and $\E(\sum_i|X_i|^3)^2\le n\sum_i\E X_i^6=O(n^{-1})$, since $\E X_i^{2l}=O_l(n^{-l})$. Put $\eta=n^{-1/3}$. By Lemma~\ref{l:second} and Chebyshev's inequality, outside an event of probability $O(n^{-1/3})$ we have $|P/\mathcal M-1|\le\eta$, the sum of squares differs from one by at most $\eta$, and the cubic remainder is $O(\eta)$. So for large $n$ we have $P>0$ there and
+\begin{equation}\label{e:signs}
+ \Bigl|\log P-s_n-\sum_iX_i\Bigr|=O(\eta).
+\end{equation}
+The Berry--Esseen inequality for the $n^2$ signs bounds the distance of the distribution functions of $\sum_iX_i$ and $Z$ by $O(1/n)$. Since the normal density is bounded, Theorem~\ref{t:law} follows.
+
+\subsection{Repeating intervals}
+\begin{proof}[Proof of Theorem~\ref{t:dyadic}(a)]
+A positive integer that is at most $n!$ can satisfy (\ref{e:window}) only for $0\le i\le\log_2(n!)$. So the condition is $\log P\in I+L\mathbb Z$ and $P>0$. We compare $\sum_iX_i$ and $Z$. Only $O(n^{1/3})$ translates of an interval of length at most $L$ meet $[-n^{1/3},n^{1/3}]$, uniformly in the shift. Both tails have probability $O(n^{-2/3})$ by the variance. So the error for a periodic interval is $O(n^{-2/3})$, also for closed intervals by taking left limits. A normal variable reduced modulo $L$ has a bounded density. So by (\ref{e:signs}) the boundary neighbourhoods of radius $O(\eta)$ cost $O(\eta)$ for either law. This proves the estimate for~$q_n$.
+
+The density of $Z$ modulo $L$ is continuous and positive, so $0<F<1$. The Fourier coefficient of $F$ at $e^{2\pi ihs/L}$, $h\ne0$, has the modulus
+\begin{equation}\label{e:fourier}
+ e^{-2\pi^2h^2/L^2}\,\frac{|\sin(\pi h|I|/L)|}{\pi|h|},
+\end{equation}
+and the constant coefficient is $|I|/L=\log_2(a/b)$. For $h=1$ this is positive, since $0<|I|<L$. So $F$ is not constant. Its oscillation is less than $2\cdot10^{-18}$, by (\ref{e:fourier}).
+
+Along a subsequence of $n_j=3\cdot2^j$ the phases $s_{n_j}/L$ converge modulo one to some~$w$. For each fixed integer $t\ge0$ the last $t$ factors of $(n_j+t)!$ give the limit $w+t\log_23$ modulo one along $n_j+t$. These limits are dense, because $\log_23$ is irrational. The set of limit points is closed, so by continuity it is all of $F([0,L])$.
+\end{proof}
+
+\subsection{Averages over the order}
+Put $x(n)=s_n/L=\log_2(n!)-n-\frac1{2L}$ and $\mathrm e(y)=e^{2\pi iy}$.
+\begin{lemma}\label{l:weyl}
+For integers $h\ge1$ and $1\le H\le N$ we have
+\[
+ \Bigl|\sum_{t=1}^H\mathrm e(h\,x(N+t))\Bigr|\le C\Bigl(H\sqrt{h/N}+\sqrt{N/h}\Bigr)
+\]
+with an absolute constant~$C$.
+\end{lemma}
+\begin{proof}
+For $h\ge N/16$ use the trivial bound $H$. Otherwise put $\eta=\sqrt{h/N}<\frac14$. Consecutive terms have the increments $v_n=h(\log_2(n+1)-1)$. For $n\le N+H$ these increase in steps between $c'h/N$ and $C'h/N$, so they meet $O(1+Hh/N)$ intervals between consecutive integers. In each interval discard the $O(1+\eta N/h)$ increments within $\eta$ of an integer. For the remaining consecutive terms $z_n=\mathrm e(h\,x(n))$ write $z_n=(z_n-z_{n+1})/(1-\mathrm e(v_n))$. The factor $1/(1-\mathrm e(v))=\frac12+\frac i2\cot(\pi v)$ has constant real part and monotone imaginary part, bounded by $O(1/\eta)$. Summation by parts bounds the sum in each interval by $O(1/\eta)$. Since $\eta N/h=1/\eta=\sqrt{N/h}$, the total is $O((1+Hh/N)\sqrt{N/h})$.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{t:dyadic}(b) and (c)]
+By (a) we may replace $q_n$ by $F(s_n)$, with an error of $O(N^{-1/3})$ in the mean. The constant Fourier coefficient of $F$ is $\log_2(a/b)$. The others are at most $e^{-2\pi^2h^2/L^2}$ in modulus. Summing their products with the bounds of Lemma~\ref{l:weyl} gives the error $O(N^{-1/2}+\sqrt N/H)$. For the orders from $1$ to $N$ halve the end successively. This gives blocks from $M+1$ to $2M$, with at most one further term in each step. The sum over such a block has the error $O(M^{2/3})$, and these errors form a geometric series.
+
+If $H/\sqrt N\to\infty$, the mean of $\mathrm e(h\,x(N+t))$ over $t\le H$ tends to zero for each fixed $h\ne0$. So by Weyl's criterion the phases $s_{N+t}$ are asymptotically uniform modulo $L$, and the empirical distribution of $F(s_{N+t})$ tends to the law of $F(U)$. By uniform continuity of test functions the same holds for $q_{N+t}$.
+
+Now let $N$ run through powers of two along which $s_N$ converges modulo $L$ to some $w$. Uniformly for $t\le A\sqrt N$ we have
+\[
+ x(N+t)\equiv x(N)+\frac{t(t+1)}{2NL}+O_A(N^{-1/2})\pmod1,
+\]
+by expanding the last $t$ logarithms, since $\log_2N$ is an integer. So for $H=\lfloor A\sqrt N\rfloor$ the mean of $q_{N+t}$, $1\le t\le H$, tends to
+\[
+ \frac1A\int_0^AF\bigl(w+\tfrac12y^2\bigr)\,dy .
+\]
+If this were $\log_2(a/b)$ for every $A>0$, differentiation would show that $F$ is constant.
+\end{proof}
+
+\section{Open questions}
+\begin{question}
+Gvozdi\'c \cite[Section~5]{G} believes that the cutoff $2/3$ for triples in Theorem~\ref{t:dense} is not sharp and that $\beta_1(3)\approx0.61783$. Is there a fixed $\xi>0$ for which the random count is still the asymptotic minimum of $R$ for every fixed $p\in[2/3-\xi,2/3)$?
+\end{question}
+The contraction in Lemma~\ref{l:couple} fails to give a uniform estimate if the forbidden mass exceeds $1/r$ by a fixed amount.
+\begin{question}
+What is the exact value of $M(kr,r)$ \textup{\cite{MOisolated}}? Is the factor $\exp(O(\sqrt r\log k))$ in Theorem~\ref{t:isolated} necessary?
+\end{question}
+\begin{question}
+What is the probability of $X\le((1-\varepsilon)D/e)^n$ if almost all cells are occupied, that is, for $j=n^2-o(n^2)$?
+\end{question}
+In Theorem~\ref{t:tail} the constants depend on~$\delta$. For $j>n^2-n$ no vertex can be isolated.
+
+\section{What is verified}
+The file \lean{Coupling.lean} is public, in the directory \lean{lean} of \href{https://github.com/Sinity/dense-matchings}{\texttt{Sinity/dense-matchings}}, with a check script. It uses only the axioms \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}. The programs test finite steps in exact arithmetic. No proof depends on them. \texttt{dense.py} solves the equations of Lemma~\ref{l:couple} in cases with unequal blocks and carries out the repair on a hypergraph with twelve vertices. \texttt{biclique.py} checks all graphs with at most six vertices and the sphere for five primes. \texttt{isolated.py} filters the partitions of eight points and checks (\ref{e:collision}) at 36 pairs of parameters. \texttt{tail.py} enumerates all bipartite graphs with $n\le4$ and checks the structure used in Lemma~\ref{l:exist} and the inequalities for $\pi_j$. \texttt{permanent.py} checks the moments of Lemma~\ref{l:second} for all row sums with $n\le4$, and the averages of Theorem~\ref{t:dyadic} numerically.
+\begin{center}\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{58mm}>{\raggedright\arraybackslash}p{88mm}@{}}\toprule
+Statement&State\\\midrule
+Lemma~\ref{l:couple}, for finite spaces with positive atoms, with the bound $1/P_0$ in its first form&Lean, \texttt{Coupling.fibers}. Pairwise independence of the coordinates suffices there\\
+The rest of the proof of Theorem~\ref{t:dense}&written. It uses the cited theorems of Kwan, Safavi and Wang and of K\"uhn, Osthus and Townsend\\
+Theorems~\ref{t:biclique} to \ref{t:dyadic}&written\\\bottomrule
+\end{tabular}
+\end{center}
+
+\provenance{AI systems developed the arguments, the programs and the text under Sinity's direction. The proofs were checked by AI systems and have had no independent human review. This text merges five papers and notes of 27 and 28 December 2026: \emph{The number of perfect matchings in hypergraphs of large minimum degree}, \emph{Counting perfect matchings without a three-by-three biclique}, \emph{Perfect matchings that share no edges}, \emph{Few perfect matchings under an edge cap} and \emph{The dyadic phase of a random permanent}. Theorem~\ref{t:tail} is stronger than the result of the fourth, which had the bound $n^\alpha$ for the number of matchings and only graphs with at most $m$ edges. Theorem~\ref{t:law} and parts (b) and (c) of Theorem~\ref{t:dyadic} are new here. Literature searches on 27 December 2026 were not exhaustive, and we make no claim of priority. Licence CC BY 4.0.}
+
+\small
+\begin{thebibliography}{99}\setlength{\itemsep}{1pt}
+\bibitem{AF} N. Alon and S. Friedland, The maximum number of perfect matchings in graphs with a given degree sequence, \href{https://arxiv.org/abs/0803.2578}{arXiv:0803.2578}.
+\bibitem{Br} W. G. Brown, On graphs that do not contain a Thomsen graph, \emph{Canad. Math. Bull.} 9 (1966), 281--285. See also \href{https://www.ias.edu/sites/default/files/LectureNotes_0.pdf#page=12}{lecture notes, p.~12}.
+\bibitem{ER} P. Erd\H os and A. R\'enyi, \href{https://www.renyi.hu/~p_erdos/1964-14.pdf}{On random matrices}, 1964.
+\bibitem{F} A. Ferber, L. Hardiman and A. Mond, Counting Hamiltonian cycles in Dirac hypergraphs, \href{https://arxiv.org/abs/2110.15475}{arXiv:2110.15475}.
+\bibitem{G} S. Gvozdi\'c, Counting thresholds for perfect matchings in hypergraphs, \href{https://arxiv.org/abs/2608.19345}{arXiv:2608.19345}.
+\bibitem{H} J. Han, H. Lu, B. Wang and F. Yuan, Exact minimum $d$-degree thresholds for hypergraph perfect matchings, \href{https://arxiv.org/abs/2608.21347}{arXiv:2608.21347}.
+\bibitem{JP} \href{https://github.com/lefttosolve2/open-math-agents/blob/62fa0270cddd4fe2c0429cfe623c1a7a3b9a8de2/proofs/mo-410663.lean}{Formal proof for MathOverflow 410663}, credited to @jpollard-cs.
+\bibitem{T} D. K\"uhn, D. Osthus and T. Townsend, Fractional and integer matchings in uniform hypergraphs, \href{https://arxiv.org/abs/1304.6901}{arXiv:1304.6901}.
+\bibitem{K} M. Kwan, R. Safavi and Y. Wang, Counting perfect matchings in Dirac hypergraphs, \emph{Combinatorica} 46 (2026), article 5, \href{https://arxiv.org/abs/2408.09589}{arXiv:2408.09589}.
+\bibitem{MOfew} \href{https://mathoverflow.net/questions/236424}{MathOverflow 236424}.
+\bibitem{MOisolated} \href{https://mathoverflow.net/questions/347793}{MathOverflow 347793}.
+\bibitem{MOdyadic} \href{https://mathoverflow.net/questions/392768}{MathOverflow 392768}.
+\bibitem{MObiclique} \href{https://mathoverflow.net/questions/410663}{MathOverflow 410663}, with a \href{https://mathoverflow.net/posts/comments/1053678}{comment by alpmu}.
+\bibitem{RW} G. Rempa\l a and J. Weso\l owski, \href{https://pages.mini.pw.edu.pl/~wesolowskij/publikacje/2003RemWes.pdf}{Incomplete $U$-statistics of permanent design}, \emph{J. Nonparametric Statistics} (2003), Theorem~6 and Example~1.
+\bibitem{VC} P. Vrana and M. Christandl, Asymptotic entanglement transformation between W and GHZ states, \href{https://arxiv.org/abs/1310.3244}{arXiv:1310.3244}.
+\end{thebibliography}
+\end{document}

@@ -1,6 +1,30 @@
-# Perfect matchings in hypergraphs of large minimum degree
+# Counting perfect matchings
 
-**Sinity · 27 December 2026 · Research preprint**
+**Sinity · Research preprints**
+
+| Paper | Contents |
+| --- | --- |
+| [How many perfect matchings? Comparison with the random count](perfect-matchings/) ([PDF](perfect-matchings/perfect-matchings.pdf)) | Hypergraphs of large minimum degree have at least about as many perfect matchings as random ones, and graphs without *K*₃,₃ at most about as many. Also matchings that share no edges, random bipartite graphs with few matchings, and the permanent of random 0-1 matrices. |
+| [Fractionally balanced tripartite matchings](rainbow/) ([PDF](rainbow/rainbow.pdf)) | Conjecture 1.10 of Aharoni and coauthors on matchings in weighted three-partite hypergraphs. |
+
+The first paper replaces five earlier ones. Their files stay in place, and the sections below describe them:
+[large minimum degree](#large-minimum-degree-first-edition), [the dyadic phase](#the-dyadic-phase-of-a-random-permanent),
+[an edge cap](#few-perfect-matchings-under-an-edge-cap), [matchings that share no edges](#perfect-matchings-that-share-no-edges) and
+[no three-by-three biclique](#counting-perfect-matchings-without-a-three-by-three-biclique).
+
+## Fractionally balanced tripartite matchings
+
+[Preprint](rainbow/rainbow.pdf) · [LaTeX](rainbow/rainbow.tex)
+
+For sides of sizes n, n and k with n ≥ 4, suppose that nonnegative edge weights of positive total give equal weighted degrees within each side. If k > n(n − 1)/2, there is a matching of size n. This proves [Conjecture 1.10 of Aharoni and coauthors](https://arxiv.org/html/2011.01053v2#S1) and covers every larger third side. The boundary example has equal edge weights. Section 5 describes a reduced optimum. The simple unweighted question at 2n − 1 for n ≥ 5 remains separate.
+
+AI systems developed and checked the written proof under Sinity’s direction. No human peer review or priority claim. Build with three pdfLaTeX runs in the paper directory using TeX Live 2025.
+
+# Earlier papers
+
+## Large minimum degree, first edition
+
+**27 December 2026.** Now Theorem 1.1 of [the new paper](perfect-matchings/).
 
 [Paper (PDF)](dense-matchings.pdf) · [LaTeX](dense-matchings.tex) · [Exact finite checks](check.py)
 
@@ -12,11 +36,11 @@ $$q=p+\frac{(1-r(1-p))(\rho-p)}{1-r(\rho-p)}.$$
 
 For example, the cutoff is $2/3$ for triples with $d=1$, and also for $k=5$, $d=2$.
 
-## What was known
+### What was known
 
 [Gvozdić](https://arxiv.org/abs/2608.19345) (August 2026) introduced counting thresholds and proved the lower bound for $d\mid k$ and $p$ strictly above the cutoff. In particular the strict range for triples is his. New here are values of $d$ that do not divide $k$, the cutoff itself, and the gain from extra edge density. [Kwan, Safavi and Wang](https://arxiv.org/abs/2408.09589) proved the theorem that reduces the count to an entropy, and settled $d\ge k/2$. The question goes back to [Ferber, Hardiman and Mond](https://arxiv.org/abs/2110.15475). The paper gives exact references.
 
-## Scope
+### Scope
 
 The proof is a written argument that uses the cited theorems. [Lean](lean/) verifies the coupling in Lemma 2. The projection, repair and asymptotic count have written proofs. Nothing is claimed below the cutoff. We make no claim of priority.
 
@@ -26,15 +50,9 @@ To typeset the paper, run `pdflatex -halt-on-error dense-matchings.tex` three ti
 
 AI systems developed the argument, the program and the text under Sinity's direction. There has been no independent human review. Code is released under [Apache 2.0](LICENSE), text under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
-## Fractionally balanced tripartite matchings
-
-[Preprint](rainbow/rainbow.pdf) · [LaTeX](rainbow/rainbow.tex)
-
-For sides of sizes n, n and k with n ≥ 4, suppose that nonnegative edge weights of positive total give equal weighted degrees within each side. If k > n(n − 1)/2, there is a matching of size n. This proves [Conjecture 1.10 of Aharoni and coauthors](https://arxiv.org/html/2011.01053v2#S1) and covers every larger third side. The boundary example has equal edge weights. Section 5 describes a reduced optimum. The simple unweighted question at 2n − 1 for n ≥ 5 remains separate.
-
-AI systems developed and checked the written proof under Sinity’s direction. No human peer review or priority claim. Build with three pdfLaTeX runs in the paper directory using TeX Live 2025.
-
 ## The dyadic phase of a random permanent
+
+This note is now Theorem 1.7(a) of [the new paper](perfect-matchings/).
 
 [Preprint](dyadic/dyadic.pdf) · [LaTeX](dyadic/dyadic.tex) · [Exact checks](dyadic/check.py)
 
@@ -46,6 +64,8 @@ Written proof, no Lean verification. AI systems developed and checked this note 
 
 ## Few perfect matchings under an edge cap
 
+This note is now Corollary 1.5, a consequence of the stronger Theorem 1.4, in [the new paper](perfect-matchings/).
+
 [Preprint](few/few.pdf) · [LaTeX](few/few.tex) · [Exact checks](few/check.py)
 
 Fix two labelled sides of size n. Count each simple graph with at most m edges once. The fraction with at most n^α perfect matchings, for any fixed α > 0, is asymptotic to the fraction with an isolated vertex. The estimate has relative error tending to zero uniformly in m, even for an exponentially small fraction. This includes the power caps in [MathOverflow 236424](https://mathoverflow.net/questions/236424) under the stated labelling convention. The classical existence threshold for a fixed number of edges is due to Erdős and Rényi.
@@ -56,6 +76,8 @@ Written proof, no Lean verification. AI systems developed and checked this note 
 
 ## Perfect matchings that share no edges
 
+This note is now Theorem 1.3 of [the new paper](perfect-matchings/).
+
 [Preprint](isolated/isolated.pdf) · [LaTeX](isolated/isolated.tex) · [Exact checks](isolated/check.py)
 
 Every edge must belong to at most one perfect matching, including any matching formed by mixing edges of the intended ones. With k ≥ 3 edges of size r per matching and r − 1 ≥ 32 log(2k), the maximum number of perfect matchings is within a factor exp(O(√r log k)) of the degree bound. This addresses the large-edge regime of [MathOverflow 347793](https://mathoverflow.net/questions/347793). The exact maximum remains open in general. The ordered partition method and the fixed-k rate have precedents in [Vrana and Christandl, Theorem 11](https://arxiv.org/pdf/1310.3244#page=9).
@@ -65,6 +87,8 @@ Run `python3 -IB isolated/check.py` from the repository root with Python 3.10 or
 Written proof, no Lean verification. AI systems developed and checked this note under Sinity’s direction. No human peer review or priority claim. Code under Apache 2.0 and text under CC BY 4.0.
 
 ## Counting perfect matchings without a three-by-three biclique
+
+This note is now Theorem 1.2 of [the new paper](perfect-matchings/).
 
 [Preprint](biclique/biclique.pdf) · [LaTeX](biclique/biclique.tex) · [Exact checks](biclique/check.py)
 
