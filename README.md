@@ -18,7 +18,7 @@ For example, the cutoff is $2/3$ for triples with $d=1$, and also for $k=5$, $d=
 
 ## Scope
 
-The proof is a written argument that uses the cited theorems. It is not verified in Lean. Nothing is claimed below the cutoff. We make no claim of priority.
+The proof is a written argument that uses the cited theorems. [Lean](lean/) verifies the coupling in Lemma 2. The projection, repair and asymptotic count have written proofs. Nothing is claimed below the cutoff. We make no claim of priority.
 
 `python3 -I -B check.py` uses only the standard library and takes under a second. It solves the coupling equations of Lemma 2 exactly in 60 random cases with unequal block sizes, and carries out the repair at the cutoff on a hypergraph with twelve vertices. These checks illustrate the proof and do not replace it.
 
