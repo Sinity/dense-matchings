@@ -1,0 +1,138 @@
+% Copyright 2026 Sinity. CC BY 4.0
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\documentclass[11pt,a4paper]{article}
+\usepackage[hmargin=24mm,vmargin=19mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,xcolor}
+\definecolor{ink}{HTML}{135675}
+\usepackage[colorlinks,allcolors=ink,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={Which submatrices detect tripartite hypergraphs?},pdfauthor={Sinity}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{Which submatrices detect tripartite hypergraphs?}
+\author{Sinity}
+\date{Research note \quad 29 December 2026}
+\raggedbottom
+\begin{document}
+\maketitle
+\begin{abstract}
+A graph is bipartite if and only if every square submatrix of its incidence matrix has determinant $0$, $1$ or $-1$. Erel Segal-Halevi asked on MathOverflow whether a weaker property characterises the incidence matrices of tripartite hypergraphs. We show that no test requiring every square submatrix to satisfy a fixed predicate works, even if the predicate depends on the order. This includes prescribing allowed determinants at each order. Four vertices and three edges suffice. For $r$-uniform hypergraphs ($r\ge2$), we give a test using submatrices with $q$ columns and at most $r\lfloor q/2\rfloor+1$ rows. The bound is sharp for every odd $q\ge3$. The main results are checked in Lean.
+\end{abstract}
+
+\section{Results}
+Let $r\ge2$. An \emph{$r$-uniform hypergraph} has finitely many vertices and edges, and its edges are distinct sets of $r$ vertices. It is \emph{$r$-partite} if its vertices can be coloured with $r$ colours such that every edge contains every colour exactly once. For $r=3$ one says \emph{tripartite}. The \emph{incidence matrix} has a row for every vertex and a column for every edge, with entry $1$ if the vertex lies in the edge and $0$ otherwise. A \emph{submatrix} is given by a choice of distinct rows and distinct columns, each in any order. We say that a matrix \emph{occurs} in a hypergraph if it is a submatrix of its incidence matrix.
+
+For $r=2$ the incidence matrix is totally unimodular, that is, all its subdeterminants are $0$, $1$ or $-1$, if and only if the graph is bipartite. The question~\cite{mo} is whether a weaker property characterises the tripartite hypergraphs among the $3$-uniform ones. It gives the example with the edges $\{4,5,3\}$, $\{4,6,2\}$, $\{5,6,1\}$. This hypergraph is tripartite, but the rows $4,5,6$ of its incidence matrix have determinant $-2$. Here is the matrix, next to the one in which the three edges contain the same third vertex $1$:
+\[
+\begin{array}{c|ccc}
+4&1&1&0\\5&1&0&1\\6&0&1&1\\\hline 3&1&0&0\\2&0&1&0\\1&0&0&1
+\end{array}
+\qquad\qquad
+\begin{array}{c|ccc}
+4&1&1&0\\5&1&0&1\\6&0&1&1\\\hline 1&1&1&1\\\multicolumn{4}{c}{}\\\multicolumn{4}{c}{}
+\end{array}
+\]
+The second hypergraph is not tripartite, because any two of its four vertices lie in a common edge. But its square submatrices have at most three rows, and any three rows also occur in a tripartite hypergraph.
+
+\begin{theorem}\label{square}
+Let $r\ge3$. There is an $r$-uniform hypergraph $K$ with $r+1$ vertices and three edges that is not $r$-partite, although each square submatrix of its incidence matrix occurs in an $r$-partite hypergraph. So there is no property $\mathcal P$ of square matrices such that an $r$-uniform hypergraph is $r$-partite if and only if all square submatrices of its incidence matrix have the property $\mathcal P$.
+\end{theorem}
+
+This includes all conditions of the form ``every subdeterminant of order $q$ lies in $D_q$'' with given sets $D_1,D_2,\dots$ of integers. Such conditions fail for large hypergraphs as well.
+
+\begin{proposition}\label{large}
+Let $r\ge3$ and let $T$ be an $r$-partite hypergraph. The disjoint union of $K$ and $T$ is not $r$-partite, but it satisfies every condition of this form that is satisfied by all $r$-partite hypergraphs.
+\end{proposition}
+
+Rectangular submatrices give a characterisation.
+
+\begin{theorem}\label{shape}
+Let $r\ge2$.
+\begin{enumerate}
+\item[(a)] Let $H$ be an $r$-uniform hypergraph with $q$ edges that is not $r$-partite. Then some set of at most $r\lfloor q/2\rfloor+1$ rows of its incidence matrix forms, with all $q$ columns, a matrix that does not occur in any $r$-partite hypergraph.
+\item[(b)] For every $k\ge1$ there is an $r$-uniform hypergraph $F_k$ with $2k+1$ edges that is not $r$-partite, although every submatrix of its incidence matrix with at most $rk$ rows or at most $2k$ columns occurs in an $r$-partite hypergraph.
+\end{enumerate}
+\end{theorem}
+
+So an $r$-uniform hypergraph is $r$-partite if and only if every $p\times q$ submatrix with $p\le r\lfloor q/2\rfloor+1$ of its incidence matrix occurs in an $r$-partite hypergraph. No test requiring a fixed predicate on each of the $p\times q$ submatrices with $p\le r\lfloor q/2\rfloor$ characterises $r$-partite hypergraphs, even if it also checks each submatrix with a bounded number of rows or columns. Indeed, for a fixed bound $N$ take $k=N+1$ in (b). For $r=2$ the square submatrices suffice, and the graphs $F_k$ are the odd cycles. For tripartite hypergraphs the worst case requires about $\frac32$ times as many rows as columns. The smallest obstruction is the $4\times3$ matrix above.
+
+For $r=3$ the occurrence test with the extra row is strictly weaker than total unimodularity on incidence matrices of $3$-uniform hypergraphs, by Section~3 and the example in the question. A different criterion for $r=3$ was proposed earlier~\cite{rank}. There a signed sum of powers of~$3$, whose exponents come from ranks over the field with three elements, counts the suitable colourings. It uses the whole matrix, so Theorem~\ref{square} does not apply to it. The same note also derives tripartiteness from total unimodularity. We make no claim of priority.
+
+\section{Proofs}
+\begin{lemma}\label{fill}
+A submatrix of the incidence matrix of an $r$-uniform hypergraph occurs in an $r$-partite hypergraph if and only if its rows can be coloured with $r$ colours such that the ones of every column have different colours.
+\end{lemma}
+\begin{proof}
+If it occurs in an $r$-partite hypergraph, take the colours of the vertices. Conversely, let such a colouring be given. The rows are vertices with colours. For every column $j$ and every colour that is missing among the ones of this column, add a new vertex of this colour that lies only in the edge~$j$. Then every edge contains every colour exactly once. If two of the new edges were equal, then they would contain no new vertex. So the two columns would have $r$ ones in the same rows, and the two edges of the given hypergraph would be equal too.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{square}]
+Let $K$ have the vertices $0,1,\dots,r$, and let its three edges consist of all vertices but $0$, all but $1$, and all but $2$. Any two vertices lie in a common edge, since at most two of the three edges miss one of them. So an $r$-partite $K$ would need $r+1$ colours. A square submatrix has at most three columns, so it has at most $3\le r$ rows. Give them different colours and apply Lemma~\ref{fill}.
+
+Now suppose that a property $\mathcal P$ as in the theorem exists. It holds for all square matrices that occur in $r$-partite hypergraphs, so it holds for all square submatrices of the incidence matrix of $K$, and $K$ would be $r$-partite.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{large}]
+In an $r$-colouring of the union the vertices of $K$ would have to have $r+1$ different colours. Let $D_1,D_2,\dots$ be sets of integers such that in every $r$-partite hypergraph all subdeterminants of order $q$ lie in $D_q$. The zero matrix of order $q$ occurs in an $r$-partite hypergraph, for instance in one with $2q$ disjoint edges, so $0\in D_q$. Let $M$ be a square submatrix of order $q$ of the incidence matrix of the union, with $\det M\ne0$. The rows of $M$ that belong to $K$ have ones only in columns that belong to $K$. These rows are linearly independent, so there are at most as many of them as columns in $K$, and hence at most three. Give them different colours, and give the other rows their colours in $T$. By Lemma~\ref{fill} the matrix $M$ occurs in an $r$-partite hypergraph. So $\det M\in D_q$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{shape}(a)]
+Call a set $P$ of vertices \emph{good} if it can be coloured with $r$ colours such that no two vertices of $P$ with the same colour lie in a common edge. The set of all vertices is not good, since every edge has $r$ vertices. Let $P$ be a minimal set of vertices that is not good. By Lemma~\ref{fill} the rows in $P$ form, with all columns, a matrix that does not occur in any $r$-partite hypergraph.
+
+Let $v\in P$, and choose a colouring of $P\setminus\{v\}$ as above. Every colour appears at a vertex of $P\setminus\{v\}$ that lies in a common edge with $v$, since otherwise $v$ could have this colour. An edge through $v$ has only $r-1$ other vertices, so $v$ lies in at least two edges. This holds for every $v\in P$.
+
+Two vertices of $P\setminus\{v\}$ with the same colour have no common edge, and each of them lies in at least two of the $q$ edges. So every colour appears at most $\lfloor q/2\rfloor$ times, and $|P|\le r\lfloor q/2\rfloor+1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{shape}(b)]
+We start with a cycle with the vertices $v_0,v_1,\dots,v_{2k}$ in this order. For $j=1,\dots,k$ we replace the edge between $v_{2j-1}$ and $v_{2j}$ by a bundle $B_j$ of $r-1$ parallel edges. Let $s_0,\dots,s_k$ be the other edges of the cycle, where $s_j$ joins $v_{2j}$ to the next vertex. The resulting multigraph $C$ has $k(r-1)+k+1=rk+1$ edges.
+
+The vertices of $F_k$ are the $rk+1$ edges of $C$ and $r-2$ further vertices. The hypergraph $F_k$ has the edges $e_0,\dots,e_{2k}$. The edge $e_i$ consists of the edges of $C$ at $v_i$, and $e_0$ contains the further vertices in addition. So $e_0$ contains $s_0$, $s_k$ and the further vertices, and for $j\ge1$ we have $e_{2j-1}=B_j\cup\{s_{j-1}\}$ and $e_{2j}=B_j\cup\{s_j\}$. These sets are distinct since the bundles are nonempty and disjoint and the two edges using a bundle differ in their singletons. Each has size $r$.
+
+If $F_k$ is $r$-partite, then edges of $C$ with a common end have different colours. Since $C$ has $2k+1$ vertices, at most $k$ of its edges are pairwise disjoint. So at most $rk$ edges can be coloured, a contradiction.
+
+A submatrix with at most $rk$ rows misses an edge of $C$, and a submatrix with at most $2k$ columns misses some $e_i$. In both cases we need a colouring as in Lemma~\ref{fill} of the remaining rows. Choose one omission, preferring $e_0$ when missing. Colour with only this omission, then restrict. The further vertices lie only in $e_0$, so they can take the $r-2$ colours that $s_0$ and $s_k$ do not have, or the colours $1,\dots,r-2$ if $e_0$ is missing.
+
+If $e_0$ is missing, all $s_j$ get the colour $r$ and every bundle gets the colours $1,\dots,r-1$. Otherwise the chosen omission belongs to one of the cases below for some $j$ with $1\le j\le k$. Give the colour $r$ to $s_0,\dots,s_{j-1}$ and the colour $1$ to $s_j,\dots,s_k$. The bundles before $B_j$ get the colours $1,\dots,r-1$ and those after $B_j$ get $2,\dots,r$. This reserves different colours for $s_0$ and $s_k$. Only $B_j$ remains.
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item If an edge of the bundle $B_j$ is missing, its other $r-2$ edges get $2,\dots,r-1$.
+\item If $e_{2j-1}$ or $s_{j-1}$ is missing, $B_j$ gets $2,\dots,r$.
+\item If $e_{2j}$ or $s_j$ is missing, $B_j$ gets $1,\dots,r-1$.\qedhere
+\end{itemize}
+\end{proof}
+
+\section{Other properties}
+\paragraph{Linear programs.} For tripartite hypergraphs the covering and matching numbers and their fractional versions satisfy $\tau\le\frac32\tau^*$ by Lov\'asz~\cite{ahk} and $\nu^*\le2\nu$ by F\"uredi~\cite{furedi}. Neither bound detects the obstruction $K$ for $r=3$, even with nonnegative vertex costs for covers and nonnegative edge weights for matchings. The common vertex forces $x_1+x_2+x_3\le1$ for fractional matchings, so a heaviest edge is optimal. For covers, write $t$ for the common vertex variable. The other three variables are nonnegative with pair sums at least $1-t$. No extreme point has $t>1$ or $0<t<1$ (in the latter case interpolate between the common vertex cover and a fractional cover at $t=0$). At $t=1$ only the common vertex cover is extreme. At $t=0$ a zero among the three variables forces the other two to equal one at extremality. If all three are positive, extremality requires all three pair sums tight. Thus the sole fractional vertex has value $\frac12$ in positions $4,5,6$ and zero elsewhere. Multiplying it by $\frac43$ gives the mean of the covers $\{4,5\},\{4,6\},\{5,6\}$. A minimum occurs at a vertex, so $\tau\le\frac43\tau^*$.
+
+\newpage
+\paragraph{Complexity.} Let $G$ be a simple cubic graph. The hypergraph with the edges of $G$ as vertices and the stars of $G$ as edges is tripartite if and only if the edges of $G$ can be coloured with three colours. The stars are distinct and a colouring is easily checked. By Holyer's theorem~\cite{holyer} it is therefore NP-complete to decide whether a $3$-uniform hypergraph is tripartite, even if every vertex lies in exactly two edges. So if there are ``bad'' matrices, recognisable in polynomial time, such that a $3$-uniform hypergraph is tripartite if and only if its incidence matrix has no bad submatrix, then a list of row and column indices certifies failure in polynomial time, implying $\mathrm{NP}=\mathrm{coNP}$. Total unimodularity can be tested in polynomial time by Seymour's decomposition theorem~\cite{seymour}.
+
+\paragraph{Sufficient conditions.} A binary matrix is \emph{balanced} if it has no square submatrix of odd order with exactly two ones in each row and each column. Totally unimodular matrices with entries $0$ and $1$ are balanced, because a forbidden submatrix of least order is a single cycle in the bipartite incidence graph (some cycle component has odd row count), with determinant $\pm2$. An $r$-uniform hypergraph with a balanced incidence matrix is $r$-partite, since by a theorem of Berge it has $r$ disjoint sets of vertices that each meet every edge \cite[Section~5.3]{berge}. So this property of square submatrices is weaker than total unimodularity and still sufficient. The example in the question shows that it is not necessary.
+
+\section{Verification}
+The core Lean 4.37.1 file \texttt{lean/Tripartite.lean} proves the main statements for finite simple hypergraphs. In namespace \texttt{Hyper} we use
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item Theorem~\ref{square}: \texttt{K\_hypergraph}, \texttt{K\_not\_partite}, \texttt{K\_square}, \texttt{no\_square\_condition}.
+\item Proposition~\ref{large}: \texttt{no\_determinant\_condition\_beyond} (first-row expansion).
+\item Theorem~\ref{shape}(a): \texttt{enough}. For (b), \texttt{F\_hypergraph}, \texttt{F\_not\_partite}, \texttt{F\_occurs} for each $k$, with edges numbered by \texttt{col} and \texttt{colNo}.
+\item Consequences: \texttt{partite\_iff}, \texttt{partite\_sharp}, \texttt{no\_condition}. Lemma~\ref{fill}: \texttt{occurs\_iff}.
+\end{itemize}
+Section~3 and the introductory graph facts are written arguments only.
+
+The program \texttt{programs/check.py} tests $K$ for $3\le r\le7$ and the hypergraphs $F_k$ for small $r$ and $k$. It compares the bound in Theorem~\ref{shape}(a) against exhaustive small cases up to isolated vertices, allowing repeated edges. For $r=3$ and five edges, for example, seven rows are sometimes necessary, in agreement with $3\cdot2+1$. It also computes the vertices of the two polyhedra in Section~3.
+
+\begin{thebibliography}{9}\small\setlength{\itemsep}{1pt}
+\bibitem{ahk} R. Aharoni, R. Holzman and M. Krivelevich, \href{https://doi.org/10.1007/BF01844843}{On a theorem of Lov\'asz on covers in $r$-partite hypergraphs}, \emph{Combinatorica} \textbf{16} (1996), 149--174.
+\bibitem{berge} C. Berge, \emph{Hypergraphs. Combinatorics of finite sets}, North-Holland Mathematical Library 45, North-Holland, 1989.
+\bibitem{furedi} Z. F\"uredi, \href{https://doi.org/10.1007/BF02579271}{Maximum degree and fractional matchings in uniform hypergraphs}, \emph{Combinatorica} \textbf{1} (1981), 155--162.
+\bibitem{holyer} I. Holyer, \href{https://doi.org/10.1137/0210055}{The NP-completeness of edge-coloring}, \emph{SIAM J. Comput.} \textbf{10} (1981), 718--720.
+\bibitem{rank} PythonProgrammer77, \href{https://github.com/PythonProgrammer77/open-math-agents/blob/5f864bd00483bfc99ff93d36e20bc87b7f789fe5/research/LTS-2026-12-27-Hundred/notes/mo-368498.md}{A rank criterion for tripartite incidence}, note prepared with Codex, 27 December 2026.
+\bibitem{mo} E. Segal-Halevi, \href{https://mathoverflow.net/questions/368498}{What characterizes the incidence matrix of a tripartite hypergraph?}, MathOverflow 368498 (2020).
+\bibitem{seymour} P. D. Seymour, \href{https://doi.org/10.1016/0095-8956(80)90075-1}{Decomposition of regular matroids}, \emph{J. Combin. Theory Ser. B} \textbf{28} (1980), 305--359.
+\end{thebibliography}
+
+\smallskip\noindent{\small AI systems developed and checked the proofs, code and text under Sinity's direction. No human peer review or priority claim.}
+\end{document}

@@ -1,0 +1,10 @@
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+'Hyper.K_not_partite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hyper.K_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hyper.no_square_condition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hyper.no_determinant_condition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hyper.no_determinant_condition_beyond' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hyper.enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hyper.partite_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hyper.partite_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hyper.no_condition' depends on axioms: [propext, Classical.choice, Quot.sound]
