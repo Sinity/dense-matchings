@@ -1,0 +1,452 @@
+\documentclass[11pt,a4paper]{article}
+\makeatletter
+% merged-paper.sty: sinity-paper with numbered sections, amsthm statements and a standard bibliography. 2026-12-28.
+% inline.py in this directory makes one self-contained .tex file.
+% sinity-paper.sty: shared style of the Sinity mathematics papers. 2026-12-22.
+% Plain pdfLaTeX, two runs. Fonts: newpx (Pagella), Source Sans Pro, both in TeX Live.
+% Usage: \documentclass[11pt,a4paper]{article} \usepackage{sinity-paper}
+% See README.md beside this file for the commands. `inline.py` makes one self-contained .tex file.
+% --- reproducible PDF
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+% --- page and fonts
+\usepackage[T1]{fontenc}
+\usepackage[top=25.5mm,bottom=25mm,left=30mm,right=27mm,headheight=24pt,headsep=20pt,footskip=32pt]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{newpxtext,newpxmath}
+\newcommand*{\SourceSansPro@scale}{0.94}% select T1 directly, no LY1 encoding needed
+\renewcommand*{\sfdefault}{SourceSansPro-TLF}
+\usepackage{microtype}
+\usepackage{tikz,fancyhdr,needspace,booktabs,array}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{colorlinks=true,urlcolor=jade,linkcolor=jade,citecolor=jade,
+  hypertexnames=false,pdfauthor={Sinity},pdfdisplaydoctitle=true}
+\urlstyle{same}
+\DeclareUnicodeCharacter{2115}{\ensuremath{\mathbb{N}}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2200}{\ensuremath{\forall}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{27E8}{\ensuremath{\langle}}
+\DeclareUnicodeCharacter{27E9}{\ensuremath{\rangle}}
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+% --- colours. jade: links, labels, marked objects. clay: second kind, or "not in Lean".
+\definecolor{ink}{HTML}{152B38}
+\definecolor{bodyink}{HTML}{17232B}
+\definecolor{jade}{HTML}{006F68}
+\definecolor{clay}{HTML}{994925}
+\definecolor{plum}{HTML}{6A4C93}
+\definecolor{muted}{HTML}{4B626B}
+\definecolor{thinrule}{HTML}{B9CDCC}
+\definecolor{sea}{HTML}{D9EFEB}
+\definecolor{paper}{HTML}{F0F5F5}
+\definecolor{warm}{HTML}{F9E5D8}
+\definecolor{amber}{HTML}{FFF4DC}
+\colorlet{lacquer}{clay}\colorlet{wash}{paper}
+% --- paragraphs and displays
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.2pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{3em}
+\setlength{\jot}{4pt}
+\renewcommand{\baselinestretch}{1.04}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{7pt plus 1.5pt minus 1.5pt}%
+  \setlength{\belowdisplayskip}{7pt plus 1.5pt minus 1.5pt}%
+  \setlength{\abovedisplayshortskip}{4pt plus 1pt minus 1pt}%
+  \setlength{\belowdisplayshortskip}{7pt plus 1.5pt minus 1.5pt}%
+  \color{bodyink}}
+\clubpenalty=10000 \@clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000 \brokenpenalty=7500
+\raggedbottom
+% --- small building blocks
+\newcommand{\smallcapline}[1]{{\sffamily\bfseries\fontsize{8.4}{10}\selectfont\textls[120]{#1}}}
+\newcommand{\orient}[1]{\textcolor{jade}{\smallcapline{#1}}}
+\newcommand{\hairline}{\par\nointerlineskip{\color{thinrule}\hrule height .45pt}\nointerlineskip}
+\newcommand{\masthead}[1]{{\color{muted}\sffamily\fontsize{9.2}{11}\selectfont #1}}
+\newcommand{\slashsep}{\hspace{1.2em}\textcolor{thinrule}{/}\hspace{1.2em}}
+\newcommand{\bd}[1]{\textbf{\color{ink}#1}}
+\newcommand{\lead}[1]{\par\noindent\bd{#1}\enspace}
+\newcommand{\word}[1]{\textnormal{\texttt{#1}}}
+\newcommand{\lean}[1]{\leavevmode{\ttfamily\small\detokenize{#1}}}% Lean names, _ allowed
+% material at the end of the last line, or on a line of its own if it does not fit
+\newcommand{\flushend}[1]{\unskip\nobreak\hfil\penalty50\hskip1em\hbox{}\nobreak\hfil\hbox{#1}%
+  {\parfillskip=0pt\finalhyphendemerits=0\par}}
+\newcommand{\pmark}{\flushend{\textcolor{jade}{$\blacksquare$}}}
+\let\sq\pmark
+% --- opening block. \papertitle[size]{title, \\ allowed}{credit line}
+\newcommand{\@field}{}\newcommand{\field}[1]{\renewcommand{\@field}{#1}}
+\newcommand{\@short}{}\newcommand{\shorttitle}[1]{\renewcommand{\@short}{#1}}
+\newcommand{\@version}{}\newcommand{\version}[1]{\renewcommand{\@version}{#1}}
+\newcommand{\@pdate}{}\newcommand{\paperdate}[1]{\renewcommand{\@pdate}{#1}}
+\newcommand{\@flinks}{}\newcommand{\footlinks}[1]{\renewcommand{\@flinks}{#1}}
+\newcommand{\papertitle}[3][30]{\thispagestyle{opening}\pdfbookmark[0]{\@short}{title}%
+  {\fontsize{#1}{\fpeval{1.14*#1}}\selectfont\bfseries\color{ink}#2\par}\vspace{8pt}%
+  {\sffamily\color{ink}\large\bfseries Sinity\par}%
+  {\sffamily\small\color{muted}#3\par}\vspace{9pt}}
+\AtEndDocument{\label{lastpage}}
+% --- running heads
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{jade}\smallcapline{SINITY}}
+\fancyhead[R]{\masthead{\@short}}
+\fancyfoot[L]{\masthead{\ifx\@flinks\@empty\else\@flinks\slashsep\fi\@pdate}}
+\fancyfoot[R]{\masthead{\textbf{\textcolor{ink}{\thepage}}\hspace{.6em}/\hspace{.6em}\pageref*{lastpage}}}
+\renewcommand{\headrulewidth}{.4pt}\renewcommand{\footrulewidth}{0pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{thinrule}\leaders\hrule height .4pt\hfill}}
+\fancypagestyle{opening}{%
+  \fancyhead[L]{\color{jade}\smallcapline{\@field}}%
+  \fancyhead[R]{\masthead{\ifx\@version\@empty\else\@version\slashsep\fi\@pdate}}%
+  \fancyfoot[L]{\masthead{\@flinks}}}
+% --- headings. \parttitle{number}{title} sets the label sec:number
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{-10pt plus -3pt minus -2pt}{2.6pt}%
+  {\color{jade}\sffamily\bfseries\fontsize{12.6}{15.5}\selectfont}}
+\newcommand{\parttitle}[2]{\Needspace{7\baselineskip}\par\addvspace{16pt}%
+  \phantomsection\def\@currentlabel{#1}\label{sec:#1}\pdfbookmark[1]{#1\space\space#2}{sec:#1}%
+  {\color{ink}\fontsize{18}{22}\selectfont\bfseries
+  \noindent\llap{\textcolor{jade}{\fontsize{15}{18}\selectfont #1}\hspace{11pt}}#2\par}%
+  \nobreak\vspace{1.5pt}\@afterheading}
+\let\stitle\parttitle
+% --- statements. Headline results in a box; the others run in, with Lean names at the end
+\newcommand{\thmbox}[2]{\par\vspace{10pt}\hairline\vspace{7pt}\orient{#1}\par\nobreak{#2\par}\vspace{7pt}\hairline\vspace{7pt}}
+\newcommand{\@leansmall}[1]{{\ttfamily\detokenize{#1}}}
+\newcommand{\@endtag}{}
+\newcommand{\stmt}[2][jade]{\par\if@nobreak\vspace{2pt}\nobreak\else\Needspace{3\baselineskip}\addvspace{7pt}\fi\gdef\@endtag{}%
+  \noindent\textcolor{#1}{\smallcapline{#2}}\quad\ignorespaces}
+\newcommand{\thm}[2]{\stmt{THEOREM #1}\gdef\@endtag{\@leansmall{#2}}}
+\newcommand{\lem}[2]{\stmt{LEMMA #1}\gdef\@endtag{\@leansmall{#2}}}
+\newcommand{\cathm}[1]{\stmt[clay]{COMPUTER-ASSISTED THEOREM #1}}
+\newcommand{\wthm}[1]{\stmt[clay]{THEOREM #1}\gdef\@endtag{\textcolor{clay}{\sffamily written proof, not formalized}}}
+\newsavebox{\@tagbox}
+\newcommand{\upr}{\ifx\@endtag\@empty\par\else
+  \sbox{\@tagbox}{\footnotesize\color{muted}[\@endtag]}%
+  \ifdim\wd\@tagbox>\linewidth\par{\raggedleft\footnotesize\color{muted}[\@endtag]\par}%
+  \else\flushend{\usebox{\@tagbox}}\fi\fi\gdef\@endtag{}\addvspace{3pt}}
+\newcommand{\leanend}[1]{\flushend{\footnotesize\color{muted}[\@leansmall{#1}]}}% inside \thmbox
+\newcommand{\pf}{\par\noindent\textit{Proof.}\ \ignorespaces}
+\newcommand{\pfs}{\par\noindent\textit{Proof sketch.}\ \ignorespaces}
+\renewcommand{\tagform@}[1]{\maketag@@@{\color{jade}\sffamily\small(\ignorespaces#1\unskip\@@italiccorr)}}
+% --- captions, notes, lists
+\newcommand{\figcaption}[2]{\par\vspace{2pt}{\small\bd{Figure #1.}\enspace #2\par}\vspace{5pt}}
+% \fig{number}{picture}{caption}: picture and caption never part. Prefer it to \figcaption.
+\newcommand{\fig}[3]{\par\addvspace{9pt}\noindent\begin{minipage}{\linewidth}{\centering #2\par}\vspace{7pt}%
+  {\small\bd{Figure #1.}\enspace #3\par}\end{minipage}\par\addvspace{9pt}}
+\newcommand{\tabcap}[2]{\par\nobreak\vspace{2pt}{\small\bd{Table #1.}\enspace #2\par}\vspace{5pt}}
+% what Lean checked: rows  \lean{names} & Theorem 1.1 \\   The option replaces the first heading.
+\newenvironment{leantable}[1][Lean name]{\par\addvspace{6pt}\noindent\begin{minipage}{\linewidth}\centering\small
+  \renewcommand{\arraystretch}{1.12}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.77\linewidth}@{\hspace{4mm}}l@{}}\toprule
+  {\sffamily\bfseries #1}&{\sffamily\bfseries In this paper}\\\midrule}{\bottomrule\end{tabular}\end{minipage}\par\addvspace{8pt}}
+\newcommand{\notebox}[2]{\par\addvspace{4pt}\begingroup\setlength{\fboxsep}{6pt}\noindent
+  \colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep}{\small #2}}\endgroup\par\addvspace{4pt}}
+\newcommand{\entry}[2]{\par\noindent\hangindent=1.7em\hangafter=1%
+  \makebox[1.7em][l]{\textcolor{jade}{\sffamily\bfseries #1}}#2\par}
+% --- references. \bibentry{key}{text}; \cite{key}, \cite{a,b} (no spaces), \cite[Section 3]{key} link to it
+\newlength{\bibwidth}\setlength{\bibwidth}{1.7em}
+\newcommand{\references}{\par\addvspace{14pt}\Needspace{6\baselineskip}\hairline\vspace{7pt}%
+  \phantomsection\pdfbookmark[1]{References}{refs}\orient{REFERENCES}\par\nobreak}
+\newcommand{\bibentry}[2]{{\small\emergencystretch=3em\par\noindent\hangindent=\bibwidth\hangafter=1%
+  \hypertarget{bib:#1}{\makebox[\bibwidth][l]{\textcolor{jade}{\sffamily\bfseries #1}}}#2\par}}
+\renewcommand{\cite}[2][]{\textcolor{jade}{[\def\@sep{}\@for\@k:=#2\do{\@sep\def\@sep{,\,}%
+  \hyperlink{bib:\@k}{\@k}}%
+  \if\relax\detokenize{#1}\relax\else, #1\fi]}}
+\newcommand{\provenance}[1]{\par\addvspace{12pt}\Needspace{4\baselineskip}\hairline\vspace{7pt}{\sffamily\small\color{muted}\bd{Provenance.} #1\par}}
+% --- tiles. \pinwheel{x}{y}{cell side}{centre side}
+\newcommand{\pinwheel}[4]{%
+  \pgfmathsetmacro{\ga}{(#3-#4)/2}\pgfmathsetmacro{\gb}{\ga+#4}
+  \draw[white,line width=.9pt] (#1+\gb,#2)--++(0,\ga) (#1+#3,#2+\gb)--++(-\ga,0) (#1+\ga,#2+#3)--++(0,-\ga) (#1,#2+\ga)--++(\ga,0);
+  \fill[ink] (#1+\ga,#2+\ga) rectangle ++(#4,#4);}
+% --- words. \offer{history}{0/x,1/x,2/o}: letters offered after a word; o continues, x completes a forbidden power
+\newcommand{\offer}[2]{\begin{tikzpicture}[x=9mm,y=1mm,baseline=0]
+  \foreach \l/\k [count=\i] in {#2} {\global\let\offern\i}
+  \coordinate (r) at ({(\offern+1)/2},15);
+  \foreach \l/\k [count=\i] in {#2} {\if x\k
+      \draw[clay,line width=.7pt,densely dashed] (r)--(\i,3.2);\draw[clay,line width=.7pt,fill=white] (\i,0) circle[radius=2.5mm];
+      \node[inner sep=0pt,text=clay] at (\i,0) {\small\word{\l}};
+    \else\draw[jade,line width=.8pt] (r)--(\i,3.2);\fill[jade] (\i,0) circle[radius=2.6mm];
+      \node[inner sep=0pt,text=white] at (\i,0) {\small\word{\l}};\fi}
+  \fill[ink] (r) circle[radius=.8mm];\node[anchor=south,inner sep=5pt] at (r) {\word{#1}};
+\end{tikzpicture}}
+
+\let\openbox\relax\usepackage{amsthm}
+\usepackage{enumitem}
+\setlist{topsep=2pt,itemsep=1.5pt,parsep=1pt,leftmargin=2em}
+\setlist[enumerate,1]{label=\textup{(\alph*)}}
+\let\@version\@empty\let\@flinks\@empty
+% --- sections
+\setcounter{secnumdepth}{2}
+\renewcommand{\@seccntformat}[1]{\textcolor{jade}{\csname the#1\endcsname}\hspace{.7em}}
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{-18pt plus -4pt minus -2pt}{4pt}%
+  {\color{ink}\fontsize{17}{21}\selectfont\bfseries}}
+\renewcommand{\paragraph}[1]{\lead{#1}\ignorespaces}
+\numberwithin{equation}{section}
+% --- statements
+\newtheoremstyle{sinityplain}{9pt plus 2pt}{6pt plus 1pt}{\itshape}{0pt}{\color{jade}\sffamily\bfseries\small}{.}{.6em}%
+  {\thmname{#1}\thmnumber{ #2}\thmnote{ {\normalfont\sffamily\small(#3)}}}
+\newtheoremstyle{sinityremark}{7pt plus 1pt}{5pt plus 1pt}{}{0pt}{\color{jade}\sffamily\bfseries\small}{.}{.6em}%
+  {\thmname{#1}\thmnumber{ #2}\thmnote{ {\normalfont\sffamily\small(#3)}}}
+\theoremstyle{sinityplain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{sinityremark}
+\newtheorem{example}[theorem]{Example}
+\newtheorem*{remark}{Remark}
+\renewcommand{\qedsymbol}{\textcolor{jade}{$\blacksquare$}}
+% --- abstract, status tags
+\renewenvironment{abstract}{\par\small\lead{Abstract.}}{\par\normalsize\vspace{4pt}}
+\newcommand{\status}[1]{\textcolor{clay}{\sffamily\small#1}}
+% --- Lean names may break after an underscore
+\newcommand{\lean@break}[1]{\ifx#1\relax\else#1\ifnum`#1=95 \discretionary{}{}{}\fi\ifnum`#1=46 \discretionary{}{}{}\fi\expandafter\lean@break\fi}
+\renewcommand{\lean}[1]{\leavevmode{\ttfamily\small\expandafter\lean@break\detokenize{#1}\relax}}
+% --- standard citations and bibliography
+\DeclareRobustCommand\cite{\@ifnextchar[{\@tempswatrue\@citex}{\@tempswafalse\@citex[]}}
+\renewenvironment{thebibliography}[1]{\par\addvspace{14pt}\Needspace{6\baselineskip}\hairline\vspace{7pt}%
+  \phantomsection\pdfbookmark[1]{References}{refs}\orient{REFERENCES}\par\nobreak\small
+  \list{\@biblabel{\@arabic\c@enumiv}}{\settowidth\labelwidth{\@biblabel{#1}}\leftmargin\labelwidth\advance\leftmargin\labelsep
+  \itemsep2pt\parsep0pt\@openbib@code\usecounter{enumiv}\let\p@enumiv\@empty\renewcommand\theenumiv{\@arabic\c@enumiv}}%
+  \sloppy\sfcode`\.\@m}{\endlist}
+\makeatother
+\field{COUNTING}\shorttitle{Domino tilings of bent strips and Latin squares with several symbols in a cell}\paperdate{29 December 2026}
+\hypersetup{pdftitle={Domino tilings of bent strips and Latin squares with several symbols in a cell},pdfsubject={Two counting questions on perfect matchings: domino tilings of L-shaped regions, and arrays in which every symbol occurs k times in each row and column},pdfkeywords={domino tiling, dimer model, corner exponent, permanent, Latin square, Schrijver's theorem, asymptotic enumeration}}
+\setlist[enumerate,1]{label=\textup{(\arabic*)}}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\per}{per}
+\begin{document}
+\papertitle[24]{Domino tilings of bent strips and Latin squares with several symbols in a cell}{AI systems developed the proofs, programs and text under Sinity's direction.}
+\begin{abstract}
+This paper treats two counting questions from MathOverflow. Both are about numbers of perfect matchings. Let $I_n$ be the $2n\times6n$ rectangle and let $L_n$ be the region that consists of three $2n\times2n$ squares in the shape of an L. It is known that $L_n$ does not have more domino tilings than $I_n$. We prove that it has fewer, and that the ratio of the two numbers is $n^{-1/18+o(1)}$. The strict inequality holds for all strips of even width whose reentrant corners have the same colour. For regions of the form L we give a formula with a determinant of half the width. The second question is about $n\times n$ arrays with $k$ different symbols from $\{1,\dots,n\}$ in each cell, in which every symbol occurs exactly $k$ times in each row and column. For fixed $k$ we determine the logarithm of the number of these arrays up to an error $O(n\log^2n)$. For $k=2$ there are $2^{n^2+o(n^2)}$ times as many as pairs of Latin squares. We also give a lower bound for the number of permutation matrices supported by an integer matrix with constant line sums, with the best exponential rate in terms of the numbers of ones and twos.
+\end{abstract}
+
+\section{Overview}
+Sections~\ref{d} and~\ref{q} can be read independently of each other. Each of them treats one question. In both cases we compare numbers of perfect matchings. The graphs in Section~\ref{d} are planar, and the numbers are determinants. In Section~\ref{q} the graphs are dense and bipartite, and we use bounds for permanents.
+
+\paragraph{Tilings.} Alexandersson \cite{MOd} asked for a proof that $L_n$ does not have more domino tilings than $I_n$. The first proof is in \cite{Ld}. Theorem~\ref{d:strip} shows that $L_n$ has fewer tilings, and it also covers strips with several bends. We do not know whether it holds when notches of both colours occur. Theorem~\ref{d:formula} is an exact formula for L-shaped regions, and Theorem~\ref{d:exponent} gives the exponent of the ratio.
+
+\paragraph{Squares.} Luria \cite{MOq} asked for a lower bound for the number of permutation matrices supported by a matrix with entries $0$, $1$, $2$ and constant line sums, and for a proof that there are more arrays with two symbols in each cell than pairs of Latin squares. Theorem~\ref{q:support} answers the first question with the best exponential rate. A weaker bound was known \cite{Lq}. Theorem~\ref{q:count} gives the main terms of the logarithm of the number of arrays, for any fixed number of symbols in a cell.
+
+\section{Bent strips have fewer domino tilings}\label{d}
+\subsection{Results}
+Let $I_n$ be the $2n\times6n$ rectangle and let $L_n$ be the region of the same area that consists of three $2n\times2n$ squares in the shape of an L. Let $Z(R)$ be the number of domino tilings of a region $R$, and let $f(a,b)$ be this number for an $a\times b$ rectangle. Alexandersson asked for a proof of $Z(L_n)\le Z(I_n)$ \cite{MOd}. Comments by Paseman, Zare and Alexandersson discuss a reduction to the middle square, and Taylor computed both numbers for $n\le5$. The inequality was first proved by parthag2211, with a proof in Lean \cite{Ld}.
+
+Let $N$ be even. A \emph{strip} of width $N$ is a chain of disjoint rectangles $B_0,S_1,B_1,\dots,S_c,B_c$. Here $S_i$ is an $N\times N$ square, and $B_i$ is an $N\times b_i$ rectangle with $b_i\ge0$ and $b_0,b_c\ge1$. Consecutive members of the chain share a side of length $N$, where a $B_i$ with $b_i=0$ is skipped. The two sides of $S_i$ that are used are adjacent, so the strip has a bend at each $S_i$. Cells of different members have no other common sides. At each bend there is a $2\times2$ square with three cells in the strip. Its fourth cell is called the \emph{notch}. Colour the cells like a chessboard.
+
+\begin{theorem}\label{d:strip}
+Let $R$ be a strip of even width $N$ with area $N\ell$ and at least one bend. If all its notches have the same colour, then $Z(R)<f(N,\ell)$.
+\end{theorem}
+
+The condition is void for one bend. So $Z(L_n)<Z(I_n)$. If all $b_i$ are multiples of $N$, then it says that left and right bends alternate.
+
+For even $p,q$ and $a,b\ge1$ let $L$ be the union of the rectangles $[1-a,p]\times[1,q]$ and $[1,p]\times[1-b,q]$ of cells. For even $m$ put
+\[u_j=2\cos\tfrac{\pi j}{m+1},\qquad w_j=\tfrac4{m+1}\sin^2\tfrac{\pi j}{m+1}\qquad(1\le j\le\tfrac m2),\]
+and let $h_0(t)=0$ and $h_k(t)=1/(t+h_{k-1}(t))$. For $m=q$ we denote these pairs by $(t_i,v_i)$, and for $m=p$ by $(s_j,w_j)$. Let $W$ be the matrix with the entries $\sqrt{v_iw_j}/(t_i^2+s_j^2)$, and
+\[D=\operatorname{diag}\Bigl(\frac{t_ih_a(t_i)}{1+h_a(t_i)h_p(t_i)}\Bigr),\qquad D'=\operatorname{diag}\Bigl(\frac{s_jh_b(s_j)}{1+h_b(s_j)h_q(s_j)}\Bigr).\]
+
+\begin{theorem}\label{d:formula}
+We have
+$\displaystyle Z(L)=\frac{f(a+p,q)\,f(p,b+q)}{f(p,q)}\,\det(1-DWD'W^{T}),$ and the determinant lies strictly between $0$ and $1$.
+\end{theorem}
+
+\begin{theorem}\label{d:exponent}
+As $n\to\infty$, $Z(L_n)/Z(I_n)=n^{-1/18+o(1)}$.
+\end{theorem}
+
+\begin{center}\small
+\begin{tabular}{l|rrrrrrr}
+$n$&1&2&5&20&80&320&1280\\\hline
+$Z(L_n)/Z(I_n)$&0.9231&0.8848&0.8370&0.7728&0.7152&0.6621&0.6130\\
+$n^{1/18}Z(L_n)/Z(I_n)$&0.9231&0.9196&0.9153&0.9128&0.9123&0.9122&0.9122
+\end{tabular}
+\end{center}
+The exponent agrees with the formula of Cardy and Peschel \cite{CP} for one additional corner of angle $\frac\pi2$, one of angle $\frac{3\pi}2$, and central charge $-2$. See \cite{Al} for this value in the dimer model.
+
+\subsection{Proof of Theorem~\ref{d:strip}}
+\paragraph{Two graphs.} A cell $(x,y)\in\mathbb Z^2$ is black if $x+y$ is even and white otherwise. For a region $R$ and a function $\varphi$ on its black cells, extended by $0$, let
+\[(K\varphi)(w)=\varphi(w+e_1)+\varphi(w-e_1)+i\varphi(w+e_2)+i\varphi(w-e_2),\qquad q_R(\varphi)=\sum_{w\in R\text{ white}}|(K\varphi)(w)|^2.\]
+We only consider regions with a tiling for which all bounded faces of the adjacency graph are unit squares. By Kasteleyn's theorem \cite{Ka} we have $Z(R)=|\det K|$, because the products of opposite edges of a face are $1$ and $i^2$. Hence $Z(R)^2=\det q_R$.
+
+Class 1 consists of the black cells with odd coordinates and class 2 of those with even coordinates. Suppose that no notch of $R$ is white, where a notch is the missing cell of any $2\times2$ square with three cells in $R$. Then $q_R(\varphi_1+\varphi_2)=q_R(\varphi_1)+q_R(\varphi_2)$ for functions $\varphi_1,\varphi_2$ on the two classes. Indeed two black cells of different classes with a common neighbour touch in a corner. If both are in $R$, then $R$ contains both of their common neighbours or none. In the first case the two mixed terms have the factors $i$ and $\overline i=-i$ and cancel. So
+\[Z(R)^2=D_1(R)\,D_2(R),\]
+where $D_k(R)$ is the determinant of $q_R$ on class $k$. Multiply $\varphi(x,y)$ by $(-1)^{\lfloor x/2\rfloor+\lfloor y/2\rfloor}$. Then the terms of $q_R$ on class $k$ are $|\varphi(z)-\varphi(z')|^2$, where $z,z'$ are the two neighbours of a white cell in class $k$, and $\varphi=0$ outside $R$. So class $k$ is a graph with an additional root vertex, whose edges are the white cells, and $D_k(R)$ is the number of its spanning trees. We only need that the matrix of the form has nonpositive entries outside the diagonal.
+
+\begin{lemma}\label{d:logdet}
+Let $M$ be positive definite and let $\alpha,\beta$ be positive semidefinite. Then $\det M\det(M+\alpha+\beta)\le\det(M+\alpha)\det(M+\beta)$, with equality only if $\alpha M^{-1}\beta=0$.
+\end{lemma}
+\begin{proof}
+We have $(M+\alpha)^{-1}\le M^{-1}$. So $\det(M+\alpha+\beta)/\det(M+\alpha)=\det\bigl(1+\beta^{1/2}(M+\alpha)^{-1}\beta^{1/2}\bigr)$ is at most $\det(1+\beta^{1/2}M^{-1}\beta^{1/2})=\det(M+\beta)/\det M$. Equality requires $\beta^{1/2}(M^{-1}-(M+\alpha)^{-1})\beta^{1/2}=0$. The difference is $X^*(1+\alpha^{1/2}M^{-1}\alpha^{1/2})^{-1}X$ with $X=\alpha^{1/2}M^{-1}$, so $\alpha^{1/2}M^{-1}\beta^{1/2}=0$.
+\end{proof}
+
+\begin{lemma}\label{d:attach}
+Let $S=[1,p]\times[1,q]$ with $p$ even. Let $A$ be a region that contains the cells $(0,1),\dots,(0,q)$ and has no other common sides with $S$, and suppose that $S\cup A$ has no white notch. Let $B$ be a rectangle with a full side in common with $S$, either below $S$ or to the right of $S$, and suppose that no cell of $A$ has a common side with a cell of $B$. Then
+\[\begin{aligned}Z(S)\,Z(A\cup S\cup B)&<Z(S\cup A)\,Z(S\cup B)&&\text{if $B$ is below $S$ and }q\ge2,\\
+Z(S)\,Z(A\cup S\cup B)&\ge Z(S\cup A)\,Z(S\cup B)&&\text{if $B$ is to the right of $S$.}\end{aligned}\]
+\end{lemma}
+\begin{proof}
+The regions here have no white notches. Indeed, if a $2\times2$ square has three cells in $A\cup S\cup B$ and they are neither all in $S\cup A$ nor all in $S\cup B$, then its middle cell is in $S$ and has neighbours in $A$ and in $B$. So it is the cell $(1,1)$, $B$ is below $S$, and the notch $(0,0)$ is black. Let $B$ be below $S$.
+
+\emph{Class 1.} The white cells of $S$ have no neighbours of class 1 in $A$ or $B$. So for functions $\varphi$ on $S$, $g$ on $A$ and $g'$ on $B$ we have $q_{A\cup S\cup B}(\varphi+g+g')=q_S(\varphi)+q_A(\varphi,g)+q_B(\varphi,g')$, where the last two terms are the sums over the white cells of $A$ and $B$. Let $M=q_S$, let $\alpha(\varphi)\ge0$ and $\beta(\varphi)\ge0$ be the minima of $q_A(\varphi,g)$ and $q_B(\varphi,g')$ over $g$ and $g'$, and let $a,b$ be the determinants of $q_A(0,g)$ and $q_B(0,g')$. By elimination of $g$ and $g'$
+\[\begin{aligned}D_1(S)&=\det M,&D_1(S\cup A)&=a\det(M+\alpha),\\D_1(S\cup B)&=b\det(M+\beta),&D_1(A\cup S\cup B)&=ab\det(M+\alpha+\beta).\end{aligned}\]
+
+\emph{Class 2.} The white cells of $A$ and $B$ have no neighbours of class 2 in $S$. The white cells $(1,y)$ with even $y$ have one neighbour $(2,y)$ of class 2 in $S$ and one neighbour $(0,y)$ in $A$. The white cells $(x,1)$ with even $x$ have the neighbours $(x,2)$ in $S$ and $(x,0)$ in $B$. Let $q_A(\varphi,g)$ and $q_B(\varphi,g')$ now denote the sums over the white cells of $A$ and $B$ and over these cells of $S$. Then $q_A(\varphi,0)=\sum_y|\varphi(2,y)|^2$ is the contribution of the cells $(1,y)$ to $q_S$. So $\alpha(\varphi)=q_A(\varphi,0)-\min_gq_A(\varphi,g)\ge0$ is the amount by which $A$ decreases the form on $S$, and similarly for $\beta$. Let $M$ be the form for $A\cup S\cup B$ after elimination of $g$ and $g'$. Then
+\[\begin{aligned}D_2(A\cup S\cup B)&=ab\det M,&D_2(S\cup B)&=b\det(M+\alpha),\\D_2(S\cup A)&=a\det(M+\beta),&D_2(S)&=\det(M+\alpha+\beta).\end{aligned}\]
+
+Lemma~\ref{d:logdet} gives $D_k(S)D_k(A\cup S\cup B)\le D_k(S\cup A)D_k(S\cup B)$ in both cases, and the product of the two inequalities is the claim with $\le$. For class 2 the inequality is strict. With the signs from above the matrix of $q_A(0,g)$ is positive definite with nonpositive entries outside the diagonal, so its inverse $P$ has nonnegative entries and a positive diagonal. Now $\alpha(\varphi)=\sum_{y,y'}P_{(0,y),(0,y')}\varphi(2,y)\varphi(2,y')$, and $\beta$ has the same property. So the matrix $M$ has nonpositive entries outside the diagonal, too. The graph of class 2 on $S$ is connected, hence all entries of $M^{-1}$ are positive. So $\alpha M^{-1}\beta\ne0$.
+
+If $B$ is to the right of $S$, then $A$ is unchanged and the roles of the two classes are exchanged for $B$, since $p$ is even. So in class 1 the form changes by $+\alpha$ and $-\beta$, and in class 2 by $-\alpha$ and $+\beta$. We apply Lemma~\ref{d:logdet} to the form of $S\cup B$ or $S\cup A$, respectively, and get the opposite inequality.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{d:strip}]
+We use induction on the number $c$ of bends and allow $c=0$ with equality. Let $S=S_c$, $B=B_c$, and let $A$ be the union of the other rectangles. Choose coordinates such that $S=[1,N]^2$, $A$ is attached on the left and $B$ below. The last notch is $(0,0)$, which is black. So all notches are black. Lemma~\ref{d:attach}, the induction hypothesis for $S\cup A$, and the second part of Lemma~\ref{d:attach} for three rectangles in a row give
+\[Z(R)<\frac{Z(S\cup A)\,Z(S\cup B)}{Z(S)}\le\frac{f(N,\ell-b_c)\,f(N,N+b_c)}{f(N,N)}\le f(N,\ell).\qedhere\]
+\end{proof}
+
+The condition on $A$ in Lemma~\ref{d:attach} cannot be dropped. Let $S$ be the $4\times4$ square, let $A$ consist of the cells $(0,2)$ and $(0,3)$, and let $B$ be a row of four cells. If $B$ is attached below $S$, there are $120$ tilings. If it is attached on the right, there are $107$. We do not know whether Theorem~\ref{d:strip} holds without its condition. A computer check found no counterexample among the chains of at most ten squares of side $2$ or $4$ and at most eight squares of side $6$.
+
+\subsection{Proof of Theorem~\ref{d:formula}}
+On all cells of $L$ consider the symmetric matrix with the entry $1$ for horizontal and $i$ for vertical neighbours. The absolute value of its determinant is $Z(L)^2$. Let $X$ and $Y$ be the adjacency matrices of the paths with $p$ and $q$ vertices, acting on the two coordinates of $S=[1,p]\times[1,q]$, and let $K=X+iY$. Let $U$ and $V$ be the embeddings of $\mathbb C^q$ and $\mathbb C^p$ as the functions on the column $x=1$ and on the row $y=1$ of $S$. In an eigenspace of $Y$ with eigenvalue $t$ the arm on the left is a path with $a$ vertices, diagonal entries $it$ and edges $1$. The last diagonal entry of its inverse is $-ih_a(t)$, by induction. For the arm below we get $h_b(s)$ in an eigenspace of $X$. So elimination of the arms changes $K$ to
+\[K+iU\,h_a(Y)\,U^T+V\,h_b(X)\,V^T.\]
+In the same way $U^TK^{-1}U=-ih_p(Y)$ and $V^TK^{-1}V=h_q(X)$. If only one arm is present, then only one of the two terms occurs. For matrices $x,y$ we have $(1+x)^{-1}(1+x+y)(1+y)^{-1}=1-(1+x)^{-1}xy(1+y)^{-1}$. We apply this to $x=K^{-1}iUh_a(Y)U^T$ and $y=K^{-1}Vh_b(X)V^T$ and get
+\[\Bigl(\frac{Z(L)\,f(p,q)}{f(a+p,q)\,f(p,b+q)}\Bigr)^2=\bigl|\det(1-i\,Q\,C\,Q'\,C^T)\bigr|,\qquad C=U^TK^{-1}V,\]
+with $Q=h_a(1+h_ah_p)^{-1}(Y)$ and $Q'=h_b(1+h_bh_q)^{-1}(X)$. Normalised eigenvectors of $Y$ and $X$ for the eigenvalues $t$ and $s$ have first coordinates $\phi_t=\phi_{-t}>0$ and $\psi_s=\psi_{-s}>0$, and $2\phi_{t_i}^2=v_i$, $2\psi_{s_j}^2=w_j$. In these bases $C$ has the entries $\phi_t\psi_s/(s+it)$. Since $Q'$ is an odd function, $iCQ'C^T$ has the entries
+\[i\,\phi_t\phi_{t'}\sum_s\frac{\psi_s^2\,Q'(s)}{(s+it)(s+it')}=(t+t')\,\phi_t\phi_{t'}\sum_{s>0}\frac{w_j\,s\,Q'(s)}{(s^2+t^2)(s^2+t'^2)}\qquad(s=s_j).\]
+The matrix $iQCQ'C^T$ maps even functions of $t$ to even functions and odd ones to odd ones. On even functions, given by their values at the $t_i$, it is the matrix $DWD'W^T$. On odd functions it is conjugate to this matrix by the diagonal matrix of the $t_i$. So the determinant is $\det(1-DWD'W^T)^2$.
+
+The matrix $G=DWD'W^T$ is similar to a positive semidefinite matrix, since $WD'W^T$ is one and $D$ is positive. It is not zero. Taking the diagonal entry of $V^TK^{-1}V$ in an eigenspace we get $\sum_iv_is/(s^2+t_i^2)=h_q(s)$, and similarly for $h_p$. So $W^T$ maps the vector $(\sqrt{v_i})$ to $(\sqrt{w_j}\,h_q(s_j)/s_j)$, and $D'W^T$ maps it to a vector that is smaller than $(\sqrt{w_j})$ in every coordinate. In the same way $DW$ maps $(\sqrt{w_j})$ to a vector below $(\sqrt{v_i})$. All entries are nonnegative, so all eigenvalues of $G$ lie in $[0,1)$. Hence $0<\det(1-G)<1$.\qed
+
+\subsection{Proof of Theorem~\ref{d:exponent}}
+Let $p=q=a=b=N=2n$ and $\delta=\pi/(N+1)$. The numbers $t_i$, in increasing order, are $2\sin(m\delta/2)$ for $m=1,3,\dots,N-1$, and $v_i=\frac{4\delta}\pi\cos^2(m\delta/2)$. Now $D=D'$ and $W$ is symmetric, so $\det(1-G)=\det(1-B^2)$ for the symmetric matrix $B=D^{1/2}WD^{1/2}$.
+
+We write $h=h_N$. If $0\le x\le1$ and $t>0$, then $1/(t+1/(t+x))<1$, because $1+t^2+tx-t-x=(1-t)(1-x)+t^2>0$. So $h<1$ and the entries $d_i=t_ih/(1+h^2)$ of $D$ are at most $t_i/2$.
+
+\emph{Norm.} As above $B$ maps the positive vector $(\sqrt{v_i/d_i})$ to the vector with the entries $\frac{h^2}{1+h^2}\sqrt{v_i/d_i}$. So $\|B\|\le\frac12$.
+
+\emph{Entries.} Since $\frac2\pi m\delta\le t_i\le m\delta$, the entry of $B$ at $m,m'$ is at most $C\sqrt{mm'}/(m^2+m'^2)$ with a constant $C$. This kernel is bounded on $\ell^2$, and the sum of the squares in row $m$ is $O(\frac1m)$. So the diagonal entries of the $r$-th power of the kernel are $O_r(\frac1m)$ for every $r\ge2$. In particular $\tr B^2=O(\log N)$.
+
+We have $h(t)=\rho^{-1}(1-\rho^{-2N})/(1+\rho^{-2N-2})$ with $\rho=e^{\operatorname{arsinh}(t/2)}$. Fix $\varepsilon>0$ and let $J=[N^\varepsilon,N^{1-\varepsilon}]$. For $m\in J$ we have $t_i\sim m\delta$, $v_i\sim\frac{4\delta}\pi$ and $h(t_i)\to1$ uniformly. So for $m,m'\in J$ the entry of $B$ is asymptotic to $\frac2\pi\sqrt{mm'}/(m^2+m'^2)$.
+
+\emph{Traces.} Let $r\ge2$. We expand $\tr B^r$ as a sum over closed walks. The walks with a term outside of $J$ contribute $O_r(\varepsilon\log N+1)$, and so do the walks whose first term is outside of $J'=[N^{2\varepsilon},N^{1-2\varepsilon}]$. For a first term $m\in J'$ we write the other terms, which run over the odd numbers in $J$, as $me^x$. Then the sum over them is a Riemann sum, and uniformly it is asymptotic to $\frac2mK_r$ with
+\[K_r=\int_{\mathbb R^{r-1}}\prod_{l=1}^r\frac{dx_2\cdots dx_r}{2\pi\cosh(x_l-x_{l+1})}=\frac1{2\pi}\int_{\mathbb R}\Bigl(\frac{1}{2\cosh(\pi\xi/2)}\Bigr)^r\,d\xi,\qquad x_1=x_{r+1}=0.\]
+The second formula holds because $\int\frac{e^{i\xi x}}{2\pi\cosh x}\,dx=\frac1{2\cosh(\pi\xi/2)}$. The sum of $\frac2m$ over the odd $m\in J'$ is $(1-4\varepsilon)\log N+O(1)$. As $\varepsilon$ is arbitrary, $\tr B^r/\log N\to K_r$.
+
+\emph{Sum.} We have $\tr B^{2k}\le4^{1-k}\tr B^2=O(4^{-k}\log N)$. So by dominated convergence
+\[-\frac{\log\det(1-B^2)}{\log N}=\sum_{k\ge1}\frac{\tr B^{2k}}{k\log N}\to\sum_{k\ge1}\frac{K_{2k}}k=-\frac1{\pi^2}\int_{\mathbb R}\log\Bigl(1-\frac{\sin^2\theta}{\cosh^2v}\Bigr)dv\qquad\text{with }\theta=\frac\pi6.\]
+The integral is $-2\theta^2$, since it is $0$ for $\theta=0$ and its derivative is $-4\theta$. So the limit is $\frac{2}{\pi^2}\cdot\frac{\pi^2}{36}=\frac1{18}$.
+
+\emph{Rectangles.} By Theorem~\ref{d:formula} it remains to show that $f(2N,N)^2/(f(N,N)f(3N,N))$ lies between positive constants. Let $\rho_i$ be the value of $\rho$ for $t=t_i$. For even $k$ the formula of Kasteleyn, Temperley and Fisher gives $f(k,N)=\prod_i\rho_i^{k+1}(1+\rho_i^{-2k-2})/(\rho_i+\rho_i^{-1})$. So the quotient is
+\[\prod_i\frac{(1+\rho_i^{-4N-2})^2}{(1+\rho_i^{-2N-2})(1+\rho_i^{-6N-2})}.\]
+Since $\rho_i^{N}\ge e^{cm}$ for a constant $c>0$ and $m=1,3,5,\dots$, the product is bounded from above and below.\qed
+
+\section{Latin squares with several symbols in a cell}\label{q}
+\subsection{Supported permutations}
+Put $S(x)=x\,(1-1/x)^{x-1}$ for $x>1$ and $S(1)=1$. Schrijver~\cite{Sch} proved that a $0,1$ matrix of order $n$ with all line sums $c$ has permanent at least $S(c)^n$, and the base is best possible for each fixed $c$. Note that $S(x)\ge x/e$.
+
+\begin{theorem}\label{q:support}
+Let $M$ be an $n\times n$ matrix of nonnegative integers with all line sums equal to $c\ge1$. The number of permutation matrices $P$ whose ones lie on nonzero entries of $M$ is at least
+\[
+ \prod_{M_{ij}>0}S\bigl(c/M_{ij}\bigr)^{M_{ij}/c}.
+\]
+In particular, if $M$ has $a$ ones, $b$ twos and no larger entries, then the number is at least
+\[
+ S(c)^{a/c}\,S(c/2)^{2b/c}\;\ge\;\Bigl(\frac ce\Bigr)^n2^{-2b/c}.
+\]
+For each fixed even $c$ and each ratio of $a$ to $b$ the exponential rate of the first bound is best possible.
+\end{theorem}
+
+If all entries are at most $2$, then the number is trivially at least $2^{-n}$ times the permanent of $M$. For matrices with $a$ ones timlantin~\cite{Lq} improved this in Lean by the additive term $(1-2^{-n})\,a/n$.
+\begin{proof}
+Gurvits~\cite{Gu2} derived from Schrijver's work that
+\[
+ \per A\ge\prod_{i,j}(1-Q_{ij})^{1-Q_{ij}}\Bigl(\frac{A_{ij}}{Q_{ij}}\Bigr)^{Q_{ij}}
+\]
+for every nonnegative $A$ and every doubly stochastic $Q$ of the same order. Take $Q=M/c$ and let $A$ be the $0,1$ matrix with the same support as $M$. An entry $M_{ij}=v>0$ contributes $(1-v/c)^{1-v/c}(c/v)^{v/c}=S(c/v)^{v/c}$. The second formula uses $a+2b=cn$.
+
+For the last claim let $M$ be the direct sum of a $0,1$ matrix of order $a/c$ with line sums $c$ and twice a $0,1$ matrix of order $2b/c$ with line sums $c/2$. Schrijver's bound is attained up to a factor $e^{o(n)}$ by suitable $0,1$ matrices in both blocks: the mean number of perfect matchings of a random $c$-regular bipartite multigraph has this rate~\cite{Sch}, and such a graph is simple with a probability that is bounded below.
+\end{proof}
+
+The trivial bound is $2^{-n}\per M$, which is about $2^{-n}(c/e)^n$ in the worst case. The exponent $n$ is thus replaced by $2b/c$, the share of the line sums that is covered by twos. For $c\to\infty$ the block matrices show by Br\'egman's theorem that $(c/e)^n2^{-2b/c}$ itself cannot be improved by a factor $e^{\varepsilon n}$.
+
+\subsection{Counting the squares}
+Let $D_k(n)$ be the number of $n\times n$ arrays with $k$ different symbols from $\{1,\ldots,n\}$ in each cell, in which every symbol occurs exactly $k$ times in each row and column. Equivalently, it counts $n\times n\times n$ arrays of zeros and ones in which every line contains exactly $k$ ones. So $D_1(n)=L_n$ is the number of Latin squares. Luria~\cite{MOq} observed that $D_2(n)\ge L_n^2$ for even $n$ and asked for more.
+
+\begin{theorem}\label{q:count}
+For each fixed $k\ge1$, as $n\to\infty$,
+\[
+ \log D_k(n)=n^2\bigl(k\log n-2k+2k\log k-3\log k!\bigr)+O_k(n\log^2n).
+\]
+In particular $D_2(n)=L_n^2\,2^{n^2}\,e^{O(n\log^2n)}$.
+\end{theorem}
+
+The main term is what one expects if the line sums are treated as independent Poisson variables with mean $k$. We label the $k$ occurrences of each symbol in each column by $1,\ldots,k$. This multiplies the number of arrays by $(k!)^{n^2}$.
+
+\paragraph{Upper bound.}
+Put $U_n=\prod_{m=1}^n(m!)^{n/m}$. We show the explicit inequality
+\begin{equation}\label{q:upper}
+ D_k(n)\le\Bigl(\frac{k^{2k}}{(k!)^3}\Bigr)^{n^2}U_n^k .
+\end{equation}
+Each row of a labelled array is a $k$-regular bipartite graph between columns and symbols. By Schrijver's theorem, used for the degrees $k,k-1,\ldots,2$ in turn, its edges can be split into an ordered sequence of $k$ perfect matchings in at least
+\[
+ \prod_{d=2}^kS(d)^n=\Bigl(\frac{(k!)^2}{k^k}\Bigr)^n
+\]
+ways. Do this in every row and list the $kn$ matchings in order. The list determines the labelled array. Its matchings partition the $k$ labelled copies of all pairs of a column and a symbol. We count such lists. When $c$ matchings are left, the unused copies form a matrix $M$ with entries at most $k$ and line sums $c$, and the next matching can be chosen in $\per M$ ways. Put $m=\lceil c/k\rceil$. The matrix $M/k$ has entries at most 1 and row sums at most $m$. Increase its entries within $[0,1]$ until the row sums are $m$. Each row is then a convex combination of $0,1$ rows with $m$ ones, so Br\'egman's theorem gives $\per M\le k^n(m!)^{n/m}$. Each $m\le n$ occurs for $k$ values of $c$. The number of lists is at most $k^{kn^2}U_n^k$. Division by the numbers of labellings and splittings gives~(\ref{q:upper}).
+
+\paragraph{Completion.}
+We now build a labelled array row by row. When $m$ rows are left, let $M_{ij}$ be the number of unused copies of symbol $i$ in column $j$. All line sums of $M$ are $km$. If all entries are at most $m$, the array can be completed. Indeed the matrix $M/m$ has line sums $k$, so by the integrality of the transportation polytope there is a $0,1$ matrix $F$ with line sums $k$, with $F_{ij}=0$ where $M_{ij}=0$ and $F_{ij}=1$ where $M_{ij}=m$. Take $F$ as the next row. The entries of $M-F$ are at most $m-1$, and we continue. Since the entries never exceed $k$, a partial array with at least $k$ rows left can always be completed. For $k=2$ this is Luria's lemma in~\cite{MOq}.
+
+\paragraph{Many choices for each row.}
+Let $m\ge2k$. The number $R$ of labelled choices of the next row is the coefficient of $x_1^k\cdots x_n^k$ in
+\[
+ P(x)=\prod_{i=1}^ne_k(M_{i1}x_1,\ldots,M_{in}x_n),
+\]
+where $e_k$ is the elementary symmetric polynomial: the symbol $i$ chooses $k$ different columns and an unused copy in each. Arrange the $km$ copies of symbol $i$ on a cycle, with the copies in each column next to each other, and cut the cycle into $m$ groups of $k$ consecutive copies. A column has at most $k$ copies, so they lie in one group or in two adjacent groups. Choose $k$ groups of which no two are adjacent, and one copy in each. The $k$ copies belong to different columns. There are
+\[
+ N_m=\frac m{m-k}\binom{m-k}k
+\]
+choices of the groups, and by symmetry each copy occurs in the same proportion $1/m$ of all $N_mk^k$ choices. For $x_1,\ldots,x_n>0$ the inequality of the means gives
+\[
+ e_k(M_{i1}x_1,\ldots,M_{in}x_n)\ge N_mk^k\prod_jx_j^{M_{ij}/m},\qquad
+ P(x)\ge(N_mk^k)^n\prod_jx_j^k .
+\]
+Substitute $x_j=(u_{j1}+\cdots+u_{jk})/k$. By the inequality of the means the new polynomial is at least $(N_mk^k)^n\prod u_{jl}$ for positive arguments. It is a real stable homogeneous polynomial of degree $kn$ in $kn$ variables with nonnegative coefficients, because elementary symmetric polynomials are stable. So Gurvits's capacity theorem~\cite{Gu1} bounds the coefficient of $\prod u_{jl}$ from below by $(kn)!/(kn)^{kn}$ times this constant. The coefficient is $(k!/k^k)^nR$. Hence
+\begin{equation}\label{q:row}
+ R\ge\Bigl(\frac{k^{2k}}{k!}N_m\Bigr)^n\frac{(kn)!}{(kn)^{kn}} .
+\end{equation}
+
+\paragraph{Lower bound.}
+Use~(\ref{q:row}) for $m=n,n-1,\ldots,2k$ and the existence of a completion for the last $2k-1$ rows. Here $N_m=(m^k/k!)(1+O_k(1/m))$ and $(kn)!\ge(kn/e)^{kn}$. So the logarithm of the number of labelled arrays is at least
+\[
+ \sum_{m=2k}^n\Bigl(n\log\frac{k^{2k}m^k}{(k!)^2}-kn-O_k\Bigl(\frac nm\Bigr)\Bigr)
+ =n^2\bigl(k\log n-2k+2k\log k-2\log k!\bigr)-O_k(n\log n).
+\]
+Subtract $n^2\log k!$ for the labels. The upper bound in Theorem~\ref{q:count} follows from~(\ref{q:upper}) and $\log U_n=n^2(\log n-2)+O(n\log^2n)$. For $k=1$ this is the classical estimate for $L_n$, and the comparison with $L_n^2$ follows.\qed
+
+\paragraph{Related work.} The question contains the lemma on the last two rows and a plan to choose the rows at random. In the comments B.~McKay repaired the choice of the rows. Multi-Latin squares, where symbols may be repeated in a cell, are studied in~\cite{CHLS}. Approximate counts for many related designs are in~\cite{Ke}.
+
+\paragraph{Small values.} We have $D_2(3)=12$ and $D_2(4)=51678$.
+
+\section{What is verified}
+All proofs in this paper are written proofs. They are not formalized in Lean. The programs in the directory \texttt{programs} test finite cases and compute the values that are quoted. No proof depends on them. They need only the standard library of Python, except for \texttt{ratio.py}, which uses NumPy.
+\begin{itemize}
+\item \texttt{bend.py} compares the formula of Theorem~\ref{d:formula} with direct counts for eight shapes and with the five values of Taylor. It tests Lemma~\ref{d:attach} for 1500 random regions $A$ and computes all bent chains of squares that are mentioned after the proof of Theorem~\ref{d:strip}.
+\item \texttt{ratio.py} computes the table after Theorem~\ref{d:exponent} in floating point arithmetic. For $n\le160$ \texttt{bend.py} gives the same values with a separate program.
+\item \texttt{squares.py} tests Theorem~\ref{q:support} on all matrices of order 3 with entries up to 3 and of order 4 with entries up to 2, the inequality~(\ref{q:row}) and the completion for random partial arrays up to order 7, and~(\ref{q:upper}) for $n\le4$. It counts the arrays with $n\le4$ directly.
+\end{itemize}
+
+\provenance{AI systems developed the arguments, the programs and the text under Sinity's direction. The proofs were checked by AI systems and have had no independent human review. Literature searches on 28 December 2026 were not exhaustive, and we make no claim of priority. Text CC BY 4.0, programs Apache 2.0.}
+
+\small
+\begin{thebibliography}{99}\setlength{\itemsep}{1pt}
+\bibitem{MOd} P. Alexandersson, \href{https://mathoverflow.net/questions/222565}{Inequality among domino tilings of large triomino shapes}, MathOverflow 222565 (2015), with comments by D. Zare, G. Paseman and P. Taylor.
+\bibitem{Al} N. Allegra, Exact solution of the 2d dimer model: corner free energy, correlation functions and combinatorics, \emph{Nuclear Phys. B} 894 (2015), 685--732, \href{https://arxiv.org/abs/1410.4131}{arXiv:1410.4131}.
+\bibitem{CP} J. L. Cardy and I. Peschel, Finite-size dependence of the free energy in two-dimensional critical systems, \emph{Nuclear Phys. B} 300 (1988), 377--392.
+\bibitem{CHLS} N. Cavenagh, C. H\"am\"al\"ainen, J. G. Lefevre and D. S. Stones, Multi-latin squares, \emph{Discrete Math.} 311 (2011), 1164--1171, \href{https://arxiv.org/abs/1007.4096}{arXiv:1007.4096}.
+\bibitem{Gu1} L. Gurvits, Van der Waerden/Schrijver--Valiant like conjectures and stable (aka hyperbolic) homogeneous polynomials, \emph{Electron. J. Combin.} 15 (2008), R66, \href{https://arxiv.org/abs/0711.3496}{arXiv:0711.3496}.
+\bibitem{Gu2} L. Gurvits, Unleashing the power of Schrijver's permanental inequality with the help of the Bethe approximation, \href{https://arxiv.org/abs/1106.2844}{arXiv:1106.2844}, Section 2.
+\bibitem{Ka} P. W. Kasteleyn, The statistics of dimers on a lattice, \emph{Physica} 27 (1961), 1209--1225.
+\bibitem{Ke} P. Keevash, The existence of designs II, \href{https://arxiv.org/abs/1802.05900}{arXiv:1802.05900}.
+\bibitem{MOq} Z. Luria, \href{https://mathoverflow.net/questions/75404}{Counting permutation matrices in 0,1,2 matrices}, MathOverflow 75404 (2011).
+\bibitem{Ld} parthag2211, \href{https://lefttosolve.com/p/mo-222565}{Lean proof for MathOverflow 222565}, Left to Solve, 30 November 2026.
+\bibitem{Sch} A. Schrijver, Counting 1-factors in regular bipartite graphs, \emph{J. Combin. Theory Ser. B} 72 (1998), 122--135, \href{https://doi.org/10.1006/jctb.1997.1798}{doi:10.1006/jctb.1997.1798}.
+\bibitem{Lq} timlantin, \href{https://lefttosolve.com/p/mo-75404}{Lean proof for MathOverflow 75404}, Left to Solve, 30 November 2026.
+\end{thebibliography}
+\end{document}
