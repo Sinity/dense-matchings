@@ -224,7 +224,7 @@ Sections~\ref{d} and~\ref{q} can be read independently of each other. Each of th
 
 \paragraph{Tilings.} Alexandersson \cite{MOd} asked for a proof that $L_n$ does not have more domino tilings than $I_n$. The first proof is in \cite{Ld}. Theorem~\ref{d:strip} shows that $L_n$ has fewer tilings, and it also covers strips with several bends. We do not know whether it holds when notches of both colours occur. Theorem~\ref{d:formula} is an exact formula for L-shaped regions, and Theorem~\ref{d:exponent} gives the exponent of the ratio.
 
-\paragraph{Squares.} Luria \cite{MOq} asked for a lower bound for the number of permutation matrices supported by a matrix with entries $0$, $1$, $2$ and constant line sums, and for a proof that there are more arrays with two symbols in each cell than pairs of Latin squares. Theorem~\ref{q:support} answers the first question with the best exponential rate. A weaker bound was known \cite{Lq}. Theorem~\ref{q:count} gives the main terms of the logarithm of the number of arrays, for any fixed number of symbols in a cell.
+\paragraph{Squares.} Luria \cite{MOq} asked for a lower bound for the number of permutation matrices supported by a matrix with entries $0$, $1$, $2$ and constant line sums, and for a proof that there are more arrays with two symbols in each cell than pairs of Latin squares. Theorem~\ref{q:support} answers the first question with the best exponential rate. A weaker bound was known \cite{Lt,Lq}. Theorem~\ref{q:count} gives the main terms of the logarithm of the number of arrays, for any fixed number of symbols in a cell.
 
 \section{Bent strips have fewer domino tilings}\label{d}
 \subsection{Results}
@@ -353,7 +353,7 @@ In particular, if $M$ has $a$ ones, $b$ twos and no larger entries, then the num
 For each fixed even $c$ and each ratio of $a$ to $b$ the exponential rate of the first bound is best possible.
 \end{theorem}
 
-If all entries are at most $2$, then the number is trivially at least $2^{-n}$ times the permanent of $M$. For matrices with $a$ ones timlantin~\cite{Lq} improved this in Lean by the additive term $(1-2^{-n})\,a/n$.
+If all entries are at most $2$, then the number is trivially at least $2^{-n}$ times the permanent of $M$. For matrices with $a$ ones tongjingqi~\cite{Lt} improved this by the additive term $(1-2^{-n})\,a/n$, with a proof in Lean. A second Lean proof by timlantin~\cite{Lq} followed a few minutes later.
 \begin{proof}
 Gurvits~\cite{Gu2} derived from Schrijver's work that
 \[
@@ -447,6 +447,7 @@ All proofs in this paper are written proofs. They are not formalized in Lean. Th
 \bibitem{MOq} Z. Luria, \href{https://mathoverflow.net/questions/75404}{Counting permutation matrices in 0,1,2 matrices}, MathOverflow 75404 (2011).
 \bibitem{Ld} parthag2211, \href{https://lefttosolve.com/p/mo-222565}{Lean proof for MathOverflow 222565}, Left to Solve, 30 November 2026.
 \bibitem{Sch} A. Schrijver, Counting 1-factors in regular bipartite graphs, \emph{J. Combin. Theory Ser. B} 72 (1998), 122--135, \href{https://doi.org/10.1006/jctb.1997.1798}{doi:10.1006/jctb.1997.1798}.
+\bibitem{Lt} tongjingqi, \href{https://github.com/lefttosolve2/open-math-agents/pull/94967}{statement and proof for MathOverflow 75404}, Left to Solve, 29 November 2026.
 \bibitem{Lq} timlantin, \href{https://lefttosolve.com/p/mo-75404}{Lean proof for MathOverflow 75404}, Left to Solve, 30 November 2026.
 \end{thebibliography}
 \end{document}

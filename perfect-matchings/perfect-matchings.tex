@@ -287,7 +287,7 @@ Fix $\varepsilon\in(0,1)$. Uniformly in $0\le m\le n^2$ and $0\le T\le\bigl((1-\
 In particular let $\alpha,c>0$ be fixed, $T=n^\alpha$ and $m=\min(n^2,\lfloor cn^\beta\rfloor)$. The probability is $1$ for $\beta<1$ and large $n$, it is $1-\exp(-\Omega_c(n))$ for $\beta=1$, and it is $(1+o(1))\,2np_0$ for $\beta>1$. If $m=n(\log n+s+o(1))$ with a fixed real $s$, the limit is $1-\exp(-2e^{-s})$.
 \end{corollary}
 
-At density $1/2$ the number $X$ is the permanent of a uniformly random binary matrix. Its logarithm is asymptotically normal, as is known from \cite{RW}. We give a rate.
+At density $1/2$ the number $X$ is the permanent of a uniformly random binary matrix. Its logarithm is asymptotically normal, as is known from \cite{Ja,RW}. We give a rate.
 \begin{theorem}\label{t:law}
 Let $P$ be the permanent of a uniformly random $n\times n$ matrix with entries $0,1$, and $s_n=\log(n!)-n\log2-\frac12$. Then
 \[
@@ -317,7 +317,9 @@ Gvozdi\'c \cite[Theorems~1.4 and 4.1]{G} obtains the required entropy bound for 
 
 \emph{Theorem~\ref{t:isolated}.} The exact maximum is the question \cite{MOisolated}, which credits Ilya Bogdanov with the case of graphs. The lower bound uses the average-free sets and the isolation method of Coppersmith and Winograd in its multipartite form. Compare in particular Vrana and Christandl \cite[Theorem~11]{VC}. Their balanced binary strings, with the zero positions as blocks, encode the ordered partitions below, and the exponential rate for fixed $k$ is the corresponding entropy rate. Our purpose is a direct bound for hypergraphs with explicit dependence on both parameters.
 
-\emph{Theorem~\ref{t:tail}.} The transition for the existence of a perfect matching with a fixed number of edges is due to Erd\H os and R\'enyi \cite{ER}. The comparison here is relative and includes graphs with few perfect matchings.
+\emph{Theorem~\ref{t:tail}.} The transition for the existence of a perfect matching with a fixed number of edges is due to Erd\H os and R\'enyi \cite{ER}. The comparison here is relative and includes graphs with few perfect matchings. A proof in Lean by alireza-karimi \cite{AK} had answered the question \cite{MOfew} before: among the graphs with at most $cn^\beta$ edges, the fraction with at most $n^\alpha$ perfect matchings tends to $1$ for $\beta=1$ and to $0$ for $1<\beta\le3/2$.
+
+\emph{Theorem~\ref{t:dyadic}.} That $q_n$ is at least $1/p(n)$ for some polynomial $p$, as asked in \cite{MOdyadic}, was also proved before in Lean by alireza-karimi \cite{AKd}. Cameron-Lyons \cite{CL} pointed out that even a constant lower bound follows from Janson's limit theorem \cite[Theorem~15]{Ja}.
 
 \section{Two tools for bipartite graphs}
 \begin{lemma}\label{l:factor}
@@ -936,6 +938,10 @@ Theorems~\ref{t:biclique} to \ref{t:dyadic}, Theorem~\ref{t:near} and Corollary~
 \bibitem{HPS} H. H\`an, Y. Person and M. Schacht, On perfect matchings in uniform hypergraphs with large minimum vertex degree, \emph{SIAM J. Discrete Math.} 23 (2009), 732--748.
 \bibitem{JP} \href{https://github.com/lefttosolve2/open-math-agents/blob/62fa0270cddd4fe2c0429cfe623c1a7a3b9a8de2/proofs/mo-410663.lean}{Formal proof for MathOverflow 410663}, credited to @jpollard-cs.
 \bibitem{T} D. K\"uhn, D. Osthus and T. Townsend, Fractional and integer matchings in uniform hypergraphs, \href{https://arxiv.org/abs/1304.6901}{arXiv:1304.6901}.
+\bibitem{Ja} S. Janson, The numbers of spanning trees, Hamilton cycles and perfect matchings in a random graph, \emph{Combin. Probab. Comput.} 3 (1994), 97--126.
+\bibitem{AK} alireza-karimi, \href{https://lefttosolve.com/p/mo-236424}{Lean proof for MathOverflow 236424}, Left to Solve, 29 November 2026.
+\bibitem{AKd} alireza-karimi, \href{https://lefttosolve.com/p/mo-392768}{Lean proof for MathOverflow 392768}, Left to Solve, 29 November 2026.
+\bibitem{CL} Cameron-Lyons, \href{https://github.com/lefttosolve2/open-math-agents/issues/355937}{review of MathOverflow 392768}, Left to Solve, 24 December 2026.
 \bibitem{K} M. Kwan, R. Safavi and Y. Wang, Counting perfect matchings in Dirac hypergraphs, \emph{Combinatorica} 46 (2026), article 5, \href{https://arxiv.org/abs/2408.09589}{arXiv:2408.09589}.
 \bibitem{MOfew} \href{https://mathoverflow.net/questions/236424}{MathOverflow 236424}.
 \bibitem{MOisolated} \href{https://mathoverflow.net/questions/347793}{MathOverflow 347793}.
