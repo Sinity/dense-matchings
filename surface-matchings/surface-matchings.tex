@@ -1,0 +1,1221 @@
+\documentclass[11pt,a4paper]{article}
+\makeatletter
+% --- reproducible PDF
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+% --- page and fonts
+\usepackage[T1]{fontenc}
+\usepackage[top=25.5mm,bottom=25mm,left=30mm,right=27mm,headheight=24pt,headsep=20pt,footskip=32pt]{geometry}
+\usepackage{amsmath,amssymb}
+% Adapted from the Sinity paper style. Fonts from standard TeX Live collections.
+\usepackage[sc]{mathpazo}
+\usepackage[scaled=.91]{helvet}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{microtype}
+\usepackage{tikz,fancyhdr,needspace,booktabs,array}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{colorlinks=true,urlcolor=jade,linkcolor=jade,citecolor=jade,
+  hypertexnames=false,pdfauthor={Sinity},pdfdisplaydoctitle=true}
+\urlstyle{same}
+% --- colours
+\definecolor{ink}{HTML}{152B38}
+\definecolor{bodyink}{HTML}{17232B}
+\definecolor{jade}{HTML}{006F68}
+\definecolor{clay}{HTML}{994925}
+\definecolor{plum}{HTML}{6A4C93}
+\definecolor{muted}{HTML}{4B626B}
+\definecolor{thinrule}{HTML}{B9CDCC}
+\definecolor{sea}{HTML}{D9EFEB}
+\definecolor{paper}{HTML}{F0F5F5}
+\definecolor{warm}{HTML}{F9E5D8}
+\definecolor{amber}{HTML}{FFF4DC}
+\colorlet{lacquer}{clay}\colorlet{wash}{paper}
+% --- paragraphs and displays
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.2pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{3em}
+\setlength{\jot}{4pt}
+\renewcommand{\baselinestretch}{1.04}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{7pt plus 1.5pt minus 1.5pt}%
+  \setlength{\belowdisplayskip}{7pt plus 1.5pt minus 1.5pt}%
+  \setlength{\abovedisplayshortskip}{4pt plus 1pt minus 1pt}%
+  \setlength{\belowdisplayshortskip}{7pt plus 1.5pt minus 1.5pt}%
+  \color{bodyink}}
+\clubpenalty=10000 \@clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000 \brokenpenalty=7500
+\raggedbottom
+% --- small building blocks
+\newcommand{\smallcapline}[1]{{\sffamily\bfseries\fontsize{8.4}{10}\selectfont\textls[120]{#1}}}
+\newcommand{\orient}[1]{\textcolor{jade}{\smallcapline{#1}}}
+\newcommand{\hairline}{\par\nointerlineskip{\color{thinrule}\hrule height .45pt}\nointerlineskip}
+\newcommand{\masthead}[1]{{\color{muted}\sffamily\fontsize{9.2}{11}\selectfont #1}}
+\newcommand{\slashsep}{\hspace{1.2em}\textcolor{thinrule}{/}\hspace{1.2em}}
+\newcommand{\bd}[1]{\textbf{\color{ink}#1}}
+\newcommand{\lead}[1]{\par\noindent\bd{#1}\enspace}
+\newcommand{\@field}{}\newcommand{\field}[1]{\renewcommand{\@field}{#1}}
+\newcommand{\@short}{}\newcommand{\shorttitle}[1]{\renewcommand{\@short}{#1}}
+\newcommand{\@version}{}\newcommand{\version}[1]{\renewcommand{\@version}{#1}}
+\newcommand{\@pdate}{}\newcommand{\paperdate}[1]{\renewcommand{\@pdate}{#1}}
+\newcommand{\@flinks}{}\newcommand{\footlinks}[1]{\renewcommand{\@flinks}{#1}}
+\newcommand{\papertitle}[3][30]{\thispagestyle{opening}\pdfbookmark[0]{\@short}{title}%
+  {\fontsize{#1}{\fpeval{1.14*#1}}\selectfont\bfseries\color{ink}#2\par}\vspace{8pt}%
+  {\sffamily\color{ink}\large\bfseries Sinity\par}%
+  {\sffamily\small\color{muted}#3\par}\vspace{9pt}}
+\AtEndDocument{\label{lastpage}}
+% --- running heads
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{jade}\smallcapline{SINITY}}
+\fancyhead[R]{\masthead{\@short}}
+\fancyfoot[L]{\masthead{\ifx\@flinks\@empty\else\@flinks\slashsep\fi\@pdate}}
+\fancyfoot[R]{\masthead{\textbf{\textcolor{ink}{\thepage}}\hspace{.6em}/\hspace{.6em}\pageref*{lastpage}}}
+\renewcommand{\headrulewidth}{.4pt}\renewcommand{\footrulewidth}{0pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{thinrule}\leaders\hrule height .4pt\hfill}}
+\fancypagestyle{opening}{%
+  \fancyhead[L]{\color{jade}\smallcapline{\@field}}%
+  \fancyhead[R]{\masthead{\ifx\@version\@empty\else\@version\slashsep\fi\@pdate}}%
+  \fancyfoot[L]{\masthead{\@flinks}}}
+% --- headings and figures
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{-10pt plus -3pt minus -2pt}{2.6pt}%
+  {\color{jade}\sffamily\bfseries\fontsize{12.6}{15.5}\selectfont}}
+\renewcommand{\tagform@}[1]{\maketag@@@{\color{jade}\sffamily\small(\ignorespaces#1\unskip\@@italiccorr)}}
+\newcommand{\fig}[3]{\par\addvspace{9pt}\noindent\begin{minipage}{\linewidth}{\centering #2\par}\vspace{7pt}%
+  {\small\bd{Figure #1.}\enspace #3\par}\end{minipage}\par\addvspace{9pt}}
+\newcommand{\provenance}[1]{\par\addvspace{12pt}\Needspace{4\baselineskip}\hairline\vspace{7pt}{\sffamily\small\color{muted}\bd{Provenance.} #1\par}}
+\let\openbox\relax\usepackage{amsthm}
+\usepackage{enumitem}
+\setlist{topsep=2pt,itemsep=1.5pt,parsep=1pt,leftmargin=2em}
+\setlist[enumerate,1]{label=\textup{(\alph*)}}
+\let\@version\@empty\let\@flinks\@empty
+% --- sections
+\setcounter{secnumdepth}{2}
+\renewcommand{\@seccntformat}[1]{\textcolor{jade}{\csname the#1\endcsname}\hspace{.7em}}
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{-18pt plus -4pt minus -2pt}{4pt}%
+  {\color{ink}\fontsize{17}{21}\selectfont\bfseries}}
+\renewcommand{\paragraph}[1]{\lead{#1}\ignorespaces}
+\numberwithin{equation}{section}
+% --- statements
+\newtheoremstyle{sinityplain}{9pt plus 2pt}{6pt plus 1pt}{\itshape}{0pt}{\color{jade}\sffamily\bfseries\small}{.}{.6em}%
+  {\thmname{#1}\thmnumber{ #2}\thmnote{ {\normalfont\sffamily\small(#3)}}}
+\newtheoremstyle{sinityremark}{7pt plus 1pt}{5pt plus 1pt}{}{0pt}{\color{jade}\sffamily\bfseries\small}{.}{.6em}%
+  {\thmname{#1}\thmnumber{ #2}\thmnote{ {\normalfont\sffamily\small(#3)}}}
+\theoremstyle{sinityplain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{sinityremark}
+\newtheorem{example}[theorem]{Example}
+\newtheorem*{remark}{Remark}
+\renewcommand{\qedsymbol}{\textcolor{jade}{$\blacksquare$}}
+% --- abstract and references
+\renewenvironment{abstract}{\par\small\lead{Abstract.}}{\par\normalsize\vspace{4pt}}
+\renewenvironment{thebibliography}[1]{\par\addvspace{14pt}\Needspace{6\baselineskip}\hairline\vspace{7pt}%
+  \phantomsection\pdfbookmark[1]{References}{refs}\orient{REFERENCES}\par\nobreak\fontsize{10}{11.4}\selectfont
+  \list{\@biblabel{\@arabic\c@enumiv}}{\settowidth\labelwidth{\@biblabel{#1}}\leftmargin\labelwidth\advance\leftmargin\labelsep
+  \itemsep2pt\parsep0pt\@openbib@code\usecounter{enumiv}\let\p@enumiv\@empty\renewcommand\theenumiv{\@arabic\c@enumiv}}%
+  \sloppy\sfcode`\.\@m}{\endlist}
+\makeatother
+\field{GRAPH THEORY}\shorttitle{Prescribed permanents and perfect matchings on surfaces}
+\paperdate{29 December 2026}
+\hypersetup{pdftitle={Prescribed permanents and perfect matchings on surfaces},
+pdfkeywords={zero-one matrix, permanent, perfect matching, torus, orientable genus}}
+\newcommand{\Teq}{T_{=}}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\sg}{\sigma}
+\DeclareMathOperator{\per}{per}
+\begin{document}
+\papertitle[24]{Prescribed permanents and\\perfect matchings on surfaces}{AI systems developed the arguments, programs and text under Sinity's direction.}
+\begin{abstract}
+How small can a simple bipartite graph with exactly $2^n$ perfect matchings be?
+The least number of vertices per side is $n+1$ in the plane and, for $n\ge5$,
+$n$ on the torus. We distinguish a budget on orientable genus from a prescribed
+minimum genus. Both minima have the same variational limit after division
+by $n$ when $n\to\infty$ and $g/n$ tends to a finite limit. When $n$ and $g/n$ both tend to
+infinity, put $s=\min\{j\ge1:j!\ge2^n\}$ and $r=n/\log_2\min\{n,g/n\}$.
+The two minima are asymptotic to $r$ and $\max\{r,\sqrt{(8g-s^2)_+}\}$,
+respectively. The construction uses a zero-one matrix for each positive
+permanent $N$. With $d$ least positive such that $d!\ge N$, its order is
+$d+O(\log d)$ and only $O(d\log d)$ entries are zero.
+\end{abstract}
+
+\section{The two minima}
+Turbo asked on MathOverflow~\cite{mo} for the smallest bipartite graph of
+genus $g$ with $2^n$ perfect matchings, and how fast the ratio of $n$ to the minimum
+number of vertices per side can grow. Throughout, graphs are finite, simple and
+undirected. They may be disconnected. A graph of \emph{size} $t$ has
+$t\ge1$ vertices in each colour class, as suggested by the example at $n=0$.
+Its $t\times t$ biadjacency matrix $A$ has entries zero or one and
+\[
+ P(G)=\per A=\sum_{\pi\in S_t}\prod_{i=1}^t A_{i,\pi(i)}
+\]
+counts its perfect matchings. Write $\gamma(G)$ for the least genus of a
+closed connected orientable surface in which $G$ embeds. For integers
+$n,g\ge0$ define
+\[
+\begin{aligned}
+ T(n,g)&=\min\{t:P(G)=2^n,\ \gamma(G)\le g,\ G\text{ has size }t\},\\
+ \Teq(n,g)&=\min\{t:P(G)=2^n,\ \gamma(G)=g,\ G\text{ has size }t\}.
+\end{aligned}
+\]
+The first allows unused handles. The second requires the graph itself to
+need all $g$ handles. We use $\log=\log_2$ and write $\ln$ for natural logarithms.
+
+\begin{theorem}[Plane and torus]\label{small}
+For every $n\ge0$, $T(n,0)=\Teq(n,0)=n+1$. The torus values are
+\[
+\begin{array}{c|ccccc|c}
+ n&0&1&2&3&4& n\ge5\\ \hline
+ T(n,1)&1&2&3&4&5&n\\
+ \Teq(n,1)&5&4&4&4&5&n .
+\end{array}
+\]
+For $0\le n\le4$ one has $T(n,g)=n+1$ for every $g$.
+\end{theorem}
+
+The question gives the first four planar values and the upper bound $2n$
+for $n\ge1$ from disjoint squares. In the comments Fedor Petrov bounded
+the planar count above by $6^t$, giving $t>n/\log 6$ since $6^t$ cannot
+be a power of two. A formal statement by romechenko on Left to
+Solve, proved in Lean by muhuuh~\cite{lts}, gives the planar bounds
+\[
+ 4n/\log 24\le T(n,0)\le\max\{1,\lfloor(3n+1)/2\rfloor\}
+\]
+in its model. Its informal formulation uses minimum orientable genus.
+The displayed formal result concerns only the plane.
+In fact, the proof by muhuuh contains the stronger intermediate bound $n\le T(n,0)$.
+
+\subsection{Growth with the genus}
+The factorial lower bound suggests the scale
+\[
+ s_n=\min\{j\ge1:j!\ge2^n\}\sim n/\log n .
+\]
+Our construction in Section~\ref{dense} applies to \emph{every} positive
+integer $N$. With $s$ least positive such that $s!\ge N$, it realizes
+permanent $N$ at order $s+O(\log s)$ with only $O(s\log s)$ zeros.
+Shitov~\cite{sh} gave the leading size equivalent. We need the additive
+estimate and the control of the number of zeros to prescribe genus.
+
+For a real budget $a\ge0$ per unit of exponent, put
+\[
+ \rho(a)=\inf_{m\ge1}\frac{T(m,\lfloor am\rfloor)}m ,
+\]
+where $m$ runs over positive integers. Equivalently, take the infimum of
+$t/m$ over finite graphs of size $t$ with $2^m$ perfect matchings and genus at
+most $am$. Write $x_+=\max\{x,0\}$.
+
+\begin{theorem}[Uniform asymptotics]\label{growth}
+The function $\rho$ is positive, continuous, nonincreasing and convex,
+with $\rho(0)=1$ and $\rho(a)\sim1/\log a$ as $a\to\infty$.
+Put $b=\min\{n,g/n\}$ for $n\ge1$. As $n\to\infty$, uniformly in integers $g\ge0$,
+\begin{equation}\label{both}
+ T(n,g)\sim n\rho(b),\qquad
+ \Teq(n,g)\sim\max\left\{n\rho(b),\sqrt{(8g-s_n^2)_+}\right\}.
+\end{equation}
+For bounded $n\ge0$ and $g\to\infty$, $\Teq(n,g)\sim\sqrt{8g}$.
+\end{theorem}
+
+In particular if $g/n\to a<\infty$ and $n\to\infty$, both minima
+divided by $n$ tend to $\rho(a)$. If $g/n\to\infty$ and $n\to\infty$,
+one can replace $n\rho(b)$ in both formulas by $n/\log b$.
+At the transition $g/s_n^2\to c\in(0,\infty)$ this yields
+\begin{equation}\label{curve}
+ \frac{T(n,g)}{s_n}\longrightarrow1,\qquad
+ \frac{\Teq(n,g)}{s_n}\longrightarrow
+       \max\{1,\sqrt{(8c-1)_+}\}.
+\end{equation}
+Thus the two minima first separate to leading order above $c=1/4$.
+Theorem~\ref{growth} gives a variational description in the linear
+regime. We do not obtain a general finite formula or evaluate $\rho$
+at intermediate positive arguments.
+
+\paragraph{Why the edge count matters.}
+Section~\ref{edges} shows that a graph of size $t$ with $2^n$ perfect matchings
+has at most $(t^2+s_n^2)/2+O(t)$ edges, and its genus is at most a
+quarter of its edge count plus $o(t^2)$. This explains the square root
+in~\eqref{both}. To attain it, Section~\ref{tuning} distributes the
+exponent among dense blocks, then adds edges that can never be used by
+a perfect matching. Section~\ref{limits} combines the estimates and answers
+the growth question for the quotient $n/T$ under both conventions.
+
+\section{Counting matchings on a surface}\label{surface}
+We need two consequences of the surface dimer formula. The first is a bound
+in terms of the degrees. The second is that equality in that bound on the
+torus would require four different signed matrices to have orthogonal rows.
+
+\subsection{Embeddings and signs}
+Genus adds over connected components. Indeed, thicken each component to
+a separate ribbon neighbourhood and cap its boundary circles. These
+surfaces give cellular embeddings, meaning that the complementary regions
+are open discs. Their genera sum to at most the ambient genus. To see this,
+cut along all the circles and apply Euler characteristic. The ambient
+genus is the sum of the capped genera of \emph{all} pieces plus the cycle
+rank of the connected graph recording the gluings, one edge per circle.
+Conversely take connected sums of component surfaces away from the drawings.
+This also gives a cellular embedding at minimum genus for each connected graph.
+
+For a connected simple bipartite graph with $V\ge3$ vertices, face walks
+in a cellular embedding have even length at least four. A two-step walk
+bounding a face would reverse along one edge at both ends, forcing an
+isolated edge. Counting sides with multiplicity and applying Euler's
+formula gives $E\le 2V-4+4\gamma$ for $E$ edges. Summing and treating
+isolated vertices and single edges separately, we have
+\begin{equation}\label{euler}
+ E\le4t+4\gamma(G),\qquad E\le4t-4+4\gamma(G)\quad(t\ge2).
+\end{equation}
+For the second bound, either some component saves four or $E\le t$.
+
+\begin{lemma}[Surface estimate]\label{sign}
+For a connected graph of size $t$ with a perfect matching and genus $h$,
+there are $4^h$ signed biadjacency matrices $B_\chi$ with
+\[
+ P(G)^2\le\sum_\chi(\det B_\chi)^2.
+\]
+For any graph of size $t$, connected or otherwise, and degrees $d_i$ on
+either side,
+\begin{equation}\label{had}
+ P(G)\le 2^{\gamma(G)}\prod_{i=1}^t\sqrt{d_i}
+       \le 2^{\gamma(G)}(E/t)^{t/2}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Use a cellular embedding of the connected graph in $\Sigma$ of genus $h$,
+unit edge weights and a reference perfect matching $D_0$. Write
+$H=H_1(\Sigma;\F)$ and $H^*=H^1(\Sigma;\F)$, its dual.
+We recall precisely the part of Kasteleyn theory used here, following
+Cimasoni and Reshetikhin~\cite[Theorems 3.1, 3.2, 4.1 and 5.1,
+Proposition 4.2(i)]{cr}. There are $|H|=4^h$ classes of Kasteleyn
+orientations modulo vertex switches, indexed from a base orientation
+by $\chi\in H^*$. Reversals relative to the base form a cocycle
+$\eta_\chi$ representing $\chi$. In particular the change of signs
+around any cycle has product $(-1)^{\chi(\alpha)}$ for its class $\alpha$.
+
+Let $B_\chi$ record the edge signs, positive for edges oriented from rows to
+columns. The skew matrix with upper right block $B_\chi$ and lower left
+block $-B_\chi^{\mathsf T}$ has Pfaffian equal to $\det B_\chi$ up to sign.
+Let $Z_\alpha$ count perfect matchings $D$ with $[D\mathbin{\triangle}D_0]=\alpha$.
+The signed expansion~\cite[(5)]{cr} gives, for a fixed quadratic refinement
+$q$ of the mod-two intersection form and signs $\epsilon_\chi$,
+\[
+ \epsilon_\chi\det B_\chi
+   =\sum_{\alpha\in H}(-1)^{q(\alpha)+\chi(\alpha)} Z_\alpha.
+\]
+Only the independence of $q$ from $\chi$ matters here. Squaring, summing
+and using character orthogonality gives
+\[
+ \sum_{\chi\in H^*}(\det B_\chi)^2
+    = |H|\sum_{\alpha\in H}Z_\alpha^2
+    \ge \left(\sum_{\alpha\in H}Z_\alpha\right)^2=P(G)^2 .
+\]
+Hadamard's inequality bounds each squared determinant by $\prod_i d_i$,
+using rows or columns. This proves the first inequality of~\eqref{had}
+in the connected case. If $P(G)>0$ every component is balanced, so we
+can multiply the bounds and use additivity. The second inequality follows
+by the arithmetic--geometric mean inequality. The case $P(G)=0$ is immediate.
+\end{proof}
+
+For planar graphs of size $t\ge2$ we obtain $P(G)\le(4-4/t)^{t/2}<2^t$.
+At $t=1$ we have $P(G)\le1<2^t$ directly.
+
+For graphs with cycles the strict bound follows from Behmaram and
+Friedland~\cite[Theorem 6]{bf}. Their finite planar girth condition holds
+since cyclic components have face lengths at least four. Forests have at
+most one perfect matching by the alternating-cycle argument.
+
+\subsection{A strict bound on the torus}
+\begin{proposition}\label{strict}
+If $\gamma(G)\le1$ then $P(G)<2^{t+1}$.
+\end{proposition}
+\begin{proof}
+We may assume $P(G)>0$. By the planar bound and additivity it suffices to
+consider a connected graph of genus one. In this case $E\le4t$ and
+Lemma~\ref{sign} gives $P(G)\le 2^{t+1}$. Suppose equality holds.
+Every vertex must have degree four, and each of the four determinants
+must attain Hadamard's bound. Thus distinct rows are orthogonal for
+\emph{every} class. Euler's formula forces all faces to have length four.
+
+Take two opposite neighbours $u,v$ in the cyclic order at a column
+vertex $w$. For each common neighbour $z$ of these rows, let $Q_z$ be
+the path $u,z,v$ and set $h_z=[Q_z+Q_w]\in H$ with mod-two addition.
+Write $s_z=B_0(u,z)B_0(v,z)$. Multiplying the row inner product by the
+common sign $(-1)^{\eta_\chi(Q_w)}$ gives
+\[
+ 0=\sum_z s_z(-1)^{\chi(h_z)}
+ \quad(\chi\in H^*).
+\]
+Averaging leaves $\sum_{z:h_z=0}s_z=0$. Using the reference path is
+essential here since $Q_z$ by itself is open.
+
+In fact only $w$ contributes. Otherwise $u,w,v,z,u$ is a simple
+four-cycle trivial in mod-two homology. It separates, since a
+nonseparating curve admits a transverse closed curve crossing it once.
+On the torus one side must be a disc, as the two sides each have one
+boundary and their genera sum to one.
+
+Let the closed disc contain $I$ interior vertices, $E_D$ edges including
+the boundary and $F_D$ faces. Then
+\[
+ I+4-E_D+F_D=1,\qquad 4F_D=2E_D-4,\qquad 2E_D=4I+8.
+\]
+Interior vertices use $4I$ of the degree sum. Each boundary vertex
+already uses two, so no further edge can enter the disc from its
+boundary. By connectedness the disc is one face. Its two edges at $w$
+must be consecutive, contradicting the choice of $u,v$. The average
+is therefore $s_w=\pm1$, a contradiction.
+\end{proof}
+
+\subsection{Bounds at any genus}
+\begin{proposition}\label{finite}
+If $P(G)=2^n$ and $\gamma(G)\le g$, then
+\[
+ t!\ge2^n,\qquad t\ge n-\left(1+\frac{1}{2\ln2}\right)g,\qquad
+ n\le t f(4+4g/t)\le t\log(4+4g/t),
+\]
+where $f(k)=\log(k!)/k$ at integers $k\ge1$, interpolated linearly.
+\end{proposition}
+\begin{proof}
+A perfect matching specifies a permutation. Equations~\eqref{euler} and~\eqref{had} give
+\[
+ 2^n\le2^{t+g}(1+g/t)^{t/2}\le 2^{t+g}e^{g/2}.
+\]
+For the last estimate, Br\'egman's theorem~\cite{br} gives
+$n\le\sum_i f(d_i)$ as the row degrees are positive. The function $f$
+is increasing and concave. Indeed the slope at step $k$ equals
+$\sum_{i=1}^k a_i/(k(k+1)\ln2)$, where $a_i=i\ln(1+1/i)$, by
+telescoping. Since $a_i=\int_0^1 i/(i+x)\,dx\in[\ln2,1)$, we have
+$k a_{k+1}<2\sum_{i\le k}a_i$, so the slopes decrease.
+Apply Jensen's inequality,~\eqref{euler} and $f(x)\le\log x$,
+the latter by concavity of the logarithm between integers.
+\end{proof}
+
+For $g\ge2$ we have $4+4g\le6g<g^4$, so both minima exceed
+$n/(4\log g)$. This proves the suggested strict lower estimate in~\cite{mo}.
+No fixed $c>0$ gives the proposed upper bound $n/(c\log g)$ uniformly,
+even with both parameters growing. Take $g=\lfloor\sqrt n\rfloor$
+and apply Proposition~\ref{finite}. For any such $c$ the bound fails
+also at each fixed $g$ with $c\log g>1$ for all sufficiently large $n$.
+
+\section{Constructions in the plane and on the torus}\label{construct}
+A rotation system specifies cyclic orders of neighbours. Take oriented
+vertex discs with edge bands respecting these orders and cap the boundary
+walks. The resulting orientable embedding has face walks obtained by
+following each directed edge by the cyclic successor of its reverse.
+
+\begin{lemma}[Complete bipartite pieces]\label{rot}
+For $u,v\ge1$ the graph $K_{u,v}$ has genus at most $uv/4$.
+In particular $K_{4,4}$ embeds on the torus.
+\end{lemma}
+\begin{proof}
+Here is the even case of Ringel's construction~\cite{ringel}.
+Pad to even sizes $p,q$ by rounding each up if necessary. Label the
+parts modulo $p,q$, respectively. At vertex $i$ on either side take
+the cyclic order of increment $(-1)^i$ on the opposite side.
+From row $i$ to column $j$ the next two vertices are row
+$i'=i+(-1)^j$ and column $j'=j+(-1)^{i'}$. Both parities have
+flipped, so the next two steps undo the changes. There are $pq/2$
+faces of length four, also when a side has size two.
+Euler gives genus $(p-2)(q-2)/4\le uv/4$. Delete the extra vertices.
+\end{proof}
+
+\paragraph{Doubling.}
+Given a vertex $v$ of degree two with neighbours $a,b$, add a twin $v'$
+with the same neighbours and a new vertex $w$ adjacent just to $v,v'$.
+Draw the path $a,v',b$ close to $a,v,b$ on one side and draw $v,w,v'$
+in the disc between them. The original graph remains a subgraph, so
+minimum genus is unchanged. Every perfect matching covers $w$ by one of two
+edges, and deleting the matched pair leaves a copy of the old graph
+in either case. Thus the count doubles, the size increases by one and
+we can repeat at $w$ on the other side. Starting with an edge for $n=0$
+and a square for $n=1$ gives planar examples of size $n+1$ for every $n$.
+
+\paragraph{A toroidal graph with 32 perfect matchings.}
+Label both classes from 0 to 4. In the following rotation system each
+string lists the neighbours of the vertex at the top of its column.
+\[
+\begin{array}{c|ccccc}
+ &0&1&2&3&4\\ \hline
+ \text{rows}&1243&013&01342&0231&0321\\
+ \text{columns}&1423&01324&0432&02341&02
+\end{array}
+\]
+The graph is connected since row 2 reaches every column. The face walks,
+starting at a row and alternating between the two classes, are
+\[
+ 0113,\quad0241,\quad0324,\quad0422,\quad1043,\quad1130,\quad2032,\quad2140,\quad2331,\quad3342 .
+\]
+They exhaust the 40 directed edges. Capping gives Euler characteristic
+$10-20+10=0$, and~\eqref{euler} excludes planarity.
+Matching column 4 to row 0 leaves a square of order four with one
+forbidden cell $(1,2)$, hence $4!-3!=18$ choices. Matching it to row 2
+leaves two forbidden cells $(0,0),(1,2)$, giving $4!-2\cdot3!+2!=14$.
+Thus $P=32$. Doubling from column 4 gives size $n$ and genus exactly
+one for every $n\ge5$.
+
+\begin{proof}[Proof of Theorem~\ref{small}]
+In the plane $2^n<2^t$ and on the torus $2^n<2^{t+1}$ by
+Section~\ref{surface}. These inequalities and the constructions give
+the planar formula and both torus entries for $n\ge5$.
+For $1\le n\le3$ we have $n!<2^n$. At $n=4$ the graph $K_{4,4}$
+has 24 perfect matchings, deleting one edge leaves 18, and deleting two or more
+leaves at most $24-2\cdot6+2=14$ by inclusion--exclusion.
+Since $t\ge1$ also at $n=0$, the planar sizes are optimal without any
+genus constraint for $0\le n\le4$.
+
+For minimum genus one, a graph of size at most three is planar unless
+it is $K_{3,3}$, which has six perfect matchings. Indeed $K_{3,3}$ minus an
+edge is planar. Draw $K_{2,3}$ as three paths of length two and place
+the remaining degree-two vertex in the face between the required paths.
+For size four take $K_{3,3}$ and add a row adjacent to $a$ old columns
+and a column adjacent to $b$ old rows, with no edge between the new vertices.
+There are $2ab$ perfect matchings. The graph contains $K_{3,3}$, nonplanar
+by~\eqref{euler}, and lies in $K_{4,4}$, so has genus one.
+Use $(a,b)=(1,1),(1,2),(2,2)$ for $n=1,2,3$ and double at a new
+vertex of the last example for $n=4$.
+
+Finally if a graph has a unique perfect matching, we can put it on
+the diagonal with all other ones above it. Indeed direct $i\to j$ for each off-diagonal one.
+A directed cycle would give a second perfect matching, so order the indices
+topologically. At size four the full upper triangular matrix with
+diagonal gives a planar graph, since removing the two leaves leaves
+$K_{3,3}$ minus an edge. At size five it contains $K_{3,3}$ on the
+first three rows and last three columns, while removing the two
+leaves gives a subgraph of $K_{4,4}$. It therefore has genus one and
+its perfect matching is unique, proving $\Teq(0,1)=5$.
+\end{proof}
+
+\section{A dense matrix for every positive permanent}\label{dense}
+Let $\sg(N)=\min\{j\ge1:j!\ge N\}$. A zero-one matrix of positive order $t$
+and permanent $N\ge1$ has $t\ge\sg(N)$. Brualdi and Newman~\cite{bn}
+studied the minimum order and gave a binary construction. The problem
+of the range of permanents goes back to them and to Gordon, Motzkin
+and Welch~\cite{gmw}. For further constructions see Guterman and
+Taranin~\cite{gt}. Shitov's 2025 preprint~\cite[Theorems 3 and 7]{sh}
+gives the leading equivalent $\ln N/\ln\ln N$ for the minimum order as
+$N\to\infty$.
+
+The leading size alone gives little control over density. For instance,
+two disjoint copies of $K_{d,d}$ have $(d!)^2$ perfect matchings and asymptotically
+optimal size $2d$ by Stirling's formula, but only half the edges. We will
+need a matrix close to full. We prove both size and density estimates
+directly, including the binary construction used in the proof.
+
+\begin{theorem}[Dense realization]\label{block}
+For every integer $N\ge1$, set $s=\sg(N)$. There is a zero-one matrix of
+order $t$ with permanent $N$ and $E$ ones such that
+\[
+ s\le t\le s+22\log s,\qquad t^2-E\le41t\log s=O(s\log s).
+\]
+\end{theorem}
+
+We will place nearly all the ones in one rectangle. Deleting a column
+gives a list of possible permanents. The point of the rectangle is that
+the differences along the first half of this list reach one, with each
+preceding difference at most a polynomial factor larger. We can therefore
+correct an integer deficit using only polynomially many copies of these
+permanents. The copies are encoded in binary.
+
+\subsection{Deleting a column from the complement of a path}
+For even $m\ge4$ take rows $1,\ldots,m$ and columns $0,\ldots,m$.
+Row $j$ has ones everywhere except in columns $j-1,j$. The forbidden
+positions form a path alternating between columns and rows.
+Write $p_i$ for the permanent after deleting column $i$, and put $h=m/2$.
+We use just $p_0,\ldots,p_h$.
+
+Brualdi, Goldwasser and Michael~\cite[Lemma 6.1]{bgm} compare forbidden
+paths by moving one edge from one path to the other. For $i\ge1$ the
+change here amounts to two such moves, from lengths
+$(2m-2i-1,2i-1)$ to $(2m-2i-3,2i+1)$ in edges. We give a polynomial
+calculation that also treats the empty path at $i=0$.
+
+\begin{lemma}\label{gaps}
+For $0\le i<h$ put $q=m-2i-1$. Then
+\[
+ d_i:=p_{i+1}-p_i
+   =\sum_{k=0}^{q-1}(-1)^k\binom{2q-1-k}{k}(q-k)! .
+\]
+The gap is one for $q=1,3$ and satisfies $(q-2)!/2\le d_i\le q!$
+for $q\ge3$. Also $(m-2)!/2\le p_0\le m!$.
+\end{lemma}
+\begin{proof}
+The polynomial counting matchings of a path on $a$ vertices by number
+of edges chosen is
+\[
+ F_a(x)=\sum_{k=0}^{\lfloor a/2\rfloor}\binom{a-k}{k}x^k .
+\]
+Indeed the edge indices must be nonconsecutive. We have $F_0=F_1=1$
+and $F_a=F_{a-1}+xF_{a-2}$ for $a\ge2$ by considering the last edge.
+Let $L_m$ be linear with $L_m(x^k)=(-1)^k(m-k)!$ for $0\le k\le m$.
+Deleting column $i$ leaves forbidden paths on $2i$ and $2m-2i$ vertices.
+Only matchings can be forced into a permutation, so inclusion--exclusion
+gives $p_i=L_m(F_{2i}F_{2m-2i})$.
+
+For $b\ge a+4$ the recurrence gives
+\[
+ D(a,b):=F_{a+2}F_{b-2}-F_aF_b=F_{a+1}F_{b-2}-F_aF_{b-1}.
+\]
+Thus $D(0,b)=-xF_{b-3}$ and, by expanding $F_{a+1}$ and $F_{b-1}$,
+$D(a,b)=-xD(a-1,b-1)$ for $a\ge1$. Consequently
+\[
+ D(2i,2m-2i)=-x^{2i+1}F_{2q-1}.
+\]
+The minus sign cancels the sign from the odd shift in $L_m$, giving
+$d_i=L_q(F_{2q-1})$. This counts permutations avoiding a forbidden
+path on $2q-1$ vertices with one isolated vertex added to balance the
+sides. Direct substitution gives 1 for $q=1,3$.
+
+In both avoidance counts every row and column has at most two forbidden
+positions. In order $r\ge4$, fill the first $r-4$ rows greedily.
+With $j$ columns left there are at least $j-2$ choices. In the remaining
+square of order four both minimum degrees are at least two, so any three
+rows see every column and Hall's condition holds. Every prefix extends.
+This gives at least $\prod_{j=5}^r(j-2)=(r-2)!/2$ choices. The upper
+bounds count all permutations.
+\end{proof}
+
+\subsection{Reserving and exchanging copies}
+\begin{proof}[Proof of Theorem~\ref{block}]
+First suppose $N\ge6$. For a given even $m\ge4$ set
+\[
+ d_{-1}=p_0,\qquad
+ c_i=\left\lfloor\frac{d_{i-1}-1}{d_i}\right\rfloor\quad(0\le i<h),
+ \qquad B_m=\sum_{i=0}^{h-1} c_i p_i .
+\]
+Reserve $c_i$ copies of $p_i$ for step $i$ only. These cost $B_m$.
+For $q\ge3$, the preceding gap is at most $(q+2)!$ (also for $i=0$),
+so $c_i\le2(q+2)(q+1)q(q-1)\le2m^4$. At $q=1$ the preceding gap
+is one and $c_i=0$. Hence $B_m\le m^5m!$.
+At $m=4$ we have $(p_0,p_1,p_2)=(3,4,5)$ and $B_4=6$.
+For $m\ge6$ the step at $q=3$ follows a gap at $q=5$ of at least
+three, so $B_m\ge p_0$ in every case.
+
+Choose the largest even $m\ge4$ with $B_m\le N$. It exists since
+$B_m\ge(m-2)!/2$. By maximality,
+\[
+ (m-2)!/2\le N<B_{m+2}\le(m+2)^5(m+2)!\le(m+7)! .
+\]
+Thus $m-2\le s\le m+7$, comparing with $(m-3)!$ for $m\ge6$
+and checking $m=4$ separately. No monotonicity of $B_m$ is required.
+
+Add $\lfloor(N-B_m)/p_0\rfloor$ extra copies of $p_0$ to the reserves.
+The remaining deficit $R$ satisfies $0\le R<d_{-1}$. In order
+$i=0,\ldots,h-1$ exchange $\lfloor R/d_i\rfloor$ of the copies reserved
+at $i$ for as many copies of $p_{i+1}$. Since $R<d_{i-1}$ at entry,
+at most $c_i$ copies are needed. The new deficit is the remainder
+modulo $d_i$. It is zero at the end since $d_{h-1}=1$. We obtain
+\begin{equation}\label{weights}
+ N=\sum_{i=0}^h w_i p_i,\qquad
+ 0\le w_i\le N/p_0<2(m+2)^9
+\end{equation}
+with integral weights, by the factorial bounds above and $p_i\ge p_0$.
+
+\paragraph{Encoding the weights.}
+We use the binary array of Brualdi and Newman~\cite[proof of Theorem 2.1,
+(2.1)--(2.2)]{bn} in the simultaneous row form of Shitov
+\cite[Definition 17 and Theorem 18]{sh}. Specifically, the following
+is that construction with $m+1$ old columns and $L+1$ new rows,
+where $L$ is the bit length of the largest weight.
+
+Add columns $z_1,\ldots,z_L$ with zeros in the old rows. Add rows
+$u_0,\ldots,u_L$, joining $u_a$ to $z_b$ exactly when $a\le b$.
+Join $u_a$ for $1\le a\le L$ to old column $i\le h$ exactly when
+the bit of value $2^{a-1}$ in $w_i$ is set. Add no other ones.
+Exactly one new row must use an old column. For that choice $u_a i$
+there are $p_i$ completions on the old rows. Fill the new columns
+in increasing order. Column $z_b$ has $b+1$ eligible rows, of which
+$b-1$ have been used and one more is unavailable precisely if $b\ge a$.
+There are two choices for each $b<a$ and one thereafter. Thus the
+contribution is $2^{a-1}p_i$, giving~\eqref{weights} upon summing.
+
+Now $L<2+9\log(m+2)$ and $t=m+1+L$. The old rectangle alone
+contains $m(m-1)$ ones, leaving at most $(2L+3)t$ missing entries.
+Since $s\ge3$ and $m+2\le s+4\le s^2$, we have
+$t-s<5+18\log s\le22\log s$ and
+$2L+3<7+36\log s\le41\log s$. The lower bound follows from $N\le t!$.
+
+For $N=1$ take a single edge. For $2\le N\le5$ use the same binary
+array with no old rows, one old column and $w_0=N$. The empty permanent
+is one, and $t\le4$ gives both stated estimates.
+\end{proof}
+
+\begin{example}\label{example}
+For $N=4096$ take $m=6$. The minors are $96,115,116,117$.
+The reserves $(5,18,0)$ cost $2550$. Adding sixteen copies of $96$
+leaves a deficit of ten. Ten exchanges of $115$ for $116$ give
+\[
+ 21\cdot96+8\cdot115+10\cdot116=4096 .
+\]
+Here $L=5$. The matrix in Figure~1 has order twelve and 56 ones.
+\end{example}
+
+\fig{1}{
+\begin{tikzpicture}[x=4.05mm,y=-4.05mm,font=\small]
+\fill[sea] (0,0) rectangle (7,6);
+\fill[warm] (0,6) rectangle (7,12);
+\fill[paper] (7,6) rectangle (12,12);
+\foreach \i in {0,...,6} \node[above] at (\i+.5,0) {\scriptsize$\i$};
+\foreach \i in {1,...,5} \node[above] at (\i+6.5,0) {\scriptsize$z_{\i}$};
+\foreach \a in {0,...,5}{
+  \node[left] at (0,\a+6.5) {\scriptsize$u_{\a}$};
+  \foreach \i in {0,...,6}{
+    \ifnum\i=\a\else\ifnum\i=\numexpr\a+1\relax\else
+       \fill[jade] (\i+.5,\a+.5) circle (1.45pt);
+    \fi\fi}
+  \foreach \b in {1,...,5}{
+     \ifnum\a>\b\else\fill[ink] (\b+6.5,\a+6.5) circle (1.45pt);\fi}}
+\foreach \i/\a in {0/1,2/2,0/3,1/4,2/4,0/5}
+  \fill[clay] (\i+.5,\a+6.5) circle (1.65pt);
+\draw[thinrule] (0,0) rectangle (12,12) (7,0)--(7,12) (0,6)--(12,6);
+\draw[jade] (7,3)--(13,3) node[right,align=left] {Path complement\\$6\times7$};
+\draw[clay] (3.5,8)--(5,8)--(5,13)--(13,13)
+   node[right,align=left] {Bits of $21,8,10$};
+\draw[ink] (12,9)--(13,9) node[right,align=left] {Binary array\\$6\times5$};
+\end{tikzpicture}
+}{Dots denote ones. Each perfect matching uses exactly one of the six
+entries at lower left. Reading down the first column of that block gives
+$1+4+16=21$ from rows $u_1,u_3,u_5$.}
+
+\begin{corollary}\label{missing}
+If $M(d)$ is the least positive permanent missing at order $d$, then
+$\log M(d)\ge\log(d!)-O((\log d)^2)$ as $d\to\infty$.
+\end{corollary}
+\begin{proof}
+Set $r=\lfloor d-22\log d\rfloor$ for large $d$. Every positive
+$N\le r!$ is realized in order at most $d$ by Theorem~\ref{block}.
+Pad to $d$ by isolated matching edges. Now $M(d)>r!$ and
+$\log(d!/r!)\le(d-r)\log d$.
+\end{proof}
+
+\section{How many edges can a prescribed count support?}\label{edges}
+For a lower bound on $\Teq$ we need to bound the genus \emph{above} at a
+given size. We do this in two steps. First we bound the number of ones,
+including ones that occur in no perfect matching. Then we give an embedding in
+terms of that number.
+
+\subsection{A finite threshold from Ostrand's inequality}
+\begin{lemma}[Ostrand~\cite{hwang,ost}]\label{ostrand}
+If a zero-one matrix of order $t$ has positive permanent $P$ and sorted
+row sums $d_1\le\cdots\le d_t$, then
+\[
+ P\ge F(d):=\prod_{i=1}^t\bigl(1+(d_i-i)_+\bigr),\qquad x_+=\max\{x,0\}.
+\]
+\end{lemma}
+\begin{proof}
+We include the square case of Hwang's proof~\cite[pp.~514--515]{hwang}
+to account for entries outside all perfect matchings. Induct on $t$,
+starting with $t=1$. If every nonempty proper set of rows has more
+neighbours than rows, every choice in a row of minimum degree extends
+by Hall's theorem. After deleting that row and the chosen column, the
+$i$th smallest row sum is at least $d_{i+1}-1$. By induction each
+of the $d_1$ choices contributes at least the tail product in $F(d)$.
+
+Otherwise some $k$ rows with $0<k<t$ have just $k$ neighbours. They
+must use all these columns. The permanent factors over this square and
+the complementary square, both of positive permanent. Fill every entry
+from the other rows to the $k$ columns. This preserves $P$ and can only
+increase each sorted row sum. The new list consists of the degrees in
+the first square, all at most $k$, followed by those in the second
+increased by $k$, all greater than $k$. The shift cancels the index
+shift in $F$, so its new value is the product of the two smaller bounds.
+Induction finishes the proof.
+\end{proof}
+
+\begin{proposition}[Minimum positive permanent at fixed edge count]\label{threshold}
+Fix $t\le E\le t^2$. Write
+\[
+ D=\left(E-\frac{t(t+1)}2\right)_+=\binom{u}{2}+v,\qquad
+ 1\le u\le t,\quad 0\le v<u .
+\]
+Among zero-one matrices of order $t$ with $E$ ones and positive permanent,
+the least permanent is $u!(v+1)$.
+\end{proposition}
+\begin{proof}
+Put $e_i=(d_i-i)_+$. Their sum $S$ is at least $D$, and
+$e_{i+1}\ge e_i-1$ with $e_t=0$. Hence if the maximum height is $h$,
+the positive heights include $1,\ldots,h$.
+
+Write $S=\binom{a}{2}+b$ with $0\le b<a$. We claim that
+$\prod_i(1+e_i)\ge a!(b+1)$. For $S=0$ this is immediate. Otherwise
+keep one copy of each height $1,\ldots,h$. Then $h\le a-1$.
+If $h<a-1$ the remaining copies carry at least $h+1$ units in total.
+Starting with the largest of these extra copies, increase it to $h+1$
+by taking units from the others. Such transfers do not increase the
+product, since for recipient $x$ and donor $y$ with $x\ge y\ge1$,
+\[
+ (x+2)y\le(x+1)(y+1).
+\]
+Keep the newly formed height and repeat until the maximum is $a-1$.
+Consolidate the remaining $b$ units into a single extra height if $b>0$
+by the same rule. This proves the claim. The value $a!(b+1)$ increases
+with $S$, including the step from $b=a-1$ to the next factorial.
+Lemma~\ref{ostrand} now gives the lower bound at $D$.
+
+For $E\le t(t+1)/2$ use the diagonal and any $E-t$ ones above it.
+Otherwise start with the full upper triangle including the diagonal.
+Complete its first $u\times u$ square, adding $\binom{u}{2}$ ones.
+If $v>0$ then $u<t$, and we add $v$ ones in row $u+1$ under this
+square. Later singleton rows are forced from the bottom. When $v>0$,
+row $u+1$ has $v+1$ choices, each leaving $u!$ completions. When
+$v=0$ the first square alone gives $u!$ choices. This proves sharpness.
+\end{proof}
+
+For $E\ge t(t+1)/2$ the examples have nested row neighbourhoods,
+sufficient for equality in Ostrand's bound~\cite[p.~2]{ost}. See also
+the bipartite comparison in Hartke, Stolee, West and Yancey~\cite{hswy}.
+For an integer $1\le P_*\le t!$ let $k=\max\{j\ge1:j!\le P_*\}$.
+Inverting the threshold gives the sharp maximum of $E$ under
+$1\le P\le P_*$,
+\begin{equation}\label{cap}
+ E_{\max}=\frac{t(t+1)}2+\binom{k}{2}+\lfloor P_*/k!\rfloor-1 .
+\end{equation}
+Indeed $u\le k$ and at $u=k$ the largest remainder is
+$\lfloor P_*/k!\rfloor-1<k$, equal to zero if $k=t$.
+Sharpness here is for a \emph{budget} on $P$. The attaining matrix may
+have fewer than $P_*$ perfect matchings. We use only the inequality for exact counts.
+
+\subsection{From edges to handles}
+\begin{lemma}\label{embed}
+Uniformly over bipartite graphs of size $t$ with $E$ edges, as $t\to\infty$,
+\[
+ E/4-t\le\gamma(G)\le E/4+O(t^2/\log t).
+\]
+\end{lemma}
+\begin{proof}
+The first inequality is~\eqref{euler}. For the second we specialize
+the biclique partition argument of Csirmaz, Ligeti and Tardos
+\cite[Section 3, Lemma 1]{clt} for the Erd\H{o}s--Pyber theorem.
+Group rows into sets of at most $a=\lfloor(\log t)/2\rfloor$ rows,
+where $t\ge4$. For each group $R$ classify columns by their exact
+neighbourhood $S$ in $R$. Each nonempty $S$ and its column class
+give a complete bipartite piece if that class occurs. The pieces
+partition the edges, with at most
+\[
+ \lceil t/a\rceil(t+a2^a)=O(t^2/\log t)
+\]
+vertex copies in total. Indeed each group uses at most $t$ column
+copies and at most $a$ row copies per class.
+
+Embed all pieces separately by Lemma~\ref{rot} and join their surfaces
+away from the drawings. This costs at most $E/4$ in genus. To identify
+two copies of the same vertex, draw an auxiliary edge through a new
+handle between small free sectors at the vertices, then contract the
+edge in a disc neighbourhood. At most one handle per copy suffices.
+Restore isolated vertices for free.
+\end{proof}
+
+For the more general dense graph genus estimate see Jing and Mohar
+\cite[Theorem 1.6 and Corollary 1.7]{jm}. The explicit error here will
+allow us to keep the factorial scale. For the rest of the paper write
+$s_n=\sg(2^n)$. Applying~\eqref{cap} with $P_*=2^n$ gives $k\le s_n\le t$
+and $2E\le t^2+s_n^2+2t$. Thus for $P(G)=2^n$ we have
+\begin{equation}\label{genusbound}
+ 8\gamma(G)\le t^2+s_n^2+O(t^2/\log t).
+\end{equation}
+The constant is absolute. In particular if $\gamma(G)=g$ then
+$(8g-s_n^2)_+\le (1+O(1/\log t))t^2$, even near cancellation.
+
+\section{Prescribing the minimum genus}\label{tuning}
+We first turn a genus budget into a prescribed minimum genus by padding
+one matrix. When $g$ is comparable to $s_n^2$ this can waste a constant
+fraction of the vertices. We then vary the diagonal blocks before padding.
+
+\subsection{Inserting edges without changing the count}
+Start with a block diagonal sum of square matrices of total order $R$,
+with block orders $b_i$ and $H=\sum_i b_i^2$. Suppose the product of the
+permanents is $2^n$. Pad to order $t\ge R$ by $p=t-R$ singleton blocks
+$[1]$. Insert all entries strictly above the block diagonal, one by one.
+At every stage the last row block must use all columns of its own block,
+then the preceding one must do likewise, and so on. The permanent stays
+$2^n$. The number of positions we can fill is exactly
+\begin{equation}\label{fill}
+ \sum_{i<j} b'_i b'_j=\tfrac12(t^2-H-p),
+\end{equation}
+where $b'_i$ include the singletons. Minimum genus cannot decrease and
+rises by at most one per edge, since a single handle between small discs
+near the endpoints suffices to route it. Hence every intermediate integer
+genus occurs. This is an existence argument and requires no procedure for
+computing minimum genus.
+
+\begin{proposition}\label{pad}
+For all $n,g\ge0$, writing $T=T(n,g)$, we have
+\[
+ \max\{T,2\sqrt g\}\le\Teq(n,g)\le
+ \left\lceil\sqrt{8g+T^2}\right\rceil+7 .
+\]
+In particular $\Teq(n,g)-T\le4g/T+8$.
+\end{proposition}
+\begin{proof}
+The lower bounds follow by inclusion and Lemma~\ref{rot}.
+Start with one block of order $T$ realizing the budget minimum, which
+exists by the planar construction. Take $t$ equal to the displayed upper
+bound. The initial genus is at most $g$. The original blocks and padding
+contain at least $t$ matching entries. After filling we have at least
+\[
+ t+(t^2-T^2-p)/2\ge (t^2+t-T^2)/2\ge4g+4t
+\]
+edges, using $t(t-7)\ge 8g+T^2$. By~\eqref{euler} the final genus
+is at least $g$. Interpolate, then rationalize the square root to obtain
+the difference estimate.
+\end{proof}
+
+Another finite bound is $\Teq(n,g)\le n+1+6g$. Attach a leaf to every
+vertex of $K_{3,3}$. Its genus is one by Lemma~\ref{rot} and
+nonplanarity, and the six leaf edges force a unique perfect matching.
+Take $g$ copies together with the planar construction.
+
+\subsection{Choosing the diagonal blocks}
+For $a\ge1$ fix a matrix from Theorem~\ref{block} with permanent $2^a$
+and order $\beta(a)$. For splits of the exponent we omit zero parts, writing
+$\beta(0)=0$. By minimality of $s_a$ and Stirling's formula,
+\begin{equation}\label{stirling}
+ a=s_a\log s_a+O(s_a),\qquad
+ \beta(a)=s_a+O(\log s_a)\sim s_a\sim a/\log a\quad(a\to\infty).
+\end{equation}
+In particular $\log s_a\sim\log a$. The construction below uses
+$2^{a_1+\cdots+a_k}=\prod_i2^{a_i}$, so we state it for powers.
+
+\begin{theorem}[Interpolation]\label{tune}
+There is an absolute constant $A>0$ with the following property.
+For all sufficiently large integers $n$ and integers $2\le k\le\lceil\log n\rceil$,
+put $s=s_n$. There are integers $M,H_0$ satisfying, uniformly in $k$,
+\[
+ s\le M=s+O\left(\frac{s\log k}{\log n}\right),
+ \qquad H_0=(1+o(1))s^2/k .
+\]
+For every integer $u\ge M$, at size $t=u+\lceil A\log n\rceil$ each
+integer
+\begin{equation}\label{interval}
+ H_0+t\le W\le (u^2+s^2)/2
+\end{equation}
+occurs as the number of edges of a graph with $2^n$ perfect matchings.
+If $4\mid W$, there also exists a graph of this size with $2^n$ perfect
+matchings and minimum genus $W/4$, possibly with a different edge count.
+\end{theorem}
+
+\begin{proof}
+Begin with $k$ exponents $a_i$ summing to $n$ and differing by at most
+one. Repeatedly move one unit of exponent from a positive part other than
+the first to the first, until the first is $n$. At every stage put
+\[
+ R=\sum_i \beta(a_i),\qquad H=\sum_i \beta(a_i)^2 .
+\]
+Let $M$ be the maximum $R$ over the stages and $H_0$ the initial $H$.
+The sum of squares is useful twice. It bounds four times the starting
+genus from above, and the near completeness of the blocks makes it close
+to the number of their edges.
+
+\paragraph{Cost of splitting.}
+Put $r_i=s_{a_i}$ when $a_i>0$ and $r_i=0$ otherwise, and $r=\sum_i r_i$.
+Then $r!\ge\prod_i r_i!\ge2^n$, so $R\ge r\ge s$. By minimality,
+$r_i!\le s\,2^{a_i}$ also for zero parts. Bounding a multinomial
+coefficient by $k^r$ gives
+\[
+ s^{r-s}\le\frac{r!}{s!}\le k^r\frac{\prod_i r_i!}{s!}\le k^r s^k,
+ \qquad
+ (r-s)(\log s-\log k)\le s\log k+k\log s .
+\]
+Since $\log k=o(\log s)$ and $k\log n=o(s/\log n)$, the additional
+$O(k\log n)$ vertices per side from Theorem~\ref{block} still give the
+claimed bound for $M$. Initially $a_i=n/k+O(1)$ and
+$\log(n/k)\sim\log n$ uniformly. Thus~\eqref{stirling} gives
+$\beta(a_i)\sim s/k$ uniformly, proving the estimate for $H_0$.
+
+\paragraph{Stopping before a crossing.}
+Each transfer changes $H$ by at most $O(s\log n)$. Indeed for positive
+exponents the factorial threshold changes by at most one per unit,
+since $(s_a+1)!\ge2^{a+1}$. The change from an omitted part to
+$r_i=2$ costs two. Each affected order therefore changes by $O(\log n)$,
+and all orders are $O(s)$.
+
+Initially $H_0\le W-t$. Stop just before the first stage at which
+$H>W-t$, taking the last stage if there is no crossing. In the first
+case the predecessor exists and the jump is bounded. In the second
+case $H=\beta(n)^2\ge s^2$. In either case
+\begin{equation}\label{stop}
+ \min\{W,s^2\}-t-O(s\log n)\le H\le W-t .
+\end{equation}
+This argument allows decreases as well as increases of $H$.
+
+\paragraph{Filling and padding.}
+Take the diagonal sum at the chosen stage and pad by $p=t-R$ singletons.
+Let $D$ count the missing entries inside the original diagonal squares.
+By Theorem~\ref{block}, $D=O(R\log s)=O(s\log n)$.
+Initially there are $H-D+p\le W$ edges, and genus is at most
+$H/4\le W/4$ by Lemma~\ref{rot} and additivity. After filling, the
+number of edges is, by~\eqref{fill} and~\eqref{stop},
+\[
+ E_1=\tfrac12(t^2+H+p)-D
+ \ \ge\ \tfrac12(t^2+\min\{W,s^2\})-t/2-O(s\log n).
+\]
+Since $u\ge s$ and $2W\le u^2+s^2$, we have
+$u^2+\min\{W,s^2\}\ge2W$. Also $t^2-u^2\ge At\log n$.
+All error constants above are independent of $u,W,A$. Choosing $A$
+sufficiently large gives $E_1\ge W+4t$ since $t\ge s$.
+We pass through edge count $W$, and the final genus is at least $W/4$
+by~\eqref{euler}. When $4\mid W$ we therefore pass through genus $W/4$
+as well.
+\end{proof}
+
+\begin{corollary}\label{transition}
+At a common size $t\sim s_n$ there is an interval of attainable integer
+edge counts for $2^n$ perfect matchings with endpoints $o(t^2)$ and
+$(1-o(1))t^2$. For any fixed $c>0$, uniformly for integers $g\ge c s_n^2$
+as $n\to\infty$,
+\begin{equation}\label{high}
+ \Teq(n,g)\le\max\{s_n,\sqrt{(8g-s_n^2)_+}\}+O_c(s_n/\log n).
+\end{equation}
+\end{corollary}
+\begin{proof}
+Take $k=\lceil\log n\rceil$ and $u=M$ in~\eqref{interval}, rounding
+the upper endpoint down. Then $t\sim s_n$, $H_0+t=o(t^2)$ and
+$(M^2+s_n^2)/2\sim t^2$.
+
+For genus, choose a fixed $k\ge2$ with $1/k<4c$. Set $W=4g$ and
+\[
+ u=\max\{M,\lceil\sqrt{(8g-s_n^2)_+}\rceil\}.
+\]
+The upper endpoint in~\eqref{interval} is at least $W$.
+We have $H_0/(4g)\le(1+o(1))/(4ck)$, bounded away from one on the
+lower side, and $t=O_c(\sqrt g)=o(g)$ uniformly. Thus $H_0+t\le W$.
+Theorem~\ref{tune} applies, with $M-s_n=O_c(s_n/\log n)$ and
+$\log n=o(s_n/\log n)$.
+\end{proof}
+
+\section{Growth for all budgets}\label{limits}
+We prove Theorem~\ref{growth}. Throughout this section $n\ge1$ unless
+stated otherwise. Set $x=g/n$ and $b=\min\{n,x\}$.
+
+\subsection{The embedding budget}
+Write $L=n/T(n,g)$. By Proposition~\ref{finite},
+\[
+ L\le\log T(n,g),\qquad L\le 2+\log(1+xL).
+\]
+When $L\ge1$ we have $T(n,g)\le n$, and
+$L\le2+\log(1+x)+\log L$. For $L\ge4$ use $\log L\le L/2$.
+Combining with the factorial bound if $b=n$ gives, in all cases,
+\begin{equation}\label{crude}
+ L\le4+2\log(1+b).
+\end{equation}
+As $b\to\infty$ we get $L\le\log b+O(\log\log b)$, directly if $b=n$
+and by substitution in the preceding inequality for $L$ if $b=x$.
+
+For the upper bound, suppose $b\to\infty$ and put
+$B=\lfloor b\rfloor$. Split $n$ into $\ell=\lceil n/B\rceil$ integers
+$a_i$ as evenly as possible. Since $n/B\le\ell\le2n/B$,
+\[
+ B/2-1\le a_i\le B,\qquad \log a_i=\log b+O(1).
+\]
+Use the matrices of~\eqref{stirling} as separate blocks. Their permanents
+multiply to $2^n$. Uniformly over these exponents
+$\beta(a_i)=(1+o(1))a_i/\log b$, since the least exponent tends to infinity.
+The relative errors average with weights $a_i/n$, so the total order is
+$(1+o(1))n/\log b$ even when the number of blocks is unbounded.
+Eventually $\beta(a_i)\le a_i$ throughout. Lemma~\ref{rot} bounds the genus
+of the union by $\sum_i a_i^2/4\le Bn/4\le g$. We have proved
+\begin{equation}\label{large}
+ T(n,g)\sim n/\log b\qquad(b\to\infty).
+\end{equation}
+Here and below $b\to\infty$ requires both $n\to\infty$ and $g/n\to\infty$.
+
+\subsection{The variational limit}
+The definition makes $\rho$ nonincreasing. The planar construction
+and~\eqref{crude} give
+\[
+ \frac{1}{4+2\log(1+a)}\le \rho(a)\le1 .
+\]
+Theorem~\ref{small} gives $\rho(0)=1$. Proposition~\ref{finite} gives
+$\rho(a)\ge1-(1+1/(2\ln2))a$, proving continuity at zero.
+
+For $0\le a_1<a_2$, choose finite examples of exponents $m_i\ge1$
+and sizes $t_i$ with genus at most $a_i m_i$. For a desired weight
+$\lambda\in[0,1]$ on the second example, take disjoint unions with
+exponent fractions $1-\lambda_j,\lambda_j$, where
+$\lambda_j=\lfloor j\lambda\rfloor/j$. These are exact fractions,
+using $(j-\lfloor j\lambda\rfloor)m_2$ copies of the first and
+$\lfloor j\lambda\rfloor m_1$ of the second. The genus per unit
+exponent is at most $(1-\lambda)a_1+\lambda a_2$ and the size per
+unit tends to $(1-\lambda)t_1/m_1+\lambda t_2/m_2$. Taking infima
+proves convexity. A finite convex function is continuous in the interior.
+
+Suppose $n\to\infty$ and $g/n\to a<\infty$. The lower bound
+$T(n,g)/n\ge\rho(g/n)$ gives the required lower limit. For $a>0$
+fix $0\le a'<a$ and any finite example of exponent $m$, size $t$ and
+genus at most $a'm$. Repeat it $\lfloor n/m\rfloor$ times and fill
+the remainder with a planar graph, omitting a zero remainder.
+The genus is at most $a'n\le g$ eventually, and the size is at most
+$nt/m+O(m)$. Take the upper limit first, then the infimum and let
+$a'\uparrow a$. For $a=0$ the planar upper bound suffices.
+By~\eqref{crude} and Proposition~\ref{pad} we have
+$\Teq(n,g)-T(n,g)=O(1)$ along this sequence. We conclude that
+\begin{equation}\label{linear}
+ T(n,g)/n\longrightarrow\rho(a),\qquad
+ \Teq(n,g)/n\longrightarrow\rho(a).
+\end{equation}
+
+To see that $\rho(a)\sim1/\log a$, take any real sequence
+$a_j\to\infty$. For each $j$, by~\eqref{linear} at the fixed value
+$a_j$, choose an integer $n_j>a_j+1$ sufficiently large that
+$T(n_j,\lfloor a_j n_j\rfloor)/n_j$ is within relative error $1/j$
+of $\rho(a_j)$. The corresponding $b_j=a_j+O(1/n_j)$ tends to
+infinity, so~\eqref{large} applies and proves the assertion.
+
+\subsection{Exact genus and the transition}
+Consider first $b\to\infty$ and put
+\[
+ s=s_n,\qquad r=n/\log b,\qquad
+ U=\max\{r,\sqrt{(8g-s^2)_+}\}.
+\]
+For $t=\Teq(n,g)$ we have $t\ge T(n,g)\sim r$ and $t\ge s\to\infty$.
+Equation~\eqref{genusbound} gives
+$\sqrt{(8g-s^2)_+}\le(1+O(1/\log t))t$. Thus $t\ge(1-o(1))U$.
+
+If $g/s^2\to0$, then $\sqrt{8g}=o(s)$ and $T(n,g)\ge s$.
+Thus $U=r$ eventually and Proposition~\ref{pad} gives $t\sim T(n,g)\sim r$.
+If instead $g\ge c s^2$ for some fixed $c>0$, then
+\[
+ \min\{n,c s^2/n\}\le b\le n,\qquad \log b\sim\log n,\qquad r\sim s
+\]
+by~\eqref{stirling}. Corollary~\ref{transition} gives
+$t\le\max\{s,\sqrt{(8g-s^2)_+}\}+o(s)\le(1+o(1))U$.
+This includes $4g\sim s^2$ and arbitrarily large $g/s^2$.
+For any sequence with $b\to\infty$, every subsequence has a further
+subsequence with $g/s^2$ converging in $[0,\infty]$. Limit zero gives
+the first case and any other limit gives the second. Thus $t/U\to1$
+without any convergence hypothesis on $g/s^2$.
+
+Now let $n\to\infty$ with arbitrary $g$. If either ratio asserted
+in~\eqref{both} stayed away from one along a subsequence, pass further
+so $g/n$ tends to a limit in $[0,\infty]$. At a finite limit $a$,
+$b\to a$, $\sqrt{8g}=o(n)$ and~\eqref{linear} applies by continuity
+and positivity of $\rho$. At infinity, $n\rho(b)\sim r$ and the
+preceding comparison and~\eqref{large} apply. Both alternatives
+contradict the assumed deviation. This proves uniformity.
+In particular~\eqref{curve} follows on dividing by $s$ when
+$g/s^2\to c>0$ is finite, since then $r\sim s$.
+
+\fig{2}{
+\begin{tikzpicture}[x=8.6cm,y=1.28cm,font=\small]
+\draw[thinrule] (0,2)--(1,2);
+\draw[thinrule,dashed] (.25,0)--(.25,1);
+\draw[muted,->] (0,0)--(1.08,0) node[right] {$c$};
+\draw[muted,->] (0,0)--(0,2.95) node[above right] {limiting size divided by $s_n$};
+\foreach \x/\lab in {0/0,.25/{1/4},.5/{1/2},.75/{3/4},1/1}
+  \draw[muted] (\x,0)--++(0,-.06) node[below] {$\lab$};
+\foreach \y in {1,2} \draw[muted] (0,\y)--++(-.01,0) node[left] {$\y$};
+\draw[jade,very thick] (0,1)--(.25,1) plot[domain=.25:1,samples=90] (\x,{sqrt(8*\x-1)});
+\draw[clay,thick,dashed] (0,1)--(1,1);
+\fill[jade] (.25,1) circle (1.7pt);
+\node[clay,right] at (1,1) {$T$};
+\node[jade,right] at (1,2.646) {$\Teq$};
+\node[jade,above left] at (.7,2.14) {$\sqrt{8c-1}$};
+\end{tikzpicture}
+}{The limits in~\eqref{curve} for $g/s_n^2\to c>0$. The horizontal
+segment up to $1/4$ is shared. At $c=0$ the scale of $g/n$ still matters.}
+
+Finally, for bounded $n$ including $n=0$, $T(n,g)\le n+1$. For each
+fixed $n$ it eventually equals the unrestricted minimum, by
+Lemma~\ref{rot}. As $g\to\infty$, Proposition~\ref{pad} forces
+$t=\Teq(n,g)\to\infty$ and gives $t\le\sqrt{8g}+O(1)$.
+Since $s_n$ is bounded,~\eqref{genusbound} gives the matching lower
+estimate. This completes the proof of Theorem~\ref{growth}.
+
+\subsection{The quotient in the question}
+With absolute comparison constants for all $n\ge1$, $g\ge0$, let
+$D=1+\log(1+\min\{n,g/n\})$. Then
+\[
+ T(n,g)\asymp n/D,\qquad
+ \Teq(n,g)\asymp\max\{n/D,\sqrt g\}.
+\]
+Indeed for $b$ above a fixed sufficiently large threshold
+use~\eqref{large}. For bounded $b$ use~\eqref{crude} and $T(n,g)\le n+1$.
+Proposition~\ref{pad} gives the second estimate from the first.
+Thus the factor $c(n,g)=n/T(n,g)$ asked for in~\cite{mo} has order
+$D$ for a genus budget. For prescribed minimum genus the factor has
+order $\min\{D,n/\sqrt g\}$, interpreting the second term as infinity
+at $g=0$. For $n=0$ the quotient formulation gives no positive
+denominator. Directly, $T(0,g)=1$ and $\Teq(0,g)\asymp1+\sqrt g$.
+
+\clearpage
+\section{What is verified}
+\small
+All results have written proofs. The surface estimate uses Cimasoni and
+Reshetikhin's signed expansion, and Proposition~\ref{finite} uses Br\'egman's
+bound. Section~\ref{dense} proves the required case
+of Shitov's construction. No proof relies on the Python tests.
+
+\texttt{surfaces.py} checks the printed rotations and faces, the count $18+14$
+and doubling through size 16. \texttt{dense.py} tests even $m$ through 64,
+recounts 10\,102 permanents including $1\le N\le10\,000$ and tests edge
+insertions at $n=9$. \texttt{threshold.py} tests Proposition~\ref{threshold}
+on all matrices through order four, examples through ten and the even rotations of
+Lemma~\ref{rot} through $16\times16$.
+These tests do not determine minimum genus. We compared the statement on
+Left to Solve and the intermediate planar bound in its proof. We did not replay that proof.
+
+\bd{Lean 4.37.1.} For Theorem~\ref{block}, \texttt{BinaryMatrix.dense\_matrix}
+proves $s\le t\le s+18b$ and $t^2-E\le39bt$ with $b=\lfloor\log s\rfloor$
+by a different block choice. Comparison with real logarithms and the
+asymptotics are written arguments. Lean also verifies the seed count and
+dart partition, bipartite doubling and the resulting sizes and counts
+in Section~\ref{construct}. Embeddings, genus and optimality have written proofs only.
+
+\provenance{AI systems developed and checked the arguments, text, Lean proofs and
+programs under Sinity's direction. Earlier drafts received separate AI
+reviews. There has been no independent human review and we make no
+priority claim. Text CC BY 4.0, programs Apache 2.0.}
+
+\begin{thebibliography}{99}\setlength{\itemsep}{1pt}
+\bibitem{bf} A.~Behmaram and S.~Friedland,
+\href{https://doi.org/10.37236/2845}{Upper bounds for perfect matchings in Pfaffian and planar graphs},
+Electron.\ J.\ Combin.\ 20(1) (2013), P64. See Theorem 6 and (3.5), or Theorem 3.5 in
+\href{https://arxiv.org/abs/1210.6925v2}{the preprint}.
+\bibitem{br} L.~M.~Br\'egman, Some properties of nonnegative matrices and their permanents,
+Soviet Math.\ Dokl.\ 14 (1973), 945--949.
+\bibitem{bgm} R.~A.~Brualdi, J.~L.~Goldwasser and T.~S.~Michael,
+\href{https://doi.org/10.1016/0097-3165(88)90019-2}{Maximum permanents of matrices of zeros and ones},
+J.\ Combin.\ Theory Ser.\ A 47 (1988), 207--245.
+\bibitem{bn} R.~A.~Brualdi and M.~Newman,
+\href{https://doi.org/10.6028/jres.069b.018}{Some theorems on the permanent},
+J.\ Res.\ Nat.\ Bur.\ Standards Sect.\ B 69B (1965), 159--163.
+\bibitem{cr} D.~Cimasoni and N.~Reshetikhin,
+\href{https://doi.org/10.1007/s00220-007-0302-7}{Dimers on surface graphs and spin structures. I},
+Comm.\ Math.\ Phys.\ 275 (2007), 187--208. Numbering from
+\href{https://arxiv.org/abs/math-ph/0608070v2}{arXiv:math-ph/0608070v2}.
+\bibitem{clt} L.~Csirmaz, P.~Ligeti and G.~Tardos,
+\href{https://arxiv.org/abs/1311.5027v1}{Erd\H{o}s--Pyber theorem for hypergraphs and secret sharing},
+arXiv:1311.5027v1 (2013).
+\bibitem{gmw} B.~Gordon, T.~S.~Motzkin and L.~Welch,
+\href{https://doi.org/10.1016/0097-3165(74)90001-6}{Permanents of 0,1-matrices},
+J.\ Combin.\ Theory Ser.\ A 17 (1974), 145--155.
+\bibitem{gt} A.~E.~Guterman and K.~A.~Taranin,
+\href{https://doi.org/10.1016/j.laa.2018.04.026}{On the values of the permanent of $(0,1)$-matrices},
+Linear Algebra Appl.\ 552 (2018), 256--276.
+\bibitem{hswy} S.~G.~Hartke, D.~Stolee, D.~B.~West and M.~Yancey,
+\href{https://doi.org/10.1002/jgt.21687}{Extremal graphs with a given number of perfect matchings},
+J.\ Graph Theory 73 (2013), 449--468. See also
+\href{https://dwest.web.illinois.edu/pubs/perfmat.pdf}{the preprint}, pp.~13--14.
+\bibitem{hwang} S.-G.~Hwang,
+\href{https://kmj.knu.ac.kr/journal/download_pdf.php?spage=513&volume=35&number=3}{A note on system of distinct representatives},
+Kyungpook Math.\ J.\ 35 (1996), 513--516, (1.3) and Section 2.
+\bibitem{jm} Y.~Jing and B.~Mohar,
+\href{https://arxiv.org/abs/2011.08049v2}{Efficient polynomial-time approximation scheme for the genus of dense graphs},
+arXiv:2011.08049v2 (2024).
+\bibitem{lts} romechenko (statement) and muhuuh (Lean proof), with AI assistance,
+\href{https://lefttosolve.com/p/mo-273408}{Formal statement and proof record for MathOverflow 273408},
+Left to Solve, \href{https://github.com/lefttosolve2/open-math-agents/pull/160251}{4} and
+\href{https://github.com/lefttosolve2/open-math-agents/pull/197491}{6 December 2026}.
+\bibitem{ost} P.~A.~Ostrand,
+\href{https://doi.org/10.1016/0022-247X(70)90314-8}{Systems of distinct representatives, II},
+J.\ Math.\ Anal.\ Appl.\ 32 (1970), 1--4.
+\bibitem{ringel} G.~Ringel,
+\href{https://doi.org/10.1007/BF02993245}{Das Geschlecht des vollst\"andigen paaren Graphen},
+Abh.\ Math.\ Sem.\ Univ.\ Hamburg 28 (1965), 139--150.
+\bibitem{sh} Y.~Shitov,
+\href{https://doi.org/10.13140/RG.2.2.24021.69606}{The range of 0--1 permanents},
+preprint, November 2025, Theorems 3, 7 and 18.
+\bibitem{mo} Turbo,
+\href{https://mathoverflow.net/questions/273408}{Minimum size of genus $g$ bipartite graphs with $2^n$ perfect matchings},
+MathOverflow 273408 (2017), with comments by Fedor Petrov and Turbo.
+\end{thebibliography}
+\end{document}
