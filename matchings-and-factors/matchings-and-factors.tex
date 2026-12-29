@@ -1,0 +1,558 @@
+\documentclass[11pt,a4paper]{article}
+\makeatletter
+% merged-paper.sty: sinity-paper with numbered sections, amsthm statements and a standard bibliography. 2026-12-28.
+% inline.py in this directory makes one self-contained .tex file.
+% sinity-paper.sty: shared style of the Sinity mathematics papers. 2026-12-22.
+% Plain pdfLaTeX, two runs. Fonts: newpx (Pagella), Source Sans Pro, both in TeX Live.
+% Usage: \documentclass[11pt,a4paper]{article} \usepackage{sinity-paper}
+% See README.md beside this file for the commands. `inline.py` makes one self-contained .tex file.
+% --- reproducible PDF
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+% --- page and fonts
+\usepackage[T1]{fontenc}
+\usepackage[top=25.5mm,bottom=25mm,left=30mm,right=27mm,headheight=24pt,headsep=20pt,footskip=32pt]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{newpxtext,newpxmath}
+\newcommand*{\SourceSansPro@scale}{0.94}% select T1 directly, no LY1 encoding needed
+\renewcommand*{\sfdefault}{SourceSansPro-TLF}
+\usepackage{microtype}
+\usepackage{tikz,fancyhdr,needspace,booktabs,array}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{colorlinks=true,urlcolor=jade,linkcolor=jade,citecolor=jade,
+  hypertexnames=false,pdfauthor={Sinity},pdfdisplaydoctitle=true}
+\urlstyle{same}
+\DeclareUnicodeCharacter{2115}{\ensuremath{\mathbb{N}}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2200}{\ensuremath{\forall}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{27E8}{\ensuremath{\langle}}
+\DeclareUnicodeCharacter{27E9}{\ensuremath{\rangle}}
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+% --- colours. jade: links, labels, marked objects. clay: second kind, or "not in Lean".
+\definecolor{ink}{HTML}{152B38}
+\definecolor{bodyink}{HTML}{17232B}
+\definecolor{jade}{HTML}{006F68}
+\definecolor{clay}{HTML}{994925}
+\definecolor{plum}{HTML}{6A4C93}
+\definecolor{muted}{HTML}{4B626B}
+\definecolor{thinrule}{HTML}{B9CDCC}
+\definecolor{sea}{HTML}{D9EFEB}
+\definecolor{paper}{HTML}{F0F5F5}
+\definecolor{warm}{HTML}{F9E5D8}
+\definecolor{amber}{HTML}{FFF4DC}
+\colorlet{lacquer}{clay}\colorlet{wash}{paper}
+% --- paragraphs and displays
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.2pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{3em}
+\setlength{\jot}{4pt}
+\renewcommand{\baselinestretch}{1.04}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{7pt plus 1.5pt minus 1.5pt}%
+  \setlength{\belowdisplayskip}{7pt plus 1.5pt minus 1.5pt}%
+  \setlength{\abovedisplayshortskip}{4pt plus 1pt minus 1pt}%
+  \setlength{\belowdisplayshortskip}{7pt plus 1.5pt minus 1.5pt}%
+  \color{bodyink}}
+\clubpenalty=10000 \@clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000 \brokenpenalty=7500
+\raggedbottom
+% --- small building blocks
+\newcommand{\smallcapline}[1]{{\sffamily\bfseries\fontsize{8.4}{10}\selectfont\textls[120]{#1}}}
+\newcommand{\orient}[1]{\textcolor{jade}{\smallcapline{#1}}}
+\newcommand{\hairline}{\par\nointerlineskip{\color{thinrule}\hrule height .45pt}\nointerlineskip}
+\newcommand{\masthead}[1]{{\color{muted}\sffamily\fontsize{9.2}{11}\selectfont #1}}
+\newcommand{\slashsep}{\hspace{1.2em}\textcolor{thinrule}{/}\hspace{1.2em}}
+\newcommand{\bd}[1]{\textbf{\color{ink}#1}}
+\newcommand{\lead}[1]{\par\noindent\bd{#1}\enspace}
+\newcommand{\word}[1]{\textnormal{\texttt{#1}}}
+\newcommand{\lean}[1]{\leavevmode{\ttfamily\small\detokenize{#1}}}% Lean names, _ allowed
+% material at the end of the last line, or on a line of its own if it does not fit
+\newcommand{\flushend}[1]{\unskip\nobreak\hfil\penalty50\hskip1em\hbox{}\nobreak\hfil\hbox{#1}%
+  {\parfillskip=0pt\finalhyphendemerits=0\par}}
+\newcommand{\pmark}{\flushend{\textcolor{jade}{$\blacksquare$}}}
+\let\sq\pmark
+% --- opening block. \papertitle[size]{title, \\ allowed}{credit line}
+\newcommand{\@field}{}\newcommand{\field}[1]{\renewcommand{\@field}{#1}}
+\newcommand{\@short}{}\newcommand{\shorttitle}[1]{\renewcommand{\@short}{#1}}
+\newcommand{\@version}{}\newcommand{\version}[1]{\renewcommand{\@version}{#1}}
+\newcommand{\@pdate}{}\newcommand{\paperdate}[1]{\renewcommand{\@pdate}{#1}}
+\newcommand{\@flinks}{}\newcommand{\footlinks}[1]{\renewcommand{\@flinks}{#1}}
+\newcommand{\papertitle}[3][30]{\thispagestyle{opening}\pdfbookmark[0]{\@short}{title}%
+  {\fontsize{#1}{\fpeval{1.14*#1}}\selectfont\bfseries\color{ink}#2\par}\vspace{8pt}%
+  {\sffamily\color{ink}\large\bfseries Sinity\par}%
+  {\sffamily\small\color{muted}#3\par}\vspace{9pt}}
+\AtEndDocument{\label{lastpage}}
+% --- running heads
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{jade}\smallcapline{SINITY}}
+\fancyhead[R]{\masthead{\@short}}
+\fancyfoot[L]{\masthead{\ifx\@flinks\@empty\else\@flinks\slashsep\fi\@pdate}}
+\fancyfoot[R]{\masthead{\textbf{\textcolor{ink}{\thepage}}\hspace{.6em}/\hspace{.6em}\pageref*{lastpage}}}
+\renewcommand{\headrulewidth}{.4pt}\renewcommand{\footrulewidth}{0pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{thinrule}\leaders\hrule height .4pt\hfill}}
+\fancypagestyle{opening}{%
+  \fancyhead[L]{\color{jade}\smallcapline{\@field}}%
+  \fancyhead[R]{\masthead{\ifx\@version\@empty\else\@version\slashsep\fi\@pdate}}%
+  \fancyfoot[L]{\masthead{\@flinks}}}
+% --- headings. \parttitle{number}{title} sets the label sec:number
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{-10pt plus -3pt minus -2pt}{2.6pt}%
+  {\color{jade}\sffamily\bfseries\fontsize{12.6}{15.5}\selectfont}}
+\newcommand{\parttitle}[2]{\Needspace{7\baselineskip}\par\addvspace{16pt}%
+  \phantomsection\def\@currentlabel{#1}\label{sec:#1}\pdfbookmark[1]{#1\space\space#2}{sec:#1}%
+  {\color{ink}\fontsize{18}{22}\selectfont\bfseries
+  \noindent\llap{\textcolor{jade}{\fontsize{15}{18}\selectfont #1}\hspace{11pt}}#2\par}%
+  \nobreak\vspace{1.5pt}\@afterheading}
+\let\stitle\parttitle
+% --- statements. Headline results in a box; the others run in, with Lean names at the end
+\newcommand{\thmbox}[2]{\par\vspace{10pt}\hairline\vspace{7pt}\orient{#1}\par\nobreak{#2\par}\vspace{7pt}\hairline\vspace{7pt}}
+\newcommand{\@leansmall}[1]{{\ttfamily\detokenize{#1}}}
+\newcommand{\@endtag}{}
+\newcommand{\stmt}[2][jade]{\par\if@nobreak\vspace{2pt}\nobreak\else\Needspace{3\baselineskip}\addvspace{7pt}\fi\gdef\@endtag{}%
+  \noindent\textcolor{#1}{\smallcapline{#2}}\quad\ignorespaces}
+\newcommand{\thm}[2]{\stmt{THEOREM #1}\gdef\@endtag{\@leansmall{#2}}}
+\newcommand{\lem}[2]{\stmt{LEMMA #1}\gdef\@endtag{\@leansmall{#2}}}
+\newcommand{\cathm}[1]{\stmt[clay]{COMPUTER-ASSISTED THEOREM #1}}
+\newcommand{\wthm}[1]{\stmt[clay]{THEOREM #1}\gdef\@endtag{\textcolor{clay}{\sffamily written proof, not formalized}}}
+\newsavebox{\@tagbox}
+\newcommand{\upr}{\ifx\@endtag\@empty\par\else
+  \sbox{\@tagbox}{\footnotesize\color{muted}[\@endtag]}%
+  \ifdim\wd\@tagbox>\linewidth\par{\raggedleft\footnotesize\color{muted}[\@endtag]\par}%
+  \else\flushend{\usebox{\@tagbox}}\fi\fi\gdef\@endtag{}\addvspace{3pt}}
+\newcommand{\leanend}[1]{\flushend{\footnotesize\color{muted}[\@leansmall{#1}]}}% inside \thmbox
+\newcommand{\pf}{\par\noindent\textit{Proof.}\ \ignorespaces}
+\newcommand{\pfs}{\par\noindent\textit{Proof sketch.}\ \ignorespaces}
+\renewcommand{\tagform@}[1]{\maketag@@@{\color{jade}\sffamily\small(\ignorespaces#1\unskip\@@italiccorr)}}
+% --- captions, notes, lists
+\newcommand{\figcaption}[2]{\par\vspace{2pt}{\small\bd{Figure #1.}\enspace #2\par}\vspace{5pt}}
+% \fig{number}{picture}{caption}: picture and caption never part. Prefer it to \figcaption.
+\newcommand{\fig}[3]{\par\addvspace{9pt}\noindent\begin{minipage}{\linewidth}{\centering #2\par}\vspace{7pt}%
+  {\small\bd{Figure #1.}\enspace #3\par}\end{minipage}\par\addvspace{9pt}}
+\newcommand{\tabcap}[2]{\par\nobreak\vspace{2pt}{\small\bd{Table #1.}\enspace #2\par}\vspace{5pt}}
+% what Lean checked: rows  \lean{names} & Theorem 1.1 \\   The option replaces the first heading.
+\newenvironment{leantable}[1][Lean name]{\par\addvspace{6pt}\noindent\begin{minipage}{\linewidth}\centering\small
+  \renewcommand{\arraystretch}{1.12}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.77\linewidth}@{\hspace{4mm}}l@{}}\toprule
+  {\sffamily\bfseries #1}&{\sffamily\bfseries In this paper}\\\midrule}{\bottomrule\end{tabular}\end{minipage}\par\addvspace{8pt}}
+\newcommand{\notebox}[2]{\par\addvspace{4pt}\begingroup\setlength{\fboxsep}{6pt}\noindent
+  \colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep}{\small #2}}\endgroup\par\addvspace{4pt}}
+\newcommand{\entry}[2]{\par\noindent\hangindent=1.7em\hangafter=1%
+  \makebox[1.7em][l]{\textcolor{jade}{\sffamily\bfseries #1}}#2\par}
+% --- references. \bibentry{key}{text}; \cite{key}, \cite{a,b} (no spaces), \cite[Section 3]{key} link to it
+\newlength{\bibwidth}\setlength{\bibwidth}{1.7em}
+\newcommand{\references}{\par\addvspace{14pt}\Needspace{6\baselineskip}\hairline\vspace{7pt}%
+  \phantomsection\pdfbookmark[1]{References}{refs}\orient{REFERENCES}\par\nobreak}
+\newcommand{\bibentry}[2]{{\small\emergencystretch=3em\par\noindent\hangindent=\bibwidth\hangafter=1%
+  \hypertarget{bib:#1}{\makebox[\bibwidth][l]{\textcolor{jade}{\sffamily\bfseries #1}}}#2\par}}
+\renewcommand{\cite}[2][]{\textcolor{jade}{[\def\@sep{}\@for\@k:=#2\do{\@sep\def\@sep{,\,}%
+  \hyperlink{bib:\@k}{\@k}}%
+  \if\relax\detokenize{#1}\relax\else, #1\fi]}}
+\newcommand{\provenance}[1]{\par\addvspace{12pt}\Needspace{4\baselineskip}\hairline\vspace{7pt}{\sffamily\small\color{muted}\bd{Provenance.} #1\par}}
+% --- tiles. \pinwheel{x}{y}{cell side}{centre side}
+\newcommand{\pinwheel}[4]{%
+  \pgfmathsetmacro{\ga}{(#3-#4)/2}\pgfmathsetmacro{\gb}{\ga+#4}
+  \draw[white,line width=.9pt] (#1+\gb,#2)--++(0,\ga) (#1+#3,#2+\gb)--++(-\ga,0) (#1+\ga,#2+#3)--++(0,-\ga) (#1,#2+\ga)--++(\ga,0);
+  \fill[ink] (#1+\ga,#2+\ga) rectangle ++(#4,#4);}
+% --- words. \offer{history}{0/x,1/x,2/o}: letters offered after a word; o continues, x completes a forbidden power
+\newcommand{\offer}[2]{\begin{tikzpicture}[x=9mm,y=1mm,baseline=0]
+  \foreach \l/\k [count=\i] in {#2} {\global\let\offern\i}
+  \coordinate (r) at ({(\offern+1)/2},15);
+  \foreach \l/\k [count=\i] in {#2} {\if x\k
+      \draw[clay,line width=.7pt,densely dashed] (r)--(\i,3.2);\draw[clay,line width=.7pt,fill=white] (\i,0) circle[radius=2.5mm];
+      \node[inner sep=0pt,text=clay] at (\i,0) {\small\word{\l}};
+    \else\draw[jade,line width=.8pt] (r)--(\i,3.2);\fill[jade] (\i,0) circle[radius=2.6mm];
+      \node[inner sep=0pt,text=white] at (\i,0) {\small\word{\l}};\fi}
+  \fill[ink] (r) circle[radius=.8mm];\node[anchor=south,inner sep=5pt] at (r) {\word{#1}};
+\end{tikzpicture}}
+
+\let\openbox\relax\usepackage{amsthm}
+\usepackage{enumitem}
+\setlist{topsep=2pt,itemsep=1.5pt,parsep=1pt,leftmargin=2em}
+\setlist[enumerate,1]{label=\textup{(\alph*)}}
+\let\@version\@empty\let\@flinks\@empty
+% --- sections
+\setcounter{secnumdepth}{2}
+\renewcommand{\@seccntformat}[1]{\textcolor{jade}{\csname the#1\endcsname}\hspace{.7em}}
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{-18pt plus -4pt minus -2pt}{4pt}%
+  {\color{ink}\fontsize{17}{21}\selectfont\bfseries}}
+\renewcommand{\paragraph}[1]{\lead{#1}\ignorespaces}
+\numberwithin{equation}{section}
+% --- statements
+\newtheoremstyle{sinityplain}{9pt plus 2pt}{6pt plus 1pt}{\itshape}{0pt}{\color{jade}\sffamily\bfseries\small}{.}{.6em}%
+  {\thmname{#1}\thmnumber{ #2}\thmnote{ {\normalfont\sffamily\small(#3)}}}
+\newtheoremstyle{sinityremark}{7pt plus 1pt}{5pt plus 1pt}{}{0pt}{\color{jade}\sffamily\bfseries\small}{.}{.6em}%
+  {\thmname{#1}\thmnumber{ #2}\thmnote{ {\normalfont\sffamily\small(#3)}}}
+\theoremstyle{sinityplain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{sinityremark}
+\newtheorem{example}[theorem]{Example}
+\newtheorem*{remark}{Remark}
+\renewcommand{\qedsymbol}{\textcolor{jade}{$\blacksquare$}}
+% --- abstract, status tags
+\renewenvironment{abstract}{\par\small\lead{Abstract.}}{\par\normalsize\vspace{4pt}}
+\newcommand{\status}[1]{\textcolor{clay}{\sffamily\small#1}}
+% --- Lean names may break after an underscore
+\newcommand{\lean@break}[1]{\ifx#1\relax\else#1\ifnum`#1=95 \discretionary{}{}{}\fi\ifnum`#1=46 \discretionary{}{}{}\fi\expandafter\lean@break\fi}
+\renewcommand{\lean}[1]{\leavevmode{\ttfamily\small\expandafter\lean@break\detokenize{#1}\relax}}
+% --- standard citations and bibliography
+\DeclareRobustCommand\cite{\@ifnextchar[{\@tempswatrue\@citex}{\@tempswafalse\@citex[]}}
+\renewenvironment{thebibliography}[1]{\par\addvspace{14pt}\Needspace{6\baselineskip}\hairline\vspace{7pt}%
+  \phantomsection\pdfbookmark[1]{References}{refs}\orient{REFERENCES}\par\nobreak\small
+  \list{\@biblabel{\@arabic\c@enumiv}}{\settowidth\labelwidth{\@biblabel{#1}}\leftmargin\labelwidth\advance\leftmargin\labelsep
+  \itemsep2pt\parsep0pt\@openbib@code\usecounter{enumiv}\let\p@enumiv\@empty\renewcommand\theenumiv{\@arabic\c@enumiv}}%
+  \sloppy\sfcode`\.\@m}{\endlist}
+\makeatother
+\field{GRAPH THEORY}\shorttitle{Matchings, 2-factors and colourings}\paperdate{29 December 2026}
+\hypersetup{pdftitle={Perfect matchings in random graphs and in cubic graphs, and edge colourings},pdfsubject={Three questions from MathOverflow on perfect matchings: a sum in the Erdos-Renyi proof, cubic graphs whose 2-factors are alike, and cover partitions and edge colourings},pdfkeywords={perfect matching, edge colouring, 1-factorization, resolvable design, random graph, 2-factor, cubic graph, Catalan number}}
+\newcommand{\Z}{\mathbb Z}
+\begin{document}
+\papertitle[24]{Perfect matchings in random graphs and in cubic graphs, and edge colourings}{AI systems developed the proofs, programs and text under Sinity's direction.}
+\begin{abstract}
+This paper treats three questions from MathOverflow on perfect matchings. A triple sum in the proof of Erd\H{o}s and R\'enyi that a random graph has a perfect matching is not $O(n^{e^2-8})$, as displayed there. We determine its asymptotics, and it still tends to zero. In a cubic graph the complements of the perfect matchings are the $2$-factors. We construct $3$-connected cubic graphs all of whose $2$-factors have the same cycle lengths: with three even lengths, and with two equal lengths $m$ for $m=5$ and two infinite families of $m$, including the Catalan numbers $C_k$ with $k=2^a-1\ge3$. A known family of such graphs has a symmetry of every odd order. In a $d$-regular bipartite graph the partitions of one side into $d$ vertex covers are exponentially fewer than the proper edge colourings with $d$ colours, for every $d\ge3$. Some of the simplest cases were proved earlier in Lean on Left to Solve, and each section says which.
+\end{abstract}
+
+\section{Overview}
+Each of Sections~\ref{e} to~\ref{c} treats one question and can be read on its own.
+
+\paragraph{A random graph.} Nicole~\cite{MOe} asked how Erd\H{o}s and R\'enyi~\cite{ER} obtain a bound for a triple sum in their proof that a random graph has a perfect matching. The displayed bound was challenged in a note reported on Left to Solve~\cite{Ldesk} and refuted in Lean~\cite{Le}. Theorem~\ref{e:main} determines the asymptotic size of the offending term and of the full sum. It tends to zero, so their proof is not affected.
+
+\paragraph{Cubic graphs.} Wolfgang~\cite{MOf} asked which multisets of cycle lengths can be shared by all $2$-factors of a $3$-connected cubic graph, and whether such graphs exist with $k$-fold symmetry for some $k\ge8$. Theorem~\ref{f:bridge} joins two such graphs. Corollary~\ref{f:even} gives three even lengths, and its smallest case was proved earlier in Lean~\cite{Lf}. Theorem~\ref{f:claws}, which is due to Fouquet, Thuillier and Vanherpe~\cite{FTV}, gives a symmetry of every odd order, and Theorem~\ref{f:equal} gives two equal lengths, among them the Catalan numbers asked for. A census up to $18$ vertices and some of the types, among them $(25,25)$, were reported earlier in comments on another question on MathOverflow~\cite{MOff}.
+
+\paragraph{Colourings.} Luria~\cite{MOc} compared two counts for a $d$-regular bipartite graph: partitions of one side into $d$ vertex covers, and proper edge colourings with $d$ colours. The first counts the resolutions of the design formed by the neighbourhoods, the second the $1$-factorizations of its incidence graph. Theorems~\ref{c:t1} and~\ref{c:t2} show that the ratio decays exponentially for every $d\ge3$. Left to Solve records a Lean proof for a different formal version~\cite{Lc}.
+
+\section{The sixth-set sum in the Erd\H{o}s--R\'enyi matching proof}\label{e}
+\subsection{The display}
+Nicole asked on MathOverflow~\cite{MOe} how the inequalities of~\cite{ER} give the bound on page~366 of that paper,
+\[
+ S(n)=\sum_{r<U}\ \sum_{r+1\le k<U}\frac{n^{k+r}}{k!\,r!}\sum_{r+8\le s\le kr}\binom{kr}s\Bigl(\frac{\log n}n\Bigr)^s\frac1{n^k}=O(n^{e^2-8}),
+ \qquad U=\frac{8n\log\log^2n}{\log^2n},
+\]
+and where the factor $n^{e^2}$ comes from. The paper prints $8\log\log^2n/\log^2n$ as the bound for $r$, which would make the sum empty for large $n$. As the question notes, the intended bound is $U$, the number of separating points in the sixth step. All we use about $U$ is $U\log n/n\to0$ and $U/\log n\to\infty$, which holds for either reading of $\log\log^2n$. The paper concludes $S(n)=o(1)$, which is all the proof needs.
+
+Write $L=\log n$ and $\lambda=e^2L$, so that $e^\lambda=n^{e^2}$.
+
+\begin{theorem}\label{e:main}
+\begin{enumerate}
+\item[(a)] The single term $r=\lfloor\lambda\rfloor$, $k=r+1$, $s=r+8$ of $S(n)$ is asymptotic to $\frac{\sqrt e}{(2\pi)^{3/2}}\,n^{e^2-8}L^8r^{11/2}$. Since all terms are nonnegative, $S(n)\ne O(n^{e^2-8})$.
+\item[(b)] $S(n)\sim\frac{e^{25/2}}{2\pi}\,n^{e^2-8}(\log n)^{14}$. In particular $S(n)=O(n^{e^2-8+\varepsilon})$ for every $\varepsilon>0$, and $S(n)\to0$.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Proof}
+Write $W_{r,k}$ for the term $s=r+8$ of the inner sum, multiplied by the factor in front of it. With $P_{r,k}=\prod_{j=0}^{r+7}\bigl(1-\frac j{kr}\bigr)$ one has
+\begin{equation}\label{e:term}
+ W_{r,k}=n^{-8}L^8\,\frac{L^r(kr)^{r+8}}{r!\,k!\,(r+8)!}\,P_{r,k},
+\end{equation}
+and $W_{r,k}=0$ if $kr<r+8$.
+
+\emph{The inner sum.} Consecutive terms of the sum over $s$ have ratio $\frac{(kr-s)L}{(s+1)n}\le\frac{kL}n\le\frac{UL}n\to0$. So the inner sum is $W_{r,k}(1+O(UL/n))$ uniformly in $r$ and $k$.
+
+\emph{The sum over $k$.} For $r\ge10$ and $k\ge r+1$, comparing~(\ref{e:term}) at $k+1$ and $k$ gives
+\[
+ \frac{W_{r,k+1}}{W_{r,k}}\le\frac1{k+1}\Bigl(\frac{kr-7}{(k-1)r-7}\Bigr)^{r+8}\le\frac{e^{(r+8)/(k-2)}}{k+1}\le\frac{e^2}{r+2},
+\]
+using $\binom{M+r}{s}/\binom Ms\le\bigl(\frac{M+r-s+1}{M-s+1}\bigr)^s$. Hence $\sum_{k>r}W_{r,k}=W_{r,r+1}(1+O(1/r))$. The terms with $r<10$ add up to $O(n^{-8}L^{18})$, since $\sum_k(10k)^{18}/k!<\infty$.
+
+\emph{The sum over $r$.} By~(\ref{e:term}), $W_{r,r+1}=n^{-8}L^8\frac{\lambda^r}{r!}g(r)$ with
+\[
+ g(r)=\frac{\bigl(r(r+1)\bigr)^{r+8}P_{r,r+1}}{e^{2r}(r+1)!\,(r+8)!}.
+\]
+Stirling's formula gives $r^{2r}/(e^{2r}(r!)^2)=(2\pi r)^{-1}(1+O(1/r))$. Moreover $(1+1/r)^{r+8}=e(1+O(1/r))$, $(r+1)!\,(r+8)!=(r!)^2r^9(1+O(1/r))$, and $\log P_{r,r+1}=-\frac{(r+8)(r+7)}{2r(r+1)}+O(1/r)$, so $P_{r,r+1}=e^{-1/2}(1+O(1/r))$. Hence
+\[
+ g(r)=\frac{e^{1/2}}{2\pi}\,r^6\bigl(1+O(1/r)\bigr),
+\]
+and $g(r)\le Cr^6$ for all $r\ge1$. Let $R$ be Poisson with mean $\lambda$. Then $\sum_{r\ge10}\frac{\lambda^r}{r!}g(r)=e^\lambda\,\mathrm E\bigl[g(R);R\ge10\bigr]$, and $\mathrm E R^6=\lambda^6(1+O(1/\lambda))$, $\mathrm ER^5=O(\lambda^5)$ give
+\[
+ \sum_{r\ge10}W_{r,r+1}=\frac{e^{1/2}}{2\pi}\,n^{-8}L^8e^\lambda\lambda^6\bigl(1+O(1/\lambda)\bigr)=\frac{e^{25/2}}{2\pi}\,n^{e^2-8}L^{14}\bigl(1+O(1/L)\bigr).
+\]
+
+\emph{Assembly.} The upper bound for $S(n)$ uses all $k>r$, which only adds terms. For the lower bound keep only $k=r+1$ and $10\le r\le2\lambda$, which lie in the range of summation for large $n$. Poisson tails show that $r>2\lambda$ contributes a fraction $e^{-c\lambda}$. This proves~(b). For (a), the same expansion at $r=\lfloor\lambda\rfloor$ gives $W_{r,r+1}\sim n^{-8}L^8\frac{\lambda^r}{r!}\frac{e^{1/2}}{2\pi}r^6$, and $\lambda^r/r!\sim e^\lambda/\sqrt{2\pi\lambda}$ at the mode.\qed
+
+\subsection{Remarks}
+\emph{Where $n^{e^2}$ comes from.} Two of the three factorials in~(\ref{e:term}) are cancelled by $(kr)^{r}\approx r^{2r}$, which leaves $e^{2r}/(2\pi r)$. Together with $L^r$ this makes the terms $\lambda^r/r!$ of the exponential series of $\lambda=e^2\log n$. The fixed shifts $k-r=1$ and $s-r=8$ produce the powers of $\log n$. Bounds of the type $m!\ge(m/e)^m$, inequality (1.5) of~\cite{ER}, lose only powers of $\log n$ here, which is consistent with the exponent $e^2-8$ in the paper.
+
+\emph{A second term.} A longer expansion of the same kind, keeping the $1/r$ corrections in $g$, the slice $k=r+2$, and the second Poisson moment, gives
+\[
+ S(n)=\frac{e^{25/2}}{2\pi}\,n^{e^2-8}(\log n)^{14}\Bigl(1+\frac{e-131/6}{e^2\log n}+O\bigl((\log n)^{-2}\bigr)\Bigr).
+\]
+We have not written out that expansion here, so this formula is checked only numerically:
+\begin{center}\small
+\begin{tabular}{@{}rccc@{}}\toprule
+$\log n$&single term in (a) / prediction&$S(n)$ / leading term&with the second term\\\midrule
+50&0.9050&0.9510&1.0029\\
+100&0.9508&0.9748&1.0007\\
+200&0.9751&0.9872&1.00018\\
+400&0.9875&0.9936&1.00005\\\bottomrule
+\end{tabular}
+\end{center}
+The program \texttt{sixth-set.py} computes these values from the terms near $r=\lambda$, with $k\le r+40$ and $s\le r+10$, in logarithms, and checks the identity~(\ref{e:term}) and the ratio bound for the inner sum in exact arithmetic for small parameters. It takes under a second.
+
+\paragraph{Earlier work.} The description of davidNbreslauer's pull request of 30 November 2026~\cite{Ldesk} reports a note on Left to Solve (no.~572407) identifying the term of part~(a), its order $n^{e^2-8}L^{27/2}$ and the resulting failure of the displayed bound. The note also gives $S(n)=O(n^{e^2-8}L^{16})$, enough for the original application. Using the same term, mjkang-estrella refuted the bound in Lean~\cite{Le} and reported numerical evidence for the power $14$ of $L$ in the full sum. Neither description gives the leading constant in part~(a) or the asymptotic formula in part~(b).
+
+\section{Cubic graphs whose 2-factors are all alike}\label{f}
+\subsection{Setting}
+All graphs are cubic and $3$-connected. A $2$-factor is the complement of a perfect matching. Following~\cite{MOf}, a graph $G$ has \emph{type} $\pi$ if every $2$-factor of $G$ has the multiset $\pi$ of cycle lengths. Examples are $K_4$, $K_{3,3}$ and the Heawood graph of types $(4)$, $(6)$ and $(14)$, the Petersen graph of type $(5,5)$ and the Coxeter graph of type $(14,14)$. Such graphs are called $2$-factor isomorphic, and those of type $(n)$ are called $2$-factor hamiltonian~\cite{AAFJLS,FJLS}. The question~\cite{MOf} asks:
+\begin{enumerate}
+\item[(1)] Are types $(4a,4b)$, $(4a+3,4b+3)$ or $(2a,2b,2c)$ realizable?
+\item[(2)] Is there an infinite family of type $(C_k,C_k)$, with Catalan numbers $C_k$?
+\item[(3)] Is some type realized by a graph with $k$-fold symmetry for some $k\ge8$?
+\end{enumerate}
+The third part of (1) was answered earlier on Left to Solve~\cite{Lf}. We generalize that example, answer question (3) by a known family of graphs~\cite{FTV}, answer (2) for infinitely many $k$, and report a census for the rest.
+
+A vertex $v$ of a graph of type $\pi$ is \emph{uniform with length $\ell$} if in every $2$-factor the cycle through $v$ has length $\ell$. If all parts of $\pi$ are equal, every vertex is uniform.
+
+\subsection{\texorpdfstring{A bridge through $K_{3,3}$}{A bridge through K33}}
+Let $H_1,H_2$ be graphs with vertices $v_1,v_2$. Delete $v_1$ and $v_2$, add new vertices $c,b_1,b_2,b_3$, join $c$ to $b_1,b_2,b_3$, and join $b_k$ to the $k$th neighbour $x_k$ of $v_1$ and to the $k$th neighbour $y_k$ of $v_2$. Write $H_1\mid H_2$ for the result. It is obtained from $K_{3,3}$ by two star products at two vertices of the same colour class.
+
+\begin{theorem}\label{f:bridge}
+Let $H_i$ have type $\pi_i$, and let $v_i$ be uniform with length $\ell_i$. Then $H_1\mid H_2$ is a $3$-connected cubic graph of type
+\[
+ (\pi_1-\ell_1)+(\pi_2-\ell_2)+(\ell_1+\ell_2+2),
+\]
+where $\pi-\ell$ removes one part $\ell$ and $+$ joins multisets.
+\end{theorem}
+
+\begin{proof}
+Let $F$ be a $2$-factor of $G=H_1\mid H_2$. The vertex $c$ uses two of the edges $cb_k$, say $cb_1$ and $cb_2$. Then $b_3$ uses both its other edges, $b_3x_3$ and $b_3y_3$. The edge cut $\{b_1x_1,b_2x_2,b_3x_3\}$ is crossed an even number of times, so exactly one of $b_1,b_2$ uses its edge to $H_1-v_1$, and the other one uses its edge to $H_2-v_2$. Thus $F$ crosses each of the two cuts in exactly two edges. Adding $v_1$ with these two edges to the part of $F$ in $H_1-v_1$ gives a $2$-factor of $H_1$, and similarly for $H_2$. So $F\cap(H_i-v_i)$ consists of the cycles of a $2$-factor of $H_i$ that avoid $v_i$, with lengths $\pi_i-\ell_i$, and of a path with $\ell_i-1$ vertices. The two paths, $b_3$, and the path through $c$ and the other two vertices $b_k$ form one cycle with $(\ell_1-1)+(\ell_2-1)+4$ vertices.
+
+Every edge of a bridgeless cubic graph lies in a perfect matching. Choose one in $H_1$ containing $v_1x_3$ and one in $H_2$ containing $v_2y_2$. The complementary $2$-factors pass through $v_1$ along $x_1,x_2$ and through $v_2$ along $y_1,y_3$. Together with the path $x_2b_2cb_3y_3$ and the vertex $b_1$ they give a $2$-factor of $G$. Finally, $G$ arises from $K_{3,3}$ by two star products, so it is $3$-connected by Lemma~\ref{f:star}.
+\end{proof}
+
+Here the \emph{star product} $H\ast K$ of cubic graphs at vertices $v\in H$, $u\in K$ deletes $v$ and $u$ and joins the neighbours of $v$ to those of $u$ by a bijection.
+
+\begin{lemma}\label{f:star}
+Star products of $3$-connected cubic graphs are $3$-connected.
+\end{lemma}
+\begin{proof}
+For cubic graphs $3$-connectivity and $3$-edge-connectivity agree. Let $A=V(H)-v$ and $B=V(K)-u$, and let $S$ be a nonempty proper subset of $A\cup B$. Write $e_A$ and $e_B$ for the numbers of edges inside $A$ and inside $B$ that leave $S$, and $\alpha_{\rm in},\alpha_{\rm out}$ for the numbers of neighbours of $v$ in $S$ and outside $S$, and similarly $\beta_{\rm in},\beta_{\rm out}$ for $u$. If $S$ and its complement both meet $A$, then the cuts of $S\cap A$ and of $(S\cap A)\cup\{v\}$ in $H$ give $e_A+\alpha_{\rm in}\ge3$ and $e_A+\alpha_{\rm out}\ge3$. If moreover $B\subseteq S$ or $B\cap S=\varnothing$, the cut of $S$ contains $e_A$ edges and $\alpha_{\rm out}$ or $\alpha_{\rm in}$ edges between $A$ and $B$, at least three in total. If both $S$ and its complement meet $A$ and $B$, adding the four inequalities gives $e_A+e_B\ge3$. If $S$ or its complement lies in $B$, its cut equals its cut in $K$, with $u$ in place of $A$, which has at least three edges.
+\end{proof}
+
+The star product $H\ast B$ of a graph of type $\pi$ at a uniform vertex with length $\ell$ and a bipartite $2$-factor hamiltonian graph $B$ of order $h$ has type $(\pi-\ell)+(\ell+h-2)$. Every $2$-factor crosses the cut twice, since $B$ minus a vertex has colour classes of different sizes, and the part in $B$ is a hamiltonian path of $B$ minus a vertex~\cite{FJLS}. All vertices of the $B$ side are uniform with length $\ell+h-2$. With $B=K_{3,3}$ this gives the type $(14,18)$ of~\cite{MOf}.
+
+\begin{corollary}\label{f:even}
+The type $(14,14,30+4j)$ is realizable for every $j\ge0$. The smallest example, two Coxeter graphs joined by the bridge, has $58$ vertices.
+\end{corollary}
+\begin{proof}
+Let $X_0$ be the Coxeter graph. For $j\ge1$ let $X_j=X_{j-1}\ast K_{3,3}$, taken at any vertex of $X_0$ for $j=1$ and at a vertex of the $K_{3,3}$ side added last for $j\ge2$. These vertices are uniform with length $14+4(j-1)$, so $X_j$ has type $(14,14+4j)$, and the vertices of its new $K_{3,3}$ side are uniform with length $14+4j$. By Theorem~\ref{f:bridge} the graph $X_j\mid X_0$ has type $(14,14,30+4j)$.
+\end{proof}
+
+The same theorem gives $(5,5,12)$ from two Petersen graphs, which is the example $(12,5,5)$ of~\cite{MOf}, and the types $(5,14,21)$, $(5,11)$ and $(14,20)$ from a Coxeter and a Petersen graph and from either of them and $K_4$.
+
+\subsection{\texorpdfstring{Symmetric graphs of type $(4m)$}{Symmetric graphs of type (4m)}}
+For $m\ge3$ let $Y_m$ have vertices $z_i,a_i,b_i,c_i$ for $i\in\Z_m$, edges $z_ia_i,z_ib_i,z_ic_i$, and the three rims $a_ia_{i+1}$, $b_ib_{i+1}$, $c_ic_{i+1}$. The map $i\mapsto i+1$ is an automorphism of order $m$ whose four orbits have $m$ elements, and the rims can be permuted.
+
+Fouquet, Thuillier and Vanherpe call this graph $FS(3,m)$. The next theorem is contained in Theorem~5 and Corollary~17 of~\cite{FTV}. We give a short proof.
+
+\begin{theorem}[\cite{FTV}]\label{f:claws}
+For odd $m\ge3$ the graph $Y_m$ is $3$-connected and every $2$-factor of $Y_m$ is a hamiltonian cycle. It has exactly $2^m-2$ perfect matchings.
+\end{theorem}
+
+\begin{proof}
+Let $M$ be a perfect matching. Call the edge between positions $j$ and $j+1$ on a rim the gap $j$ of this rim, and let $\mu_j$ be the number of rims whose gap $j$ is in $M$. Let $z_i$ be matched to the rim $X$ at position $i$, and let $Y,W$ be the other rims. The vertex of $X$ at position $i$ uses neither adjacent gap, and the vertices of $Y$ and $W$ at position $i$ each use exactly one of the gaps $i-1$ and $i$. Hence $\mu_{i-1}+\mu_i=2$ for all $i$. Around the odd cycle $\Z_m$ this forces $\mu_j=1$ for all $j$. Let $\varphi(j)$ be the rim whose gap $j$ is in $M$. At position $i$, one of $Y,W$ has its matching edge at gap $i-1$ and the other at gap $i$. Hence $\varphi(i-1)$ and $\varphi(i)$ are the two rims other than $X$.
+
+Now follow the $2$-factor $F$ from gap $i-1$ to gap $i$. The rims other than $\varphi(i-1)$ carry one edge of $F$ each at gap $i-1$, and similarly at gap $i$. On $X$ the cycle runs straight through position $i$. On the rim $\varphi(i)$, whose gap $i$ is in $M$, it arrives at position $i$, passes through $z_i$ to the rim $\varphi(i-1)$, and continues there along gap $i$. So $F$ consists of two strands that run around the positions in one direction, and at each position the strand on the rim $\varphi(i)$ moves to the free rim $\varphi(i-1)$. These are moves of two tokens into the hole of a triangle of three places. After one turn the hole is back at $\varphi(0)$ after $m$ transpositions, an odd permutation that fixes the hole. So the two tokens have exchanged their places, the two strands close up to one cycle, and this cycle contains all rim vertices and all $z_i$.
+
+Conversely, a closed walk $\varphi(0),\ldots,\varphi(m-1),\varphi(0)$ on the triangle with no repeated consecutive places determines $M$: $z_i$ is matched to the third rim at position $i$, and the gap $j$ of the rim $\varphi(j)$ is in $M$. Each vertex is covered once, since the vertex of the rim $Y\ne X$ at position $i$ lies on exactly one of the gaps $i-1,i$ with matching edges on $Y$. So the perfect matchings correspond to these walks. Their number is the trace of $A^m$ for the adjacency matrix $A$ of the triangle, with eigenvalues $2,-1,-1$, namely $2^m+2(-1)^m=2^m-2$.
+
+Finally delete at most two edges. Some centre $z_k$ keeps all its edges. A rim that loses at most one edge stays connected and contains a neighbour of $z_k$. If a rim loses two edges, nothing else is deleted, and each of its two arcs is joined by an intact centre to an intact rim. Every centre keeps an edge into a rim. So $Y_m$ is $3$-edge-connected, which for cubic graphs means $3$-connected.
+\end{proof}
+
+So question (3) has a positive answer for every odd $k\ge9$. For even $m$ the graph $Y_m$ has $2$-factors of several types, for example $(4,12)$ and $(8,8)$ for $m=4$. The Coxeter graph is the graph with the rims $i\mapsto i+1$, $i\mapsto i+2$, $i\mapsto i+3$ on $\Z_7$.
+
+\subsection{Equal parts}
+For a set $S$ of vertices of $G$ let $G[S]$ be the graph obtained by star products with $K_{3,3}$ at all vertices of $S$, one after another. So each $s\in S$ is replaced by a copy of $K_{2,3}$ whose three vertices of degree two take over the three edges at $s$.
+
+\begin{lemma}\label{f:subst}
+Every $2$-factor of $G[S]$ comes from a $2$-factor $F$ of $G$, and each $2$-factor of $G$ arises $2^{|S|}$ times. The cycle that replaces a cycle $C$ of $F$ has length $|C|+4|C\cap S|$ and contains the copies at the vertices of $C\cap S$. If $G$ is $3$-connected, so is $G[S]$.
+\end{lemma}
+\begin{proof}
+It suffices to treat one vertex $s$ with neighbours $x_1,x_2,x_3$. Let the copy have vertices $p_1,p_2,p_3$ with $p_k$ adjacent to $x_k$, and $q_1,q_2$ adjacent to all $p_k$. The perfect matching complementary to a $2$-factor contains an odd number of the edges $p_kx_k$, since the copy has five vertices. It cannot contain all three, because then nothing is left for $q_1$ and $q_2$. If it contains $p_3x_3$, then the $2$-factor contains $q_1p_3q_2$, and the matching pairs $p_1,p_2$ with $q_1,q_2$. So the $2$-factor passes through the copy along $x_1p_1q_ip_3q_jp_2x_2$ with $\{i,j\}=\{1,2\}$. Contracting the copy gives a $2$-factor of $G$ through $x_1sx_2$. Conversely each such $2$-factor of $G$ and each of the two choices of $i$ give a $2$-factor of $G[\{s\}]$. The last claim is Lemma~\ref{f:star}.
+\end{proof}
+
+\begin{theorem}\label{f:equal}
+For $m=5$, for every $m\equiv1\pmod4$ with $m\ge13$ and for every $m\equiv14\pmod{56}$ there is a $3$-connected cubic graph of type $(m,m)$. In particular $(C_k,C_k)$ is realizable for every $k=2^a-1\ge3$.
+\end{theorem}
+
+\begin{proof}
+In the Petersen graph $P$ every $2$-factor consists of two $5$-cycles, which are induced since $P$ has girth $5$. Let $I$ be an independent set of four vertices and $J$ its complement. An induced $5$-cycle contains at most two vertices of $I$, so every $2$-factor meets $I$ in $2+2$ and $J$ in $3+3$ vertices. Apply Lemma~\ref{f:subst} $i$ times at $I$ and $j$ times at $J$. Each vertex $s$ can be kept as the vertex $q_1$ of its copy, so the same vertex names serve in every round. By the lemma every $2$-factor of the result comes from a $2$-factor of $P$, and both of its cycles have length $5+8i+12j$. The numbers $2i+3j$ with $i,j\ge0$ are $0$ and all integers $\ge2$. In the same way, $r$ rounds at all vertices of the Coxeter graph give the type $(14+56r,14+56r)$, since each of its $14$-cycles gains $56$ vertices per round.
+
+For the Catalan numbers let $s_2$ be the binary digit sum. By Legendre's formula $C_k=(2k)!/(k!\,(k+1)!)$ has $2$-adic valuation $s_2(k+1)-1$, so it is odd exactly for $k=2^a-1$. Write $u(x)$ for the odd part of $x!$ and $O(x)$ for the product of the odd numbers up to $x$. Then $u(x)=O(x)\,u(\lfloor x/2\rfloor)$, so $u(2^b-1)=\prod_{c=1}^{b}O(2^c-1)$. For $c\ge3$ the odd numbers below $2^c$ fill complete blocks of residues $1,3,5,7$ modulo $8$, so $O(2^c-1)\equiv105^{2^{c-3}}\equiv1$, while $O(1)=1$ and $O(3)=3$. Hence $u(2^b-1)\equiv3\pmod8$ for $b\ge2$, and for $k=2^a-1$ with $a\ge2$
+\[
+ C_k=\frac{u(2k)}{u(k)\,u(k+1)}=\frac{u(2^{a+1}-1)}{(2^{a+1}-1)\,u(2^a-1)^2}\equiv\frac{3}{7\cdot9}\equiv5\pmod8 .
+\]
+This is $5+8i$ with $j=0$.
+\end{proof}
+
+The smallest new example $P[I]$ has $26$ vertices and type $(13,13)$. One round at all vertices of the Coxeter graph gives the type $(70,70)$ of~\cite{MOf}. By computation $C_k\equiv14\pmod{56}$ for $k=4,19,32,33,35,39,67,79$ and $45$ further $k\le6000$, so these $(C_k,C_k)$ are realizable as well. Substitutions alone give no other equal types from the Coxeter graph. Let $w(v)$ be the number of substitutions made in the part that descends from the vertex $v$. Both cycles of every $2$-factor gain equally only if $w$ is orthogonal to the $\pm1$ vectors that mark the two cycles of the $84$ $2$-factors of the Coxeter graph. These vectors have rank $27$ and are orthogonal to the all-ones vector, so $w$ is constant. Even Catalan numbers divisible by $4$ belong to the open case $(4a,4b)$.
+
+\subsection{Census}
+The program \texttt{equal-factors.cpp} reads the connected cubic graphs produced by \texttt{geng} from nauty~\cite{MP} and lists the $3$-connected graphs whose $2$-factors all have the same type, by enumerating all perfect matchings.
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+vertices&4&6&8&10&12&14&16&18&20&22\\\midrule
+type $(n)$&1&1&1&2&5&9&22&55&159&466\\
+type $(5,n-5)$&&&&1&&1&1&3&6&18\\
+type $(9,13)$&&&&&&&&&&2\\
+type $(5,5,12)$&&&&&&&&&&1\\\bottomrule
+\end{tabular}
+\end{center}
+No other types occur up to $22$ vertices. In particular every graph of type $(a,b)$ with at most $20$ vertices contains a $5$-cycle in every $2$-factor. The two graphs of type $(9,13)$ are $P[S]$ for an independent set $S$ of three vertices: the three neighbours of a vertex, or three vertices pairwise at distance two without a common neighbour. Their automorphism groups have orders $96$ and $48$. Every $2$-factor of $P$ meets such a set in $1+2$ vertices. For two vertices $s,t$ the graph $P[\{s,t\}]$ has $2$-factors of both types $(5,13)$ and $(9,9)$, so these graphs do not come from star products at uniform vertices. The graph of type $(5,5,12)$ is $P\mid P$.
+
+Substitutions add multiples of $4$ to the parts of a Petersen or a Coxeter graph, and bridges need uniform vertices. We found no way to reach the types $(4a,4b)$ or $(4a+3,4b+3)$ with these constructions, and we do not know whether these types occur.
+
+\paragraph{Verification.} The program \texttt{equal-factors.py} enumerates all perfect matchings of each graph in Corollary~\ref{f:even} for $j\le1$, of the other bridged graphs above, and of $Y_m$ for odd $m\le13$. It also treats $P[S]$ for an independent set of four vertices, the types $(17,17)$, $(21,21)$ and $(25,25)$ of Theorem~\ref{f:equal}, all sets of two and three vertices of $P$, the residues $C_{2^a-1}\bmod8$ for $a\le14$, the residues $C_k\bmod56$ for $k\le6000$, and the rank $27$ for the Coxeter graph. It confirms the types, the counts $2^m-2$ and $3$-connectivity in about ten seconds. With the option \texttt{-{}-g6} it prints the two graphs $P[S]$ of type $(9,13)$, whose canonical forms under \texttt{labelg} agree with the two graphs of that type found by the census. The census needs nauty and a C++ compiler. The order $20$ takes a few minutes and the order $22$ about an hour.
+
+\paragraph{Earlier work.} On Left to Solve, dogaozden proved in Lean that two Coxeter graphs joined through $K_{3,3}$ minus a vertex have type $(14,14,30)$~\cite{Lf}. There the comparison of the formal statement with the question was still open on 28 December 2026. This example is the case $j=0$ of Corollary~\ref{f:even}. Theorem~\ref{f:bridge} in general, the family $(14,14,30+4j)$, Theorem~\ref{f:equal} and the census are not there. Theorem~\ref{f:claws} is due to Fouquet, Thuillier and Vanherpe~\cite{FTV}. In comments to an earlier question~\cite{MOff}, Gordon Royle reported that an exhaustive search up to $18$ vertices gives only the types $(n)$ and $(5,n-5)$, and Wolfgang obtained the types $(9,13)$, $(9,17)$, $(13,21)$, $(17,21)$ and $(25,25)$ by replacing vertices of the Petersen graph by copies of $K_{2,3}$, and $(65,65)$ by replacing all ten vertices by another small graph.
+
+\section{Cover partitions and edge colourings of regular bipartite graphs}\label{c}
+\subsection{The question}
+Let $G$ be a $d$-regular bipartite graph with sides $X,Y$ of size $n$. Let $H(G)$ count the partitions of $Y$ into $d$ labelled sets that each cover $X$, and $F(G)$ the proper edge colourings with $d$ labelled colours. Zur Luria asked on MathOverflow~\cite{MOc} for the best inequality $H(G)\le f(d,n)F(G)$, for a name for $H$, and whether $H$ and $F$ are dual. From Schrijver's bound $F(G)\ge B_d^{\,n}$~\cite{Sch82} and a greedy count $H(G)\le(d!)^{n/d}$ the question obtains
+\[
+ f(d,n)=\bigl((d!)^{1/d}/B_d\bigr)^n,\qquad B_d=\frac{(d!)^2}{d^d}.
+\]
+For $d=3$ this is $(1.363\ldots)^n$. Ilya Bogdanov remarked that the greedy bound is sharp only for disjoint copies of $K_{d,d}$, where $F$ is far from minimal.
+
+Throughout, colours and classes are labelled. Unlabelling both counts divides both by $d!$ and leaves the ratio unchanged. Let $c$ be the number of components of $G$.
+
+\emph{Names and duality.} In a partition counted by $H$, each $x\in X$ has $d$ neighbours and at least one in each of the $d$ classes, so exactly one in each. Hence every class $Y_i$ is a set of blocks $N(y)$ that partitions $X$, and $|Y_i|=n/d$. So $H(G)$ is the number of ordered \emph{resolutions} into parallel classes of the $d$-uniform, $d$-regular design $\mathcal D=(X,\{N(y):y\in Y\})$, with repeated blocks kept apart. Equivalently, it is the number of strong $d$-colourings of the hypergraph $\{N(x):x\in X\}$ on $Y$. $F(G)$ is the number of ordered $1$-factorizations of $G$, the incidence graph of $\mathcal D$. So the question compares resolutions of a regular design with $1$-factorizations of its incidence graph.
+
+\subsection{Results}
+Let $A_d=((d-1)!)^{1/(d-1)}$ for $d\ge2$.
+
+\begin{theorem}\label{c:t1}
+Let $d\ge3$.
+\begin{enumerate}
+\item[(a)] $H(G)\le(d/A_d)^c\,A_d^{\,n}$.
+\item[(b)] $F(G)\ge(81/16)^c\,B_d^{\,n}$.
+\item[(c)] $H(G)/F(G)\le\bigl(16d/(81A_d)\bigr)^c(A_d/B_d)^n$. Here $16d/(81A_d)<1$, and $A_d<B_d$ for $d\ge4$.
+\end{enumerate}
+\end{theorem}
+
+For $d=3$, $A_3/B_3=3\sqrt2/4>1$, and the next theorem is needed.
+
+\begin{theorem}\label{c:t2}
+Let $d=3$. Then $H(G)\le6^c\,2^{16(n-3c)/39}$ and
+\[
+ \frac{H(G)}{F(G)}\le\Bigl(\frac{48\cdot2^{-3/13}}{81}\Bigr)^c\Bigl(\frac{3\cdot2^{16/39}}4\Bigr)^n,\qquad\frac{3\cdot2^{16/39}}4=0.99683\ldots<1.
+\]
+\end{theorem}
+
+The base is below one because $3^{39}2^{16}<4^{39}$. For $K_{3,3}$ the bound on $H$ is an equality ($H=6$, $F=12$). For $d=1$, $H=F=1$. For $d=2$, $F=2^c$, and $H=2^c$ if every cycle of $G$ has length divisible by four and $H=0$ otherwise: alternate the colours along each cycle, on the vertices of $Y$ for $H$ and on the edges for $F$.
+
+\subsection{Proof of Theorem~\ref{c:t1}}
+\emph{(a)} Work in one component, with $m$ vertices on each side. Pick $x\in X$; the colours of $N(x)$ can be chosen in $d!$ ways. While some vertex of $Y$ is uncoloured, connectivity gives $x'\in X$ with $N(x')$ containing both coloured and uncoloured vertices. If $j$ of them are uncoloured, then $1\le j\le d-1$ and they must take the $j$ missing colours, in at most $j!$ ways. The numbers $j$ add up to $m-d$, and $(j!)^{1/j}\le A_d$ because $(k!)^{1/k}$ increases with $k$. So the component contributes at most $d!\,A_d^{\,m-d}=(d/A_d)A_d^{\,m}$, using $d!=d\,A_d^{\,d-1}$.
+
+\emph{(b)} Let $g(j)=((j-1)/j)^{j-1}$, so $g(1)=1$, $g(2)=1/2$, $g(3)=4/9$, and $g$ decreases. Gurvits~\cite{Gu} proved that a bipartite graph whose biadjacency matrix $A$ has all column sums $r$ has at least $\mathrm{cap}(p_A)\prod_{i=1}^mg(\min(i,r))$ perfect matchings, where $p_A(z)=\prod_x\sum_{y\sim x}z_y$ and $\mathrm{cap}(p)=\inf_{z>0}p(z)/\prod z_y$. For $r$-regular graphs AM--GM gives $p_A(z)\ge r^m\prod_yz_y$, so a connected $r$-regular bipartite graph with $m\ge r$ vertices on each side has at least
+\[
+ r^m\prod_{i=1}^mg(\min(i,r))=(rg(r))^m\,\gamma_r,\qquad\gamma_r=\prod_{i<r}\frac{g(i)}{g(r)}\ge1,
+\]
+perfect matchings. Colour classes can be chosen one at a time. Removing a perfect matching from an $r$-regular graph leaves an $(r-1)$-regular graph with at least $c$ components. Multiplying the bounds for $r=d,d-1,\dots,2$, keeping $\gamma_r$ only for $r=2,3$, gives
+\[
+ F(G)\ge(\gamma_2\gamma_3)^c\prod_{r=2}^d(rg(r))^n=(81/16)^cB_d^{\,n},
+\]
+since $\gamma_2=2$, $\gamma_3=(1/2)/(4/9)^2=81/32$, and $\prod_{r=2}^d(rg(r))=\prod_{r=2}^d(r-1)^{r-1}/r^{r-2}=B_d$. Without the factors $\gamma_r$ this is Schrijver's bound~\cite{Sch82,Sch98}.
+
+\emph{(c)} Divide. Since $k!\ge(k/e)^k$, $A_d\ge(d-1)/e$, so $d/A_d\le3e/2<81/16$ for $d\ge3$. By AM--GM, $A_d\le d/2$. Moreover $B_4=9/4>2$ and $B_{d+1}/B_d=(d+1)(d/(d+1))^d>(d+1)/e$, so by induction $B_d>d/2\ge A_d$ for all $d\ge4$.\qed
+
+\subsection{Proof of Theorem~\ref{c:t2}}
+Let $G$ be connected and cubic with $m$ vertices on each side, and let $M$ be its biadjacency matrix, with rows indexed by $X$ and columns by $Y$. Let $l=\dim\ker M$ over $\mathbb R$. We identify a column with its coordinate and write $v_y$ for the value of a vector $v\in\ker M$ there. A row $x$ imposes $\sum_{y\sim x}v_y=0$.
+
+\begin{lemma}\label{c:l3}
+If $H(G)>0$, then $H(G)\le3\cdot2^{l-1}$.
+\end{lemma}
+\begin{proof}
+Encode the colours as $-1,0,1$. Every row sees each colour once, so every partition counted by $H$ is a vector of $\ker M$. Choose coordinates $y_1,y_2,\dots$ one at a time, so that the functionals $v\mapsto v_{y_k}$ on $\ker M$ are linearly independent. Call a column \emph{determined} when its functional lies in their span. Permuting colours shows that no coordinate vanishes on $\ker M$, so $y_1$ can be any column, with $3$ possible values. As long as the span is not all of $(\ker M)^*$, some column is undetermined. By connectivity some row contains a determined and an undetermined column, and we take the undetermined one as the next $y_k$. Its colour differs from the known colour of the determined one, so there are at most $2$ choices. After $l$ steps everything is determined.
+\end{proof}
+
+\begin{lemma}\label{c:l4}
+$l\le2+\tfrac{16}{39}(m-3)$.
+\end{lemma}
+
+Given the lemmas, each component with $m_i$ vertices per side has $H\le3\cdot2^{1+16(m_i-3)/39}$, so $H(G)\le6^c2^{16(n-3c)/39}$, and Theorem~\ref{c:t1}(b) with $B_3=4/3$ gives the ratio bound.
+
+\begin{proof}[Proof of Lemma~\ref{c:l4}]
+Induct on $m$. For $m=3$, $G=K_{3,3}$ and $l=2$. Let $m>3$. Then no three columns have the same three rows, and no three rows the same three columns, since either would form a $K_{3,3}$ component. Call two columns \emph{twins} if they have the same three rows, and likewise for rows. Since $M$ and $M^{\mathsf T}$ have the same nullity, everything said about twin columns applies to twin rows.
+
+\emph{Reduction.} Let $a,b$ be twin columns with rows $x_1,x_2,x_3$, and let $z_i$ be the third column of $x_i$. Then $v_{z_1}=v_{z_2}=v_{z_3}=-(v_a+v_b)$ for all $v\in\ker M$. Let $t$ be the number of distinct columns among the $z_i$; $t\in\{2,3\}$ because $m>3$. Suppose that no row outside $\{x_1,x_2,x_3\}$ contains all $t$ of them. Delete $x_1,x_2,x_3$, $a$, $b$ and the $z_i$. The remaining rows have $3(t-1)$ free slots and no row has $t$ of them. A component of the remaining graph with $\rho$ rows and $\kappa$ columns has $3(\rho-\kappa)$ free slots, a positive number by connectivity of $G$. Add $t-1$ new columns that fill the slots, each of degree three and never twice in one row, and keep the graph connected: for $t=2$ there is one component and one new column. For $t=3$ a row with two slots gets one of each new column and single slots balance the counts; if there are two components with three slots each, each new column takes slots in both. The result $G'$ is connected and cubic with $m-3$ vertices on each side. Restricting $v\in\ker M$ to the remaining columns and giving every new column the value $-(v_a+v_b)$ gives a vector of $\ker M'$, linearly in $v$. This map is injective up to the direction $v_a=-v_b$ with all other coordinates zero. Hence $l\le l'+1\le2+\frac{16}{39}(m-6)+1<2+\frac{16}{39}(m-3)$.
+
+\emph{The terminal case.} It remains to treat graphs in which every pair of twin columns has a row outside its three rows containing all $t$ of its third columns, and likewise every pair of twin rows. Let $P$ be the orthogonal projection onto $\ker M$ and $p_y=P_{yy}$. Then $\sum_yp_y=l$, and $p_y=\max\{v_y^2:v\in\ker M,\ \|v\|=1\}$. For a set $I$ of columns, let $f_1,\dots,f_k$ be an orthonormal basis of a subspace of $\mathbb R^I$ that contains all restrictions $v|_I$. Then
+\begin{equation}\label{c:trace}
+ \sum_{y\in I}p_y=\sum_{j=1}^k\pi_j,\qquad\pi_j=\max_{v\in\ker M,\ \|v\|=1}\langle v|_I,f_j\rangle^2\le1.
+\end{equation}
+We split the columns into groups, each with $\sum p_y\le\frac{16}{39}$ times its size. This gives $l\le\frac{16}{39}m$, which is enough.
+
+\emph{Triples of twin rows.} Let $x,x'$ be twin rows with columns $a,b,u$, so $v_a+v_b+v_u=0$. Different pairs of twin rows give disjoint triples. Let $r_a,r_b,r_u$ be the third rows of $a,b,u$. If all three coordinates vanish on $\ker M$, set the triple aside; it contributes $0$. Otherwise:
+\begin{itemize}
+\item If $r_a,r_b,r_u$ are distinct, the terminal property gives a column $e$ in all three. Their third columns $f_a,f_b,f_u$ lie outside $\{a,b,u,e\}$ and take the values $-v_a-v_e$, $-v_b-v_e$, $-v_u-v_e$. If two of these columns coincide, two of $v_a,v_b,v_u$ are equal, the restrictions to $\{a,b,u\}$ form a line, and~(\ref{c:trace}) gives a sum $\le1$. Otherwise $\|v\|^2\ge2(v_a^2+v_b^2+v_u^2)+3v_e^2$, the restrictions lie in the plane $v_a+v_b+v_u=0$, and each $\pi_j\le1/2$. The sum is $\le1$.
+\item If, say, $r_a=r_b=r$, then $a,b$ are twin columns, and the third column $w$ of $r$ satisfies $v_w=v_u$ ($w\ne u$, since $m>3$). The terminal property for $a,b$ gives a row containing $u$, $w$ and a column $g$ with $v_g=-2v_u$. Use $f_1=(1,-1,0)/\sqrt2$ and $f_2=(1,1,-2)/\sqrt6$ on $(a,b,u)$. Then $\pi_1\le1$, and $\langle v|_I,f_2\rangle^2=\frac32v_u^2$ while $\|v\|^2\ge(\frac32+1+4)v_u^2$, so $\pi_2\le3/13$. The sum is at most $16/13=3\cdot\frac{16}{39}$.
+\end{itemize}
+
+\emph{Other twin columns.} Let $a,b$ be twin columns not contained in a triple above. Their third columns $z_1,z_2,z_3$ are distinct (two equal would make two rows twins). A row contains all three, so $3v_{z_1}=0$: all three vanish on $\ker M$, $v_a=-v_b$, and $p_a+p_b\le1$. Assign to each such pair one of its three zero columns, distinct for distinct pairs. This is possible by Hall's theorem, since each zero column is a third column of at most three pairs, one for each of its rows. An assigned column is not one of a pair of twin columns (it shares a row with $a$ and $b$). If it lies in a triple of twin rows, the terminal row containing $z_1,z_2,z_3$ is one of those twin rows, so that triple vanishes and was set aside. The group $\{a,b,z\}$ has sum $\le1$. Unassigned zero columns contribute $0$.
+
+\emph{Ordinary columns.} Every remaining column $i$ lies in no twin pair of either kind. The three rows of $i$ give three distinct pairs of companion columns, and no companion lies in all three rows. Let $j_i$ be the number of companions that lie in two rows of $i$, and call these \emph{joined} to $i$. The relation is symmetric, and joined columns are again ordinary. For $v\in\ker M$ with $v_i=1$ every companion pair sums to $-1$, and $p_i=1/\min\|v\|^2$.
+\begin{itemize}
+\item $j_i=0$: six distinct companions, $\|v\|^2\ge1+3\cdot\frac12$, so $p_i\le2/5$.
+\item $j_i=1$: the pairs are $\{u,w\},\{u,w'\},\{b,b'\}$ with $v_w=v_{w'}=-1-v_u$ and $v_b+v_{b'}=-1$. If some companion value is $\ge0$, then $\|v\|^2\ge5/2$. Otherwise every row other than those of $i$ that meets companions contains at most two of them, all negative, and the values of its other columns add up to the absolute sum of those companions. Their squares therefore sum to at least half the squares of those companions. These other columns are neither $i$ nor companions and lie in at most three rows each. Counting, for every companion, its rows outside the rows of $i$ (one for $u$, two for the others),
+\[
+ \|v\|^2\ge1+\tfrac76v_u^2+\tfrac83(1+v_u)^2+\tfrac43(v_b^2+v_{b'}^2)\ge1+\tfrac{56}{69}+\tfrac23=\tfrac{57}{23},
+\]
+so $p_i\le23/57<16/39$.
+\item $j_i=2$: the companion pairs form a path $w-s-s'-w'$ whose values alternate $\alpha,\beta,\alpha,\beta$ with $\alpha+\beta=-1$. If $\alpha\ge0$ or $\beta\ge0$ then $\|v\|^2\ge3$. Otherwise the same counting adds $(\alpha^2+\beta^2)/2$, so $\|v\|^2\ge1+\frac52(\alpha^2+\beta^2)\ge9/4$ and $p_i\le4/9$. Without normalization, $\|v\|^2\ge2\alpha^2+2\beta^2+(\alpha+\beta)^2\ge\frac83\max(\alpha^2,\beta^2)$, so $p_s,p_{s'}\le3/8$.
+\item $j_i=3$: the pairs form a triangle with all values $-1/2$. So $p_i\le4/7$, and $v_s=-v_i/2$ for each joined $s$ gives $p_s=p_i/4\le1/7$.
+\end{itemize}
+Group every ordinary $i$ with $p_i>\frac{16}{39}$ with its joined companions; then $j_i\in\{2,3\}$. The companions are not zero columns: in the path case a zero companion forces $\|v\|^2\ge3$, and in the triangle case they equal $-v_i/2$. A joined companion $s$ cannot have $j_s\ge2$, since then $i$ would be a joined companion of $s$ with $p_i\le3/8$. So $j_s=1$, $s$ is joined only to $i$, and the groups are disjoint. Their averages are at most $(4/9+2\cdot3/8)/3=43/108$ and $(4/7+3/7)/4=1/4$, both below $16/39$. Every other ordinary column has $p_y\le\frac{16}{39}$. All columns are covered.
+\end{proof}
+
+\subsection{Computations}\label{c:s:num}
+The program \texttt{cover-partitions.py} (standard library and \texttt{nauty-genbg}~\cite{MP}, about thirty seconds) checks the constants, Gurvits' bound for all connected $r$-regular bipartite graphs with $r\le3$, $m\le8$ and $r=4$, $m\le7$, Theorem~\ref{c:t1}(a), (b) and Lemma~\ref{c:l3} by exact counts for $d=3$, $m\le9$ and $d=4$, $m\le7$, and Lemma~\ref{c:l4} for all connected cubic bipartite graphs with $m\le12$:
+\begin{center}\small
+\begin{tabular}{@{}lcccccccccc@{}}\toprule
+$m$&3&4&5&6&7&8&9&10&11&12\\
+graphs&1&1&2&6&15&48&215&1140&7376&56025\\
+largest $l$&2&0&1&3&2&2&4&3&3&5\\
+$2+\frac{16}{39}(m-3)$&2&2.41&2.82&3.23&3.64&4.05&4.46&4.87&5.28&5.69\\\bottomrule
+\end{tabular}
+\end{center}
+(Graphs are counted with a fixed bipartition, by \texttt{nauty-genbg -c}.) The largest ratio $H/F$ found is $1/2$ ($K_{3,3}$) and $1/4$ for $m=6,9$ when $d=3$, and $1/24$ ($K_{4,4}$) when $d=4$. We do not know the optimal exponential base for any $d\ge3$.
+
+\paragraph{Earlier work.} Left to Solve records a Lean proof by kent234535 for a formal version of the question, an identity $(d!)^k$ for a count of cover partitions~\cite{Lc}. It gives no inequality between $H(G)$ and $F(G)$ for general $G$.
+
+\section{What is verified}
+All proofs in this paper are written proofs. They are not formalized in Lean. The programs in the directory \texttt{programs} test the statements on finite cases and compute the quoted values. The census through $22$ vertices, the finite Catalan residue list and the Coxeter rank calculation in Section~\ref{f} use enumeration. The exclusion of further equal types by Coxeter substitutions uses that rank.
+\begin{itemize}
+\item \texttt{sixth-set.py} computes the table of Section~\ref{e} and checks the rewriting of one term and the ratio bound in exact arithmetic.
+\item \texttt{equal-factors.py} confirms the types of all constructed graphs up to $(25,25)$ by enumerating their perfect matchings. \texttt{equal-factors.cpp} is the census, which reads the cubic graphs from \texttt{geng}.
+\item \texttt{cover-partitions.py} tests Theorem~\ref{c:t1}, Lemmas~\ref{c:l3} and~\ref{c:l4} and Gurvits' bound on all small connected regular bipartite graphs, which it generates with \texttt{genbg}.
+\end{itemize}
+The Python scripts use the standard library. The cover test also calls \texttt{nauty-genbg}. The census needs nauty and a C++ compiler.
+
+\provenance{AI systems developed the arguments, the programs and the text under Sinity's direction. The proofs were checked by AI systems and have had no independent human review. Literature searches on 28 and 29 December 2026 were not exhaustive, and we make no claim of priority. Text CC BY 4.0, programs Apache 2.0.}
+
+\small
+\enlargethispage{2\baselineskip}
+\begin{thebibliography}{99}\setlength{\itemsep}{0pt}
+\bibitem{AAFJLS} M.~Abreu, R.~E.~L.~Aldred, M.~Funk, B.~Jackson, D.~Labbate and J.~Sheehan, \href{https://doi.org/10.1016/j.jctb.2004.09.004}{Graphs and digraphs with all 2-factors isomorphic}, J.~Combin.\ Theory Ser.~B 92 (2004), 395--404.
+\bibitem{Lf} dogaozden, \href{https://lefttosolve.com/p/mo-180299}{Lean proof for MathOverflow 180299}, Left to Solve, 9 December 2026.
+\bibitem{FTV} J.-L.~Fouquet, H.~Thuillier and J.-M.~Vanherpe, \href{https://doi.org/10.7151/dmgt.1495}{On a family of cubic graphs containing the flower snarks}, Discuss.\ Math.\ Graph Theory 30 (2010), 289--314.
+\bibitem{FJLS} M.~Funk, B.~Jackson, D.~Labbate and J.~Sheehan, \href{https://doi.org/10.1016/S0095-8956(02)00031-X}{2-factor hamiltonian graphs}, J.~Combin.\ Theory Ser.~B 87 (2003), 138--144.
+\bibitem{Gu} L.~Gurvits, \href{https://doi.org/10.37236/790}{Van der Waerden/Schrijver--Valiant like conjectures and stable (aka hyperbolic) homogeneous polynomials: one theorem for all}, Electron.\ J.\ Combin.\ 15 (2008), R66.
+\bibitem{Lc} kent234535, \href{https://lefttosolve.com/p/mo-221562}{Lean proof for MathOverflow 221562}, Left to Solve, 7 December 2026.
+\bibitem{MOc} Z.~Luria, \href{https://mathoverflow.net/questions/221562}{The numbers of edge colorings and partitions into vertex covers}, MathOverflow 221562 (2015), with a comment by I.~Bogdanov.
+\bibitem{MP} B.~D.~McKay and A.~Piperno, \href{https://doi.org/10.1016/j.jsc.2013.09.003}{Practical graph isomorphism, II}, J.~Symbolic Comput.\ 60 (2014), 94--112.
+\bibitem{Ldesk} davidNbreslauer, \href{https://github.com/lefttosolve2/open-math-agents/pull/134674}{Left to Solve, mo-482430, pull request 134674}, description reporting desk note 572407, 30 November 2026.
+\bibitem{Le} mjkang-estrella, \href{https://lefttosolve.com/p/mo-482430}{Lean refutation for MathOverflow 482430}, Left to Solve, 7 December 2026.
+\bibitem{MOe} Nicole, \href{https://mathoverflow.net/questions/482430}{Inequalities in the classic proof of perfect matching in Erd\H{o}s--R\'enyi graph}, MathOverflow 482430 (2024).
+\bibitem{ER} P.~Erd\H{o}s and A.~R\'enyi, \href{https://doi.org/10.1007/BF01894879}{On the existence of a factor of degree one of a connected random graph}, Acta Math.\ Acad.\ Sci.\ Hungar.\ 17 (1966), 359--368.
+\bibitem{Sch82} A.~Schrijver, \href{https://doi.org/10.1016/0012-365X(82)90295-3}{On the number of edge-colourings of regular bipartite graphs}, Discrete Math.\ 38 (1982), 297--301.
+\bibitem{Sch98} A.~Schrijver, \href{https://doi.org/10.1006/jctb.1997.1798}{Counting 1-factors in regular bipartite graphs}, J.\ Combin.\ Theory Ser.\ B 72 (1998), 122--135.
+\bibitem{MOf} Wolfgang, \href{https://mathoverflow.net/questions/180299}{More 3-connected cubic graphs with all 2-factors of same cycle type?}, MathOverflow 180299 (2014).
+\bibitem{MOff} Wolfgang, \href{https://mathoverflow.net/questions/177625}{Cubic graphs whose 2-factors all have the same cycle type}, MathOverflow 177625 (2014).
+\end{thebibliography}
+\end{document}
