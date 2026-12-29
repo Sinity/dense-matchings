@@ -4,7 +4,7 @@
 
 | Paper | Contents |
 | --- | --- |
-| [How many perfect matchings? Comparison with the random count](perfect-matchings/) ([PDF](perfect-matchings/perfect-matchings.pdf)) | Hypergraphs of large minimum degree have at least about as many perfect matchings as random ones, and graphs without *K*₃,₃ at most about as many. Also matchings that share no edges, random bipartite graphs with few matchings, and the permanent of random 0-1 matrices. The theorem on hypergraphs is [proved in Lean](lean/). |
+| [How many perfect matchings? Comparison with the random count](perfect-matchings/) ([PDF](perfect-matchings/perfect-matchings.pdf)) | Hypergraphs of large minimum degree have at least about as many perfect matchings as random ones, and graphs without *K*₃,₃ at most about as many. Graphs without *K*₃,₃ that come close to this number are sparse quasirandom. Also matchings that share no edges, random bipartite graphs with few matchings, and the permanent of random 0-1 matrices. The theorem on hypergraphs is [proved in Lean](lean/). |
 | [Domino tilings of bent strips and Latin squares with several symbols in a cell](bent-strips/) ([PDF](bent-strips/bent-strips.pdf)) | Three equal squares have fewer domino tilings as an L than as a straight strip, and the paper finds how fast the ratio falls. Also the number of square arrays with *k* symbols in each cell, and of the permutation matrices below an integer matrix. Written proofs, no Lean. |
 | [Fractionally balanced tripartite matchings](rainbow/) ([PDF](rainbow/rainbow.pdf)) | Conjecture 1.10 of Aharoni and coauthors on matchings in weighted three-partite hypergraphs. |
 

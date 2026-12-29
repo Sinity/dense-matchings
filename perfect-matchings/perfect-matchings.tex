@@ -208,7 +208,7 @@
   \itemsep2pt\parsep0pt\@openbib@code\usecounter{enumiv}\let\p@enumiv\@empty\renewcommand\theenumiv{\@arabic\c@enumiv}}%
   \sloppy\sfcode`\.\@m}{\endlist}
 \makeatother
-\field{PERFECT MATCHINGS}\shorttitle{How many perfect matchings?}\paperdate{28 December 2026}
+\field{PERFECT MATCHINGS}\shorttitle{How many perfect matchings?}\paperdate{29 December 2026}
 \hypersetup{pdftitle={How many perfect matchings? Comparison with the random count},pdfsubject={Extremal and typical numbers of perfect matchings in graphs and hypergraphs},pdfkeywords={perfect matching, Dirac hypergraph, entropy, permanent, random bipartite graph, biclique, lognormal law, Lean}}
 \newcommand{\E}{\mathbb E}
 \renewcommand{\P}{\mathbb P}
@@ -216,7 +216,7 @@
 \begin{document}
 \papertitle[25]{How many perfect matchings?\\ Comparison with the random count}{AI systems developed the proofs, programs and text under Sinity's direction.}
 \begin{abstract}
-A random host in which a fraction $p$ of all possible edges is present has on average $p^N$ times as many perfect matchings as the complete host, where $N$ is the number of edges of a matching. How far can other hosts be from this number? Let $1\le d<k/2$ and $r=\lceil k/d\rceil$. We show that a $k$-uniform hypergraph in which every $d$ vertices lie in at least a fraction $p\ge1-1/r$ of the possible edges has at least $(p-o(1))^N$ times the complete number, and more if its density exceeds $p$. This theorem is verified in Lean. A graph without $K_{3,3}$ has at most as many as a random graph with the extremal number of edges, up to a factor $(1+o(1))^N$, and this is attained. In a random bipartite graph with $n+n$ vertices and $Dn$ edges the number is smaller than $((1-\varepsilon)D/e)^n$ only if there is an isolated vertex, up to a relative error $o(1)$ in the probability. For random binary matrices we give the lognormal law with a rate and show that the leading binary digits of the permanent have no limiting distribution. At the other extreme, if no two perfect matchings share an edge, the trivial bound by the degree is nearly attained for large edges.
+A random host in which a fraction $p$ of all possible edges is present has on average $p^N$ times as many perfect matchings as the complete host, where $N$ is the number of edges of a matching. How far can other hosts be from this number? Let $1\le d<k/2$ and $r=\lceil k/d\rceil$. We show that a $k$-uniform hypergraph in which every $d$ vertices lie in at least a fraction $p\ge1-1/r$ of the possible edges has at least $(p-o(1))^N$ times the complete number, and more if its density exceeds $p$. This theorem is verified in Lean. A graph without $K_{3,3}$ has at most as many as a random graph with the extremal number of edges, up to a factor $(1+o(1))^N$, and this is attained. Graphs without $K_{3,3}$ that come close to this number, or to the largest number of edges, are sparse quasirandom. In a random bipartite graph with $n+n$ vertices and $Dn$ edges the number is smaller than $((1-\varepsilon)D/e)^n$ only if there is an isolated vertex, up to a relative error $o(1)$ in the probability. For random binary matrices we give the lognormal law with a rate and show that the leading binary digits of the permanent have no limiting distribution. At the other extreme, if no two perfect matchings share an edge, the trivial bound by the degree is nearly attained for large edges.
 \end{abstract}
 
 \section{Results}
@@ -248,7 +248,7 @@ Let $M(N)$ be the largest number of perfect matchings in a graph on $N=2n$ verti
  M(2n)^{1/n}\ \sim\ \frac{(2n)^{2/3}}e .
 \]
 \end{theorem}
-A random graph on $N$ vertices of average degree $D$ has $((1+o(1))D/e)^n$ perfect matchings on average, and $N^{2/3}$ is asymptotically the largest average degree without $K_{3,3}$. So the random count at the extremal density is right again. Theorem~\ref{t:brown} in Section~\ref{s:biclique} gives an explicit upper bound for every~$n$.
+A random graph on $N$ vertices of average degree $D$ has $((1+o(1))D/e)^n$ perfect matchings on average, and $N^{2/3}$ is asymptotically the largest average degree without $K_{3,3}$. So the random count at the extremal density is right again. Theorem~\ref{t:brown} in Section~\ref{s:biclique} gives an explicit upper bound for every~$n$. Graphs without $K_{3,3}$ with $((1-o(1))N^{2/3}/e)^n$ perfect matchings, or with $(\frac12-o(1))N^{5/3}$ edges, are sparse quasirandom by Theorem~\ref{t:near}: almost all degrees are close to $N^{2/3}$ and almost all codegrees close to $N^{1/3}$, all eigenvalues except the largest are $o(N^{2/3})$, and any two sets of vertices span edges with density $N^{-1/3}$ up to an error $o(N^{5/3})$.
 
 The last extremal question goes the other way. Let $M(kr,r)$ be the largest number of perfect matchings in an $r$-uniform hypergraph on $kr$ vertices in which any two different perfect matchings are edge-disjoint. We impose this on \emph{all} perfect matchings. A family of edge-disjoint matchings need not work, since its union may have further perfect matchings.
 \begin{theorem}\label{t:isolated}
@@ -313,7 +313,7 @@ So $q_n$ is bounded away from zero for all large $n$ and does not converge. This
 \emph{Theorem~\ref{t:dense}.} Ferber, Hardiman and Mond \cite[Section~5]{F} raised the extremal question, and Kwan, Safavi and Wang \cite[Section~1.4]{K} took it up: how few perfect matchings can a minimum $d$-degree force when $d<k/2$? Sauermann's example reported in \cite[Section~5]{F} rules out the random count in general, already for triples near the existence threshold. Kwan, Safavi and Wang prove the random lower bound for $d\ge k/2$ \cite[Theorem~1.8]{K} and give the counting theorem that we use.
 Gvozdi\'c \cite[Theorems~1.4 and 4.1]{G} obtains the required entropy bound for $p_d(G)>(1-1/k)n/(n-1)$, and the asymptotic bound above $1-d/k$ by a fixed margin when $d$ divides $k$. In particular the strict range for triples is known. His proof of Theorem~2.1 also uses additive weights and a second moment. His reduction groups vertices into equal sets. Theorem~4.2 there permits a reduction to $(k-\ell,d-\ell)$ for $1\le\ell<d$. For $(5,2)$ this gives $(4,1)$ and hence the sufficient strict cutoff $3/4$. We obtain $2/3$ inclusive. New here are the values of $d$ that do not divide $k$, the endpoint $p_*$, and the gain from a larger density. In the notation of \cite{G} we get $\beta_d(k)\le1-1/\lceil k/d\rceil$ for the approximate counting threshold. We make no priority claim for cases obtainable by other reductions.
 
-\emph{Theorem~\ref{t:biclique}.} Oszmaniec asked for upper bounds in \cite{MObiclique}. A comment by alpmu there gives the route through an extremal bound for the edges and the inequality of Alon and Friedland \cite{AF}. A formal proof credited to @jpollard-cs \cite{JP} gives $M(2n)^3\le(64n^2)^n$, so the scale of the upper bound was known. With $2n$ vertices, the coefficient $1/2$ in the questioner's follow-up comment is too small even asymptotically.
+\emph{Theorem~\ref{t:biclique}.} Oszmaniec asked for upper bounds in \cite{MObiclique}. A comment by alpmu there gives the route through an extremal bound for the edges and the inequality of Alon and Friedland \cite{AF}. A formal proof credited to @jpollard-cs \cite{JP} gives $M(2n)^3\le(64n^2)^n$, so the scale of the upper bound was known. With $2n$ vertices, the coefficient $1/2$ in the questioner's follow-up comment is too small even asymptotically. We found no earlier statement of Theorem~\ref{t:near} in the sources we searched on 28 December 2026, which were not exhaustive. Its proof follows the standard argument for graphs without $K_{2,2}$, where near-extremal graphs have almost all codegrees equal to one.
 
 \emph{Theorem~\ref{t:isolated}.} The exact maximum is the question \cite{MOisolated}, which credits Ilya Bogdanov with the case of graphs. The lower bound uses the average-free sets and the isolation method of Coppersmith and Winograd in its multipartite form. Compare in particular Vrana and Christandl \cite[Theorem~11]{VC}. Their balanced binary strings, with the zero positions as blocks, encode the ordered partitions below, and the exponential rate for fixed $k$ is the corresponding entropy rate. Our purpose is a direct bound for hypergraphs with explicit dependence on both parameters.
 
@@ -567,21 +567,18 @@ $M(N)\le\exp(nf(\bar D))$ for every even $N=2n\ge2$.
 \end{theorem}
 \begin{proof}
 Let $\bar d$ be the average degree. Fix a vertex $v$ and write $c_u$ for the number of common neighbours of $v$ and $u$. Three neighbours of $v$ have at most one further common neighbour, since a third centre would give $K_{3,3}$. Thus
-\[
+\begin{equation}\label{e:triple}
  \sum_{u\ne v}(c_u-2)_+^3\le6\sum_{u\ne v}\binom{c_u}3\le6\binom{d_v}3\le d_v^3 .
-\]
+\end{equation}
 By H\"older's inequality
 \begin{equation}\label{e:codegree}
  \sum_{x\sim v}(d_x-1)=\sum_{u\ne v}c_u\le2(N-1)+b\,d_v .
 \end{equation}
 Sum over $v$ and use $\sum_vd_v^2\ge N\bar d^{\,2}$. This gives $\bar d^{\,2}-(1+b)\bar d\le2(N-1)$ and hence $\bar d\le\bar D$. Now apply Lemma~\ref{l:jensen}.
 \end{proof}
-As $\bar D=N^{2/3}+O(N^{1/3})$, Stirling's formula gives the upper bound in Theorem~\ref{t:biclique}.
+As $\bar D=N^{2/3}+O(N^{1/3})$, Stirling's formula gives the upper bound in Theorem~\ref{t:biclique}. Section~\ref{s:near} describes the graphs near this bound.
 
-\paragraph{A necessary condition.}
-If a sequence of such graphs has $P$ perfect matchings with $P^{1/n}\sim N^{2/3}/e$, the same argument forces $\bar d\sim N^{2/3}$. The sum of (\ref{e:codegree}) over $v$ gives $\sum_vd_v^2\le N((1+b)\bar d+2(N-1))$. So $\sum_v(d_v-\bar d)^2=o(N^{7/3})$.
-
-\subsection{A sphere with small codegrees}
+\subsection{A sphere with small codegrees}\label{s:sphere}
 For the lower bound we use the construction of Brown \cite{Br}. Choose an odd prime $p$ with $\Lambda=p^3\ge N$ and $\Lambda/N\to1$, possible by the prime number theorem. In $\mathbb F_p^3$ let $q(x,y,z)=xy-z^2$, and choose $a$ such that $-a$ is not a square. Join two points if $q$ takes the value $a$ at their difference. The graph is regular of degree $d_0=p(p-1)$, since $x$ must be nonzero and $z$ is arbitrary.
 
 \emph{No affine line lies in the sphere $q=a$.} At a point $(x,y,z)$ of such a line its direction $(s,t,u)$ would satisfy $st=u^2$ and $sy+tx=2uz$. If $s\ne0$, substitution gives $q=-(z-xu/s)^2$, which is not $a$. If $s=0$, then $u=x=0$ and $q=-z^2$, again impossible.
@@ -614,6 +611,73 @@ For large $p$ we have $r>0$ and $E=o(h)$. With probability $1-o(1)$ every vertex
  M(2n)\ge(1-o(1))\binom{2n}n2^{-n}\Bigl(\frac re\Bigr)^n .
 \]
 Taking $n$th roots proves Theorem~\ref{t:biclique}, since $2r\sim N^{2/3}$. Counting over all cuts gains the factor two that a single cut loses. The argument covers all large even orders, without an assumption about primes among them.\qed
+
+\subsection{Graphs near the bound}\label{s:near}
+The count of common neighbours in the proof of Theorem~\ref{t:brown} also gives F\"uredi's bound $(\frac12+o(1))N^{5/3}$ for the number of edges~\cite{Fu}. Here we take it further. Write $d_v$ for the degrees, $\bar d$ for their mean, $c(u,v)$ for the number of common neighbours of $u$ and $v$, $e(X,Y)$ for the number of pairs $(x,y)\in X\times Y$ of adjacent vertices, and $\lambda_1\ge\lambda_2\ge\dots\ge\lambda_N$ for the eigenvalues of the adjacency matrix.
+
+\begin{theorem}\label{t:near}
+Let $G_N$ be graphs on $N$ vertices without $K_{3,3}$ and with at least $(\frac12-o(1))N^{5/3}$ edges, as $N\to\infty$. Then:
+\begin{enumerate}
+\item[(a)] $\sum_v(d_v-\bar d)^2=o(N^{7/3})$, and $\bar d\sim N^{2/3}$;
+\item[(b)] for every $\varepsilon>0$ and all large $N$, all but $\varepsilon N$ vertices $v$ satisfy $|d_v-N^{2/3}|\le\varepsilon N^{2/3}$ and the following two properties: all but $\varepsilon N$ vertices $u$ have $|c(u,v)-N^{1/3}|\le\varepsilon N^{1/3}$, and all but $\varepsilon\binom{d_v}3$ triples of neighbours of $v$ have exactly one common neighbour besides $v$;
+\item[(c)] $\lambda_1\sim N^{2/3}$ and $\max_{i\ge2}|\lambda_i|=o(N^{2/3})$;
+\item[(d)] $e(X,Y)=N^{-1/3}|X||Y|+o(N^{5/3})$ uniformly over all sets $X,Y$ of vertices.
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}\label{c:near}
+The conclusions hold for graphs $G_N$ without $K_{3,3}$, $N$ even, with $P(G_N)^{1/n}\ge(1-o(1))N^{2/3}/e$.
+\end{corollary}
+
+\begin{proof}[Proof of Corollary~\ref{c:near}]
+By Lemma~\ref{l:jensen}, $\log P(G)\le nf(\bar d)$, and $f$ is increasing with $f(x)=\log x-1+O(\log x/x)$. So $f(\bar d)\ge\log N^{2/3}-1-o(1)$. Hence $\bar d\to\infty$, then $\log \bar d\ge\log N^{2/3}-o(1)$, and the graphs have at least $(\frac12-o(1))N^{5/3}$ edges.
+\end{proof}
+
+The graphs that give the lower bound of Theorem~\ref{t:biclique} have the properties (a)--(d) by the corollary. Property (d) is the discrepancy property of Chung and Graham for sparse graphs~\cite{CG}. In their language, near-extremal graphs without $K_{3,3}$ are quasirandom of density $N^{-1/3}$. The theorem says nothing about global structure or uniqueness.
+
+\paragraph{Proof of Theorem~\ref{t:near}.}
+Let $b=(N-1)^{2/3}$ as before and, for a fixed vertex $v$, put $c_u=c(u,v)$ for $u\ne v$.
+
+\emph{One vertex.} A triple of neighbours of $v$ has at most one common neighbour $u\ne v$, since two would give $K_{3,3}$ together with $v$. This gives~(\ref{e:triple}). H\"older's inequality gives $\sum_u(c_u-2)_+\le b\,d_v$, so the deficit $\delta_v=b\,d_v-\sum_u(c_u-2)_+$ is nonnegative. It also gives $\sum_u(c_u-2)_+^2\le(N-1)^{1/3}d_v^2$. With $c_u\le(c_u-2)_++2$ we get
+\begin{equation}\label{e:square}
+ \sum_{u\ne v}c_u^2\le(N-1)^{1/3}d_v^2+4b\,d_v+4(N-1).
+\end{equation}
+
+\emph{Degrees.} Since $\sum_{u\ne v}c_u=\sum_{x\sim v}(d_x-1)$, summing $\sum_uc_u\le2(N-1)+\sum_u(c_u-2)_+$ over $v$ gives
+\[
+ \sum_x d_x^2\le N\bar d+2N^2+bN\bar d-\sum_v\delta_v .
+\]
+With $\sum_xd_x^2=N\bar d^2+\sum_x(d_x-\bar d)^2$ this yields
+\begin{equation}\label{e:second}
+ \sum_x(d_x-\bar d)^2+\sum_v\delta_v\le N\bar d\,(b+1-\bar d)+2N^2 .
+\end{equation}
+In particular $\bar d^2-(1+b)\bar d\le2N$, so $\bar d\le(1+o(1))N^{2/3}$. This is F\"uredi's bound. By hypothesis $\bar d\ge(1-o(1))N^{2/3}$, so $\bar d\sim N^{2/3}$, $b+1-\bar d=o(N^{2/3})$, and the right side of~(\ref{e:second}) is $o(N^{7/3})$. This proves (a). By Chebyshev's and Markov's inequalities, for all fixed $\varepsilon',\eta>0$ only $o(N)$ vertices violate $|d_v-N^{2/3}|\le\varepsilon'N^{2/3}$, and only $o(N)$ vertices with $d_v\ge N^{2/3}/2$ violate $\delta_v\le\eta\,b\,d_v$.
+
+\emph{Codegrees.} We may assume $\varepsilon\le1$. Fix $\eta>0$ with $24\eta\le\varepsilon^3$, and let $v$ satisfy $|d_v-N^{2/3}|\le\varepsilon N^{2/3}/4$ and $\delta_v\le\eta\,b\,d_v$. This excludes only $o(N)$ vertices. For $u$ uniform among the other $N-1$ vertices put $Z=(c_u-2)_+(N-1)^{1/3}/d_v$. Then
+\[
+ \E Z=\frac{\sum_u(c_u-2)_+}{b\,d_v}\ge1-\eta,\qquad \E Z^3=\frac{\sum_u(c_u-2)_+^3}{d_v^3}\le1 .
+\]
+For $Z\ge0$ we have $Z^3-3Z+2=(Z-1)^2(Z+2)\ge2(Z-1)^2$, so $\E(Z-1)^2\le\frac12(1-3(1-\eta)+2)=\frac32\eta$. By Chebyshev's inequality $|Z-1|\le\varepsilon/4$ for all but a fraction $24\eta/\varepsilon^2\le\varepsilon$ of the vertices $u$. For such $u$ we have $c_u>2$ and $(c_u-2)(N-1)^{1/3}=Zd_v$, where $Z$ and $d_v/N^{2/3}$ are within $\varepsilon/4$ of $1$. So $|c_u-N^{1/3}|\le\varepsilon N^{1/3}$ when $N$ is large.
+
+\emph{Triples.} Every triple of neighbours of $v$ with a common neighbour $u\ne v$ is counted exactly once in $\sum_u\binom{c_u}3$. By~(\ref{e:triple}) and Jensen's inequality the number of these triples is at least
+\[
+ \frac{d_v^3}6\,\E Z^3\ge\frac{d_v^3}6(\E Z)^3\ge(1-\eta)^3\binom{d_v}3\ge(1-\varepsilon)\binom{d_v}3 .
+\]
+This proves (b).
+
+\emph{Eigenvalues.} The trace of the fourth power of the adjacency matrix $A$ counts closed walks of length four:
+\[
+ \sum_i\lambda_i^4=\sum_{u,v}c(u,v)^2=\sum_vd_v^2+\sum_v\sum_{u\ne v}c(u,v)^2 .
+\]
+By~(\ref{e:square}) and (a) this is at most $N^{1/3}\sum_vd_v^2+O(N^{7/3})=(1+o(1))N^{8/3}$. On the other hand $\lambda_1\ge \bar d$, by the Rayleigh quotient of the constant vector. Hence $\lambda_1^4\ge(1-o(1))N^{8/3}$, so $\lambda_1\sim N^{2/3}$ and $\sum_{i\ge2}\lambda_i^4=o(N^{8/3})$. This proves (c). The upper bound $\lambda_1\le(1+o(1))N^{2/3}$ holds for every graph without $K_{3,3}$, by Nikiforov~\cite{Ni}.
+
+\emph{Discrepancy.} Let $\varphi$ be a unit eigenvector for $\lambda_1$ and write $\mathbf 1/\sqrt N=\alpha\varphi+\psi$ with $\psi\perp\varphi$ and $\alpha\ge0$. Then $\bar d=\langle\mathbf 1,A\mathbf 1\rangle/N=\lambda_1\alpha^2+\langle\psi,A\psi\rangle\le\lambda_1\alpha^2+o(N^{2/3})$ by (c). Since $\bar d\sim\lambda_1$ this gives $\alpha\to1$ and $\|\psi\|\to0$. Write $A=\lambda_1\varphi\varphi^{\mathsf T}+R$ with $\|R\|=\max_{i\ge2}|\lambda_i|=o(N^{2/3})$. For indicator vectors,
+\[
+ e(X,Y)=\lambda_1\langle\mathbf 1_X,\varphi\rangle\langle\varphi,\mathbf 1_Y\rangle+\langle\mathbf 1_X,R\mathbf 1_Y\rangle .
+\]
+The last term is at most $\|R\|\sqrt{|X||Y|}=o(N^{5/3})$. Moreover $\alpha\langle\mathbf 1_X,\varphi\rangle=|X|/\sqrt N-\langle\mathbf 1_X,\psi\rangle$ and $|\langle\mathbf 1_X,\psi\rangle|\le\sqrt N\|\psi\|=o(\sqrt N)$. So the first term is $\lambda_1(|X||Y|/N+o(N))=N^{-1/3}|X||Y|+o(N^{5/3})$. This proves (d).\qed
+
+\paragraph{The sphere.} Take the graph of Section~\ref{s:sphere} on all of $\mathbb F_p^3$. All degrees are $p(p-1)$, and $N=p^3$. The common neighbours of two vertices form an affine plane section of the elliptic quadric $q=a$, so there are $0$, $1$, $p-1$ or $p+1$ of them. The common neighbours of three neighbours of $v$ lie on a line through $v$. This line has a second point on the quadric unless it is tangent there or isotropic. The eigenvalues are the character sums $\sum_{q(s)=a}\cos(2\pi\langle t,s\rangle/p)$. For $p\le13$ the program \texttt{stability.py} finds all nontrivial ones at most $2p=O(N^{1/3})$ in absolute value, far below the bound $o(N^{2/3})$ of Theorem~\ref{t:near}. It also confirms the codegrees for $p\le7$ and checks the inequalities (\ref{e:triple}), (\ref{e:square}) and the summed form of (\ref{e:second}) on random graphs without $K_{3,3}$. No proof depends on the program.
 
 \section{Perfect matchings that share no edge}\label{s:isolated}
 We prove Theorem~\ref{t:isolated}. The upper bound is clear, since different perfect matchings use different edges at a fixed vertex. The limit follows from Stirling's formula.
@@ -845,26 +909,28 @@ What is the probability of $X\le((1-\varepsilon)D/e)^n$ if almost all cells are 
 In Theorem~\ref{t:tail} the constants depend on~$\delta$. For $j>n^2-n$ no vertex can be isolated.
 
 \section{What is verified}
-The Lean files are public, in the directory \lean{lean} of \href{https://github.com/Sinity/dense-matchings}{\texttt{Sinity/dense-matchings}}, with a check script. They use Mathlib and only the axioms \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}. The definitions of $p_d$, $\rho$, $\Phi$ and $R$ in \lean{Statement.lean} are those of this paper. The theorem \lean{plain} states Theorem~\ref{t:dense} once more in terms of Mathlib only. The programs test finite steps in exact arithmetic. No proof depends on them. \texttt{dense.py} solves the equations of Lemma~\ref{l:couple} in cases with unequal blocks and carries out the repair on a hypergraph with twelve vertices. \texttt{biclique.py} checks all graphs with at most six vertices and the sphere for five primes. \texttt{isolated.py} filters the partitions of eight points and checks (\ref{e:collision}) at 36 pairs of parameters. \texttt{tail.py} enumerates all bipartite graphs with $n\le4$ and checks the structure used in Lemma~\ref{l:exist} and the inequalities for $\pi_j$. \texttt{permanent.py} checks the moments of Lemma~\ref{l:second} for all row sums with $n\le4$, and the averages of Theorem~\ref{t:dyadic} numerically.
+The Lean files are public, in the directory \lean{lean} of \href{https://github.com/Sinity/dense-matchings}{\texttt{Sinity/dense-matchings}}, with a check script. They use Mathlib and only the axioms \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}. The definitions of $p_d$, $\rho$, $\Phi$ and $R$ in \lean{Statement.lean} are those of this paper. The theorem \lean{plain} states Theorem~\ref{t:dense} once more in terms of Mathlib only. The programs test finite steps in exact arithmetic. No proof depends on them. \texttt{dense.py} solves the equations of Lemma~\ref{l:couple} in cases with unequal blocks and carries out the repair on a hypergraph with twelve vertices. \texttt{biclique.py} checks all graphs with at most six vertices and the sphere for five primes. \texttt{isolated.py} filters the partitions of eight points and checks (\ref{e:collision}) at 36 pairs of parameters. \texttt{tail.py} enumerates all bipartite graphs with $n\le4$ and checks the structure used in Lemma~\ref{l:exist} and the inequalities for $\pi_j$. \texttt{permanent.py} checks the moments of Lemma~\ref{l:second} for all row sums with $n\le4$, and the averages of Theorem~\ref{t:dyadic} numerically. \texttt{stability.py} computes the eigenvalues of the sphere for $p\le13$ and its codegrees for $p\le7$, and tests the inequalities of Section~\ref{s:near} on random graphs without $K_{3,3}$.
 \begin{center}\small
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{58mm}>{\raggedright\arraybackslash}p{88mm}@{}}\toprule
 Statement&State\\\midrule
 Lemma~\ref{l:couple}, for finite spaces with positive atoms, with the bound $1/P_0$ in its first form&Lean, \texttt{Coupling.fibers}. Pairwise independence of the coordinates suffices there\\
 Theorem~\ref{t:dense} and Proposition~\ref{p:below}, in full&Lean, \texttt{main}, \texttt{above}, \texttt{uniform}, \texttt{lower\_uniform} and \texttt{below} in the namespace \texttt{DenseMatchings}. The formal proof is the one in Section~\ref{s:self}. It assumes no unproved result\\
 The short proof of Theorem~\ref{t:dense}&written. It uses the cited theorems of Kwan, Safavi and Wang and of K\"uhn, Osthus and Townsend\\
-Theorems~\ref{t:biclique} to \ref{t:dyadic}&written\\\bottomrule
+Theorems~\ref{t:biclique} to \ref{t:dyadic}, Theorem~\ref{t:near} and Corollary~\ref{c:near}&written\\\bottomrule
 \end{tabular}
 \end{center}
 
-\provenance{AI systems developed the arguments, the programs and the text under Sinity's direction. The proofs were checked by AI systems and have had no independent human review. This text merges five papers and notes of 27 and 28 December 2026: \emph{The number of perfect matchings in hypergraphs of large minimum degree}, \emph{Counting perfect matchings without a three-by-three biclique}, \emph{Perfect matchings that share no edges}, \emph{Few perfect matchings under an edge cap} and \emph{The dyadic phase of a random permanent}. Theorem~\ref{t:tail} is stronger than the result of the fourth, which had the bound $n^\alpha$ for the number of matchings and only graphs with at most $m$ edges. Theorem~\ref{t:law} and parts (b) and (c) of Theorem~\ref{t:dyadic} are new here. Literature searches on 27 December 2026 were not exhaustive, and we make no claim of priority. Licence CC BY 4.0.}
+\provenance{AI systems developed the arguments, the programs and the text under Sinity's direction. The proofs were checked by AI systems and have had no independent human review. This text merges five papers and notes of 27 and 28 December 2026: \emph{The number of perfect matchings in hypergraphs of large minimum degree}, \emph{Counting perfect matchings without a three-by-three biclique}, \emph{Perfect matchings that share no edges}, \emph{Few perfect matchings under an edge cap} and \emph{The dyadic phase of a random permanent}. Theorem~\ref{t:tail} is stronger than the result of the fourth, which had the bound $n^\alpha$ for the number of matchings and only graphs with at most $m$ edges. Theorem~\ref{t:law} and parts (b) and (c) of Theorem~\ref{t:dyadic} are new here. Section~\ref{s:near} was added on 29 December 2026 and is new here. Literature searches on 27 and 28 December 2026 were not exhaustive, and we make no claim of priority. Licence CC BY 4.0.}
 
 \small
 \begin{thebibliography}{99}\setlength{\itemsep}{1pt}
 \bibitem{AF} N. Alon and S. Friedland, The maximum number of perfect matchings in graphs with a given degree sequence, \href{https://arxiv.org/abs/0803.2578}{arXiv:0803.2578}.
 \bibitem{Br} W. G. Brown, On graphs that do not contain a Thomsen graph, \emph{Canad. Math. Bull.} 9 (1966), 281--285. See also \href{https://www.ias.edu/sites/default/files/LectureNotes_0.pdf#page=12}{lecture notes, p.~12}.
+\bibitem{CG} F. Chung and R. Graham, Sparse quasi-random graphs, \emph{Combinatorica} 22 (2002), 217--244.
 \bibitem{CK} B. Cuckler and J. Kahn, Hamiltonian cycles in Dirac graphs, \emph{Combinatorica} 29 (2009), 299--326.
 \bibitem{ER} P. Erd\H os and A. R\'enyi, \href{https://www.renyi.hu/~p_erdos/1964-14.pdf}{On random matrices}, 1964.
 \bibitem{F} A. Ferber, L. Hardiman and A. Mond, Counting Hamiltonian cycles in Dirac hypergraphs, \href{https://arxiv.org/abs/2110.15475}{arXiv:2110.15475}.
+\bibitem{Fu} Z. F\"uredi, An upper bound on Zarankiewicz' problem, \emph{Combin. Probab. Comput.} 5 (1996), 29--33.
 \bibitem{G} S. Gvozdi\'c, Counting thresholds for perfect matchings in hypergraphs, \href{https://arxiv.org/abs/2608.19345}{arXiv:2608.19345}.
 \bibitem{H} J. Han, H. Lu, B. Wang and F. Yuan, Exact minimum $d$-degree thresholds for hypergraph perfect matchings, \href{https://arxiv.org/abs/2608.21347}{arXiv:2608.21347}.
 \bibitem{HPS} H. H\`an, Y. Person and M. Schacht, On perfect matchings in uniform hypergraphs with large minimum vertex degree, \emph{SIAM J. Discrete Math.} 23 (2009), 732--748.
@@ -875,6 +941,7 @@ Theorems~\ref{t:biclique} to \ref{t:dyadic}&written\\\bottomrule
 \bibitem{MOisolated} \href{https://mathoverflow.net/questions/347793}{MathOverflow 347793}.
 \bibitem{MOdyadic} \href{https://mathoverflow.net/questions/392768}{MathOverflow 392768}.
 \bibitem{MObiclique} \href{https://mathoverflow.net/questions/410663}{MathOverflow 410663}, with a \href{https://mathoverflow.net/posts/comments/1053678}{comment by alpmu}.
+\bibitem{Ni} V. Nikiforov, A contribution to the Zarankiewicz problem, \emph{Linear Algebra Appl.} 432 (2010), 1405--1411.
 \bibitem{RW} G. Rempa\l a and J. Weso\l owski, \href{https://pages.mini.pw.edu.pl/~wesolowskij/publikacje/2003RemWes.pdf}{Incomplete $U$-statistics of permanent design}, \emph{J. Nonparametric Statistics} (2003), Theorem~6 and Example~1.
 \bibitem{VC} P. Vrana and M. Christandl, Asymptotic entanglement transformation between W and GHZ states, \href{https://arxiv.org/abs/1310.3244}{arXiv:1310.3244}.
 \end{thebibliography}
